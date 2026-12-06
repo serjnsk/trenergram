@@ -263,15 +263,18 @@ function onbModule(){
   if(!NEWTR || onbState().hidden) return '';
   const o = onbState(), dk = talkKeys().find(k => { const p = blkParse(k); return p && p.cid === ONB_DEMO && p.date === TODAY && talkOf(k).some(m => m.who === 'client') });
   const replied = !!dk && talkOf(dk).some(m => m.who === 'trainer');
-  const st = [{k:'reply', done: replied || !!o.all || !!o.demoGone, key:dk}, ...onbSteps()].filter(x => x.k !== 'reply' || x.key || x.done);
+  const st = [{k:'reply', done: replied || !!o.all || !!o.demoGone || !!(o.skip || {}).reply, key:dk}, ...onbSteps()].filter(x => x.k !== 'reply' || x.key || x.done);
   const n = st.filter(x => x.done).length, all = n === st.length, next = st.find(x => !x.done), fold = !!o.fold && !all;
   const last = program('p1') && composedDays('p1') ? addDays(dayDate('p1', composedDays('p1') - 1), 1) : TODAY;
   const href = {cal:`#/calendar/${ONB_DEMO}`, compose:`#/edit/${ONB_DEMO}/${last < TODAY ? TODAY : last}`, pm:`#/client/${ONB_DEMO}`};
   /* карточка шага в горизонтальной ленте: сначала невыполненные (следующий — первым), пройденные — в конце */
+  /* у каждого невыполненного шага — кнопка шага и «Пропустить»: пропущенный шаг засчитывается */
   const card = x => { const i = st.indexOf(x), [t, s, b] = ONB_T[x.k] || [x.n, '', 'Открыть'], cls = `ocard${x.done ? ' done' : ''}${x === next ? ' next' : ''}`;
-    const inner = `<span class="oc-h"><span class="ock">${x.done ? I.check : i + 1}</span><b>${h(t)}</b></span><s>${x.done ? 'Готово' : h(s)}</s>${x.done ? '' : `<span class="cbtn">${b}</span>`}`;
-    return x.done ? `<div class="${cls}">${inner}</div>` : href[x.k] ? `<a class="${cls}" href="${href[x.k]}">${inner}</a>`
-      : x.k === 'reply' ? `<button class="${cls}" data-act="reply" data-key="${h(x.key)}">${inner}</button>` : `<button class="${cls}" data-act="invite">${inner}</button>` };
+    const head = `<span class="oc-h"><span class="ock">${x.done ? I.check : i + 1}</span><b>${h(t)}</b></span><s>${x.done ? 'Готово' : h(s)}</s>`;
+    if(x.done) return `<div class="${cls}">${head}</div>`;
+    const act = href[x.k] ? `<a class="cbtn" href="${href[x.k]}">${b}</a>`
+      : x.k === 'reply' ? `<button class="cbtn" data-act="reply" data-key="${h(x.key)}">${b}</button>` : `<button class="cbtn" data-act="invite">${b}</button>`;
+    return `<div class="${cls}">${head}<span class="oc-a">${act}<button class="oskip" data-act="onb-skip" data-k="${x.k}">Пропустить</button></span></div>` };
   const order = [...st.filter(x => !x.done), ...st.filter(x => x.done)];
   return `<section class="mod onbm${all ? ' fin' : ''}">
     <div class="mod-h"><b>${all ? 'Все шаги пройдены' : 'Первые шаги'}<s>${n} из ${st.length}</s></b>
@@ -1029,6 +1032,7 @@ const ACT = {
     confirmSheet('gdel', `Удалить группу «${G.n}»?`, 'Тренировки, которые уже стоят у участников, останутся у них. Вернуть группу нельзя', 'Удалить группу', 'g-del-ok', `data-id="${G.id}"`) },
   'g-del-ok': b => { const G = grp(b.dataset.id); if(!G) return; const n = G.n; groupDelete(G); saveGroups(); closeSheet(true); APP.gEdit = null; go('#/clients/groups'); say(`Группа «${n}» удалена`) },
   'onb-fold': () => { const o = onbState(); o.fold = !o.fold; saveState(); render() },
+  'onb-skip': b => { const o = onbState(); (o.skip ||= {})[b.dataset.k] = true; saveState(); render(); say('Шаг пропущен') },
   'onb-hide': () => { onbState().hidden = true; saveState(); render(); say('Блок «Первые шаги» убран') },
   pm: b => sheetPM(b.dataset.id),
   unclosed: b => sheetUnclosed(b.dataset.d),

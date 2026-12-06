@@ -639,7 +639,7 @@ const onbExN = c => { try{ return (JSON.parse(c).b || []).reduce((n, b) => n + (
 function onbSteps(){
   /* Демо-клиента убрали — шаги на нём уже не нужны. o.all — чек-лист отмечен
      пройденным целиком (?new=done). Шаги проходят в любом порядке. */
-  const o = onbState(), gone = !!o.demoGone || !!o.all, bag = (STATE.days || {}).p1 || {};
+  const o = onbState(), gone = !!o.demoGone || !!o.all, bag = (STATE.days || {}).p1 || {}, sk = o.skip || {};
   const days = Object.entries(bag).filter(([i, r]) => r && contentHas(r.c));
   const last = program('p1') ? addDays(dayDate('p1', composedDays('p1') - 1), 1) : null;
   /* Демо-тренировка — день, что был в программе с самого начала; упражнение
@@ -655,7 +655,7 @@ function onbSteps(){
      done:Object.keys(pm).some(k => pm[k] !== pm0[k]) || gone, btn:'К клиентам', href:'clients.html'},
     {k:'invite', n:'Пригласите нового клиента по ссылке',
      done:!!o.invited || !!o.all, btn:'Где взять ссылку', href:'clients.html?onb=invite'},
-  ];
+  ].map(x => sk[x.k] ? {...x, done:true} : x);
 }
 /* Короткое имя в карточках: «Артём К.». */
 const briefName = n => { const w = String(n).replace(/\s*\(.*\)/, '').split(' '); return w.length > 1 ? w[0] + ' ' + w[1][0] + '.' : w[0] };
@@ -676,7 +676,7 @@ function onbHTML(){
   return `<div class="onbw"><section class="onb${all ? ' fin' : ''}${fold ? ' fold' : ''}${enter ? ' enter' : ''}" id="onb">${head}
     <div class="obody"><ol class="osteps">${st.map((x, i) => `<li class="st${x.done ? ' done' : ''}${x === next ? ' next' : ''}${x.done && !shown.includes(x.k) ? ' just' : ''}" style="--i:${i}">
       <span class="ck">${x.done ? ICON.chk : ''}</span>
-      <span class="t">${esc(x.n)}${x.done ? '' : x.href ? ` <a class="ol" href="${x.href}">${esc(x.btn)}</a>` : ` <button class="ol" data-onb="${x.act}">${esc(x.btn)}</button>`}</span>
+      <span class="t">${esc(x.n)}${x.done ? '' : (x.href ? ` <a class="ol" href="${x.href}">${esc(x.btn)}</a>` : ` <button class="ol" data-onb="${x.act}">${esc(x.btn)}</button>`) + ` <button class="ol sk" data-onb="skip" data-k="${x.k}">Пропустить</button>`}</span>
     </li>`).join('')}</ol></div>
   </section></div>`;
 }
@@ -700,6 +700,8 @@ function onbBind(redraw){
     const o = onbState(), a = b.dataset.onb;
     if(a === 'fold'){ o.fold = !o.fold; saveState(); $('#onb').classList.toggle('fold', o.fold); b.textContent = o.fold ? 'Показать' : 'Свернуть' }
     else if(a === 'hide'){ o.hidden = true; saveState(); redraw() }
+    /* пропущенный шаг засчитывается как пройденный */
+    else if(a === 'skip'){ (o.skip ||= {})[b.dataset.k] = true; saveState(); redraw() }
     else if(a === 'invite'){
       try{ navigator.clipboard.writeText(inviteMessage()) }catch(_){}
       o.invited = true; saveState(); toast('Сообщение скопировано — отправьте его клиенту'); redraw();

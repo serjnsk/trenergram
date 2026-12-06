@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Регистрация · Тренерграм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme-01-strava.css">
+<link rel="stylesheet" href="web.css">
+<!-- Smart App Banner («Загрузить» над сайтом) здесь НЕ ставим: регистрация и анкета
+     проходят в браузере, приложение предлагаем только на последнем экране «Всё готово».
+     Иначе тренер уходит в стор до того, как оставил номер (решение 03.12.2026). -->
+</head>
+<body>
+<div id="root"></div>
+<script src="flow.js"></script>
+<script src="wiz.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   ПЕРВОЕ КАСАНИЕ ТРЕНЕРА · сайт — один файл на все веб-экраны
+   #signup  регистрация («Начать бесплатно»)     #login   вход
+   #code    код из СМС                            #back    «С возвращением» / «Продолжим»
+   #name    шаг 1 — как вас зовут                 #work    шаг 2 — как вы работаете
+   #video   видео-приветствие (компьютер)         #download шаг 3 — скачайте приложение (телефон)
+   #open    open.trenergram.ru/login — приложение не установлено
+   #client  «Я клиент» с компьютера — скачать клиентское приложение (iOS / Android)
+   Компьютер и телефон — одна вёрстка с разной раскладкой (web.css).
+   ═══════════════════════════════════════════════════════════════ */
+const { esc, fmtPhone } = OB;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const R = $('#root');
+/* ?ph= — стенд открывает экран кода сразу, с номером */
+const S = { cc: 'ru',  role: 'coach', mode: new URLSearchParams(location.search).get('mode') || 'signup', phone: (new URLSearchParams(location.search).get('ph') || '').replace(/\D/g, '').slice(0, 10) };
+const phone = () => OB.isPhone();
+const LOGO_DARK = '../brand/logo/trenergram-logo.svg', LOGO_WHITE = '../brand/logo/trenergram-logo-on-dark.svg';
+const I = {
+  ok: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>',
+  back: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>',
+  arr: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
+  chev: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5 8 9.5l3-3"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  gift: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h11v2.5h-11zM3.5 8.5v5h9v-5M8 6v7.5M8 6S6.6 2.5 5 3.2C3.8 3.7 4.6 6 8 6Zm0 0s1.4-3.5 3-2.8C12.2 3.7 11.4 6 8 6Z"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4 1.2 0 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.3-.9-2.3-4.1ZM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z"/></svg>',
+  gplay: '<svg viewBox="0 0 24 24"><path d="M4 3.2v17.6c0 .4.4.6.7.4l9.6-9.2-9.6-9.2c-.3-.2-.7 0-.7.4Z" fill="#34A853"/><path d="m14.3 12 2.8 2.7 3.5-2c.5-.3.5-1 0-1.3l-3.5-2z" fill="#FBBC04"/><path d="m4.7 20.8 12.4-6.1-2.8-2.7z" fill="#EA4335"/><path d="M4.7 3.2 14.3 12l2.8-2.7z" fill="#4285F4"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.4-2.5M12 20h.01M14.6 10.6A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4.3-2.8M10 5.1A15 15 0 0 1 22 9.5"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>'
+};
+const os = () => OB.env().os === 'android' ? 'android' : 'ios';
+/* Обе кнопки стора всегда: сайт не знает наверняка систему телефона.
+   Первой — система, которую определили по браузеру */
+const stores = (app = 'coach') => {
+  const ap = `<a class="store" href="store.html?app=${app}&os=ios">${I.apple}<span><small>Загрузите в</small><b>App Store</b></span></a>`;
+  const gp = `<a class="store" href="store.html?app=${app}&os=android">${I.gplay}<span><small>Доступно в</small><b>Google Play</b></span></a>`;
+  return `<div class="stores">${os() === 'android' ? gp + ap : ap + gp}</div>`;
+};
+const setHost = h => { document.documentElement.dataset.host = h };
+/* фото онбординга — сгенерированы (Sindikat, Nano Banana Pro), лежат в onboarding/img */
+const PHOTO = { auth: 'img/auth.jpg', s1: 'img/s1.jpg', s2: 'img/s2.jpg' };
+/* кольцо прогресса в плашке «Шаг 1 из 2» */
+const ring = k => { const c = 2 * Math.PI * 7; return `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="#D4D4D8" stroke-width="2.2"/><circle cx="9" cy="9" r="7" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${c * k} ${c}" transform="rotate(-90 9 9)"/></svg>` };
+const pill = i => { const n = phone() ? 3 : 2; return `<span class="pill">${ring(i / n)}Шаг ${i} из ${n}</span>` };
+
+/* ─── маршрутизатор ─── */
+function go(r){ if(location.hash === '#' + r) route(); else location.hash = r }
+addEventListener('hashchange', route);
+function route(){
+  const r = (location.hash || '#signup').slice(1), a = OB.acc();
+  setHost(r === 'open' ? 'open.trenergram.ru' : 'trenergram.ru');
+  document.body.className = r === 'video' ? 'vpage' : '';
+  /* шаги онбординга — только с начатым аккаунтом; иначе к регистрации */
+  if((['name', 'work', 'video', 'download'].includes(r) || r.startsWith('q-')) && !a) return go('signup');
+  /* телефон: шаги — мастер по экрану на вопрос (wiz.js), как мобильный Everfit */
+  if(phone() && (r === 'name' || r === 'work' || r.startsWith('q-'))){
+    const st = r === 'name' ? 'name' : r === 'work' ? OBW.resume(a) : r.slice(2);
+    OBW.render(R, OB.WIZ.includes(st) ? st : 'name', { nav: k => go(k === 'name' ? 'name' : 'q-' + k), done: () => go('download') });
+    return scrollTo(0, 0);
+  }
+  ({ signup: () => auth('signup'), login: () => auth('login'), code, back, name, work, video, download, open: openPage, client }[r] || (() => auth('signup')))();
+  scrollTo(0, 0);
+}
+
+/* ═══════════ РЕГИСТРАЦИЯ И ВХОД ═══════════
+   Как у Everfit: фото на левую половину, справа карточка на сером фоне. */
+function shell(inner, foot = ''){
+  return `<div class="au">
+    <aside class="au-ph" style="background-image:url(${PHOTO.auth});background-position:50% 30%" aria-hidden="true">
+      <div class="au-cap"><img src="${LOGO_WHITE}" alt=""><p>Пишете тренировку как в заметках — клиент получает её в приложении, а вы видите результат. 14 дней всё открыто бесплатно.</p></div>
+    </aside>
+    <main class="au-r">
+      <div class="mlogo"><span class="wmk">Тренерграм</span></div>
+      <div class="card">${inner}</div>
+      ${foot ? `<div class="au-foot">${foot}</div>` : ''}
+    </main>
+  </div>`;
+}
+
+function auth(mode){
+  S.mode = mode;
+  const su = mode === 'signup', env = OB.env();
+  if(!S.phone && env.known === '1') S.phone = OB.DEMO;
+  /* Главное на экране — поле номера. Над ним только «Регистрация», под ним —
+     кнопка, «Войти» и одна строка о документах. В самом низу — короткое
+     «Я клиент →» (клиентов ~10%, они приходят по ссылке тренера), и только
+     на первом экране регистрации. С компьютера оно ведёт на страницу
+     скачивания с выбором iOS / Android (#client), с телефона — сразу в стор
+     своей системы. */
+  const foot = su ? '<p class="iscli"><button id="iscli">Я клиент →</button></p>' : '';
+  R.innerHTML = shell(`
+      <h1>${su ? 'Регистрация' : 'Вход'}</h1>
+      <div class="fld main">${OB.ccPick(S.cc)}<input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Номер телефона"></div>
+      <button class="btn wide" id="get" disabled>${su ? 'Начать бесплатно' : 'Получить код'}${I.arr}</button>
+      <p class="sw">${su ? 'Уже есть аккаунт? <a class="lnk" href="#login">Войти</a>' : 'Ещё нет аккаунта? <a class="lnk" href="#signup">Зарегистрироваться</a>'}</p>
+      ${su ? `<p class="legal">Нажимая «Начать бесплатно», вы даёте <a href="#" onclick="return false">согласие на обработку персональных данных</a> и принимаете <a href="#" onclick="return false">условия сервиса</a> и <a href="#" onclick="return false">политику конфиденциальности</a>.</p>` : ''}`, foot);
+  const ic = $('#iscli'); if(ic) ic.onclick = () => { if(phone()) location.href = `store.html?app=client&os=${os()}`; else go('client') };
+  const get = $('#get');
+  const tel = OB.bindTel(R, S, () => { get.disabled = !OB.telOk(S.cc, S.phone) });
+  tel.onkeydown = e => { if(e.key === 'Enter' && !get.disabled) get.click() };
+  get.onclick = () => go('code');
+  if(!phone()) tel.focus();
+}
+
+/* ─── код из СМС ─── */
+let rsT = 0;
+function code(){
+  if(!OB.telOk(S.cc, S.phone)) return go(S.mode);
+  R.innerHTML = shell(`
+      <h1>Введите код</h1>
+      <p class="sub">Отправили СМС на <b>${OB.telShow(OB.telKey(S.cc, S.phone))}</b></p>
+      <label class="otp" id="otp"><input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Код из СМС"><span></span><span></span><span></span><span></span></label>
+      <p class="resend" id="rs"></p>
+      <p class="resend" style="margin-top:0"><button data-back>Изменить номер</button></p>`,
+    '<p class="legal">В прототипе подходит любой код</p>');
+  const cd = $('#cd'), otp = $('#otp');
+  const paint = () => $$('#otp span').forEach((s, i) => { s.textContent = cd.value[i] || ''; s.classList.toggle('at', i === Math.min(cd.value.length, 3)) });
+  cd.onfocus = () => otp.classList.add('focus'); cd.onblur = () => otp.classList.remove('focus');
+  cd.oninput = () => { cd.value = cd.value.replace(/\D/g, '').slice(0, 4); paint(); if(cd.value.length === 4) check() };
+  $$('[data-back]').forEach(b => b.onclick = () => { clearInterval(rsT); go(S.mode) });
+  resend(); paint(); setTimeout(() => cd.focus(), 30);
+  function check(){
+    otp.classList.add('wait'); cd.disabled = true; clearInterval(rsT);
+    $('#rs').innerHTML = '<span class="spin"></span>Проверяем код…';
+    setTimeout(() => {
+      const key = OB.telKey(S.cc, S.phone), r = OB.afterCode(key);
+      if(r.to === 'new'){ OB.startAcc(key, phone() ? 'mweb' : 'web'); return go('name') }
+      S.res = r; go('back');
+    }, 700);
+  }
+}
+function resend(){
+  let n = 59; clearInterval(rsT);
+  const p = () => { const el = $('#rs'); if(!el){ clearInterval(rsT); return }
+    el.innerHTML = n > 0 ? `Отправить код повторно через 0:${String(n).padStart(2, '0')}` : '<button id="re">Отправить код повторно</button>';
+    if(n <= 0){ clearInterval(rsT); $('#re').onclick = resend } n-- };
+  p(); rsT = setInterval(p, 1000);
+}
+
+/* ─── номер знакомый: вход или продолжение онбординга ─── */
+function back(){
+  const r = S.res; if(!r) return go('signup');
+  const a = r.acc, known = r.to === 'known';
+  const first = known ? (a && a.first) || 'Сергей' : a.first;
+  const ini = known ? ((a && a.first ? a.first[0] + (a.last || '')[0] : 'СК')) : ((a.first || '')[0] || '') + ((a.last || '')[0] || '');
+  const next = known ? (phone() ? '../trainer/app.html?new=0' : '../index.html?new=0')
+    : '#' + (r.to === 'final' ? (phone() ? 'download' : 'video') : r.to);
+  R.innerHTML = shell(`<div class="hello">
+      <div class="av">${esc((ini || 'Т').toUpperCase())}</div>
+      <h1>${known ? 'С возвращением' + (first ? ', ' + esc(first) : '') + '!' : 'Продолжим' + (first ? ', ' + esc(first) : '') + '!'}</h1>
+      <p class="sub">${known ? (S.mode === 'signup' ? 'Этот номер уже зарегистрирован — открываем ваш кабинет' : 'Открываем ваш кабинет')
+        : 'Аккаунт с этим номером уже есть — начнём с того места, где вы остановились'}</p>
+      <p class="resend"><span class="spin"></span>${known ? 'Загружаем данные…' : 'Секунду…'}</p>
+    </div>`);
+  setTimeout(() => { next[0] === '#' ? go(next.slice(1)) : location.href = next }, 1400);
+}
+
+/* ═══════════ ШАГИ ОНБОРДИНГА ═══════════
+   Компьютер: 2 шага + видео; телефон: 3 шага, третий — скачать приложение.
+   Карточка как у Everfit: фото слева, справа логотип и «Шаг N из M». */
+function stepShell(i, photo, body){
+  return `<div class="page"><div class="st">
+    <div class="st-ph" style="background-image:url(${photo})" aria-hidden="true"></div>
+    <div class="st-r">
+      <div class="st-h"><img class="logo" src="${LOGO_DARK}" alt="Тренерграм">${pill(i)}</div>
+      <div class="st-b">${body}</div>
+    </div>
+  </div></div>`;
+}
+
+function name(){
+  const a = OB.acc();
+  R.innerHTML = stepShell(1, PHOTO.s1, `<div class="s1">
+      <h1>Приятно познакомиться!<br>Как вас зовут?</h1>
+      <div class="fld"><input id="fn" autocomplete="given-name" placeholder="Имя" aria-label="Имя" value="${esc(a.first)}"></div>
+      <div class="fld"><input id="ln" autocomplete="family-name" placeholder="Фамилия" aria-label="Фамилия" value="${esc(a.last)}"></div>
+      ${a.ref ? `<div class="ref">${I.gift}<span>Приглашение от <b>${esc(OB.REF.who)}</b> · код ${esc(a.ref)} применён</span></div>` : ''}
+      <button class="btn wide" id="nx" disabled>Продолжить${I.arr}</button>
+    </div>`);
+  const fn = $('#fn'), ln = $('#ln'), nx = $('#nx');
+  const ok = () => { nx.disabled = !(fn.value.trim() && ln.value.trim()) };
+  [fn, ln].forEach(x => { x.oninput = ok; x.onkeydown = e => { if(e.key === 'Enter' && !nx.disabled) nx.click() } });
+  /* код партнёра приходит только из ссылки trenergram.ru/p/КОД — вручную не вводится */
+  nx.onclick = () => { OB.patch({ first: fn.value.trim(), last: ln.value.trim(), stage: 'work' }); go('work') };
+  ok(); if(!phone() && !fn.value) fn.focus();
+}
+
+function work(){
+  const a = OB.acc(), an = a.answers || (a.answers = { goals: [] });
+  an.goals ||= [];
+  /* Шаг 2 на компьютере — вопросы по одному. Сначала виден только первый;
+     ответ складывается в предложение сверху («Я тренер в тренажёрном зале.
+     Работаю на себя. …»), под ним появляется следующий вопрос. Ответ в
+     предложении можно поменять — пилюля открывает список. После всех вопросов —
+     цели и «Далее». «Откуда узнали» можно пропустить. */
+  const SEQ = ['role', 'place', 'clients', 'where', 'format', 'tool', 'src'];
+  const qOf = id => OB.Q.find(x => x.id === id);
+  /* ответ засчитан, только если он есть среди вариантов (старые сохранённые ответы — нет) */
+  const has = id => !!OB.optName(id, an[id]);
+  const done = id => has(id) || (id === 'src' && a.srcSkip);
+  const sel = id => { const q = qOf(id);
+    return `<label class="sel"><b>${esc(OB.optName(id, an[id]))}</b>${I.chev}<select data-q="${id}" aria-label="${esc(q.row)}">
+      ${q.opts.map(([v, t]) => `<option value="${v}" ${an[id] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>` };
+  const cl = id => `<span class="cl"><span>${qOf(id).pre}</span>${sel(id)}<span>.</span></span>`;
+  R.innerHTML = stepShell(2, PHOTO.s2, `<div class="s2">
+      <h1>${esc(a.first)}, привет! 👋<span>Помогите настроить ваш аккаунт</span></h1>
+      <div id="qs"></div>
+    </div>
+    <div class="st-f r"><button class="btn" id="nx" disabled>Далее</button></div>`);
+  const nx = $('#nx'), qs = $('#qs');
+  function draw(anim){
+    const cur = SEQ.find(id => !done(id)), said = SEQ.filter(has);
+    const q = cur && qOf(cur);
+    qs.innerHTML = `${said.length ? `<p class="sent">${said.map(cl).join(' ')}</p>` : ''}
+      ${q ? `<div class="qnow${anim ? ' in' : ''}">
+          <h3 class="qn-t">${esc(q.t)}${q.req ? '' : ' <s>по желанию</s>'}</h3>
+          <div class="opts${q.opts.length > 4 ? ' two' : ''}">${q.opts.map(([v, , card, em]) => `<button class="opt" data-v="${v}">${OBW.em(em)}${esc(card)}</button>`).join('')}</div>
+          ${q.req ? '' : '<button class="skip ul" id="skip">Пропустить</button>'}
+        </div>`
+      : `<div class="qnow${anim ? ' in' : ''}">
+          <h3 class="qn-t">Что хотите наладить в первую очередь? <s>можно несколько</s></h3>
+          <div class="chips">${OB.GOALS.map(([k, t]) => `<button class="chip" data-g="${k}" aria-pressed="false"><span class="box">${I.ok}</span>${esc(t)}</button>`).join('')}</div>
+        </div>`}`;
+    $$('select[data-q]', qs).forEach(s => s.onchange = () => { an[s.dataset.q] = s.value; OB.patch({ answers: an }); draw(false) });
+    $$('.opt', qs).forEach(b => b.onclick = () => { an[cur] = b.dataset.v; OB.patch({ answers: an }); next() });
+    const sk = $('#skip'); if(sk) sk.onclick = () => { a.srcSkip = true; OB.patch({ srcSkip: true }); next() };
+    $$('.chip', qs).forEach(b => b.onclick = () => { const g = b.dataset.g, i = an.goals.indexOf(g); i > -1 ? an.goals.splice(i, 1) : an.goals.push(g); OB.patch({ answers: an }); sync() });
+    sync();
+  }
+  function next(){ draw(true); const f = $('.qnow .opt, .qnow .chip'); if(f && document.activeElement && document.activeElement !== document.body) f.focus({ preventScroll: true }) }
+  function sync(){
+    $$('.chip').forEach(b => { const on = an.goals.includes(b.dataset.g); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+    nx.disabled = !(OB.answersOk(an) && SEQ.every(done));
+  }
+  nx.onclick = () => { OB.patch({ answers: an, stage: 'final' }); go(phone() ? 'download' : 'video') };
+  draw(false);
+}
+
+/* ═══════════ ВИДЕО-ПРИВЕТСТВИЕ (компьютер) — окно на тёмном фоне, как у Everfit ═══════════ */
+function video(){
+  const a = OB.acc();
+  R.innerHTML = `<div class="page"><div class="vd" role="dialog" aria-label="Видео-приветствие">
+    <div class="vid" id="vid">
+      <video id="v" src="../brand/animation/trenergram-barbell.mp4" poster="img/poster.jpg" playsinline preload="none"></video>
+      <div class="ph"><small>Платформа для тренеров</small><b>Добро пожаловать<br>в <em>Тренерграм</em></b></div>
+      <button class="play" id="pl" aria-label="Смотреть видео">${I.play}</button>
+      <span class="len">1:30</span>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="vd-b">
+      <h1>Добро пожаловать в Тренерграм, ${esc(a.first || 'тренер')}!</h1>
+      <p>Полторы минуты о главном — и вы готовы к первому клиенту. Ролик можно пересмотреть в «Начале работы».</p>
+      <button class="btn" id="go">Продолжить</button>
+    </div>
+  </div></div>`;
+  const v = $('#v'), vid = $('#vid');
+  /* В прототипе вместо ролика — анимация знака; полоса — условные 1:30 */
+  $('#pl').onclick = () => { vid.classList.add('on'); v.loop = true; v.play().catch(() => {});
+    const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 6000); $('#bar').style.width = k * 100 + '%'; if(k > .5) OB.mark('video'); if(k < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) };
+  /* видео показано в конце онбординга — в «Начале работы» шаг уже отмечен (ролик можно пересмотреть там) */
+  $('#go').onclick = () => { OB.mark('video'); OB.patch({ stage: 'done' }); location.href = 'start.html?new=1' };
+}
+
+/* ═══════════ ФИНАЛ НА ТЕЛЕФОНЕ — «ВСЁ ГОТОВО» ═══════════
+   По экрану Everfit «Unlock the full power on desktop»: сверху ноутбук
+   с кабинетом и телефон с приложением на фирменном градиенте, ниже на
+   тёмном — что дальше. Главное — поставить приложение (оба стора), второе —
+   ссылка на кабинет в СМС: почты у нас нет, номер есть. */
+function download(){
+  const a = OB.acc();
+  const mini = `<div class="mk" aria-hidden="true">
+      <div class="mk-lap"><div class="mk-scr"><i class="mk-sb"></i><div class="mk-main"><b></b><span></span><span></span><span class="o"></span><span></span></div></div><i class="mk-base"></i></div>
+      <div class="mk-ph"><div class="mk-ps"><b></b><span class="o"></span><span></span><span></span><span></span></div></div>
+    </div>`;
+  R.innerHTML = `<div class="fin">
+    <div class="fin-hero"><img class="fin-logo" src="../brand/logo/trenergram-logo-white.svg" alt="Тренерграм">${mini}</div>
+    <div class="fin-b">
+      <h1>Всё готово, ${esc(a.first || 'тренер')}!</h1>
+      <p>Ведите клиентов из зала в приложении, а большие программы собирайте в кабинете на <b>trenergram.ru</b>. Вход везде по номеру <b>${OB.telShow(a.phone).replace(' ', '&nbsp;')}</b>.</p>
+      ${stores()}
+      <button class="fin-sms" id="sms">Прислать ссылку на кабинет в СМС</button>
+      <a class="fin-alt" href="../trainer/app.html?new=1">Продолжить в браузере</a>
+    </div>
+  </div>`;
+  $('#sms').onclick = e => { e.currentTarget.textContent = 'Отправили на ' + OB.telShow(a.phone); e.currentTarget.disabled = true };
+}
+
+/* ═══════════ open.trenergram.ru/login — ПРИЛОЖЕНИЕ НЕ УСТАНОВЛЕНО ═══════════
+   Эта страница видна, только когда приложения нет: если оно стоит, ссылка
+   open.trenergram.ru/login (Universal Link / App Link) открывает его сразу. */
+function openPage(){
+  R.innerHTML = `<div class="page"><div class="dl">
+    <div class="dl-h"><img class="logo" src="${LOGO_DARK}" alt="Тренерграм"></div>
+    <img class="ic" src="../assets/app/icon-180.png" alt="">
+    <h1>Тренерграм Тренер — в приложении</h1>
+    <p>Похоже, приложение ещё не установлено. Поставьте его и войдите по номеру телефона — всё, что есть в кабинете, будет и в телефоне.</p>
+    ${stores()}
+    <a class="alt" href="web.html#login">Войти в браузере</a>
+    <p class="sw">Нет аккаунта? <a class="lnk" href="web.html#signup">Зарегистрироваться</a></p>
+  </div></div>`;
+}
+
+/* ═══════════ trenergram.ru/client — «Я КЛИЕНТ» С КОМПЬЮТЕРА ═══════════
+   Клиенту на сайте делать нечего: регистрации нет, всё в приложении.
+   Даём обе кнопки — система телефона с компьютера неизвестна. С телефона
+   сюда не попадают: «Я клиент →» сразу открывает стор своей системы. */
+function client(){
+  setHost('trenergram.ru/client');
+  R.innerHTML = `<div class="page"><div class="dl">
+    <div class="dl-h"><img class="logo" src="${LOGO_DARK}" alt="Тренерграм"></div>
+    <img class="ic" src="../brand/logo/trenergram-avatar.png" alt="">
+    <h1>Приложение для клиентов</h1>
+    <p>Регистрироваться на сайте не нужно. Скачайте приложение на телефон и войдите по номеру, который вы дали тренеру, — тренировки уже будут там.</p>
+    ${stores('client')}
+    <a class="alt" href="web.html#signup">← Я тренер</a>
+  </div></div>`;
+}
+
+route();
+</script>
+</body>
+</html>

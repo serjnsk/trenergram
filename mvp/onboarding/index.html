@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Первое касание тренера · стенд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme-01-strava.css">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   СТЕНД «ПЕРВОЕ КАСАНИЕ ТРЕНЕРА» — регистрация и онбординг (03.12.2026)
+   Слева — условия сценария и карта экранов по точкам входа, в центре —
+   окно компьютера 1920×1080 или телефон, справа — описание экрана для
+   команды: что на экране, логика, что нужно в разработке.
+   Устроен как стенды приложений (trainer/index.html, client/index.html).
+   ═══════════════════════════════════════════════════════════════ */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx1);font:400 14px/1.5 var(--ui);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:var(--acc-d)}
+.cols{display:grid;grid-template-columns:340px minmax(0,1fr) 420px;height:100vh}
+@media(max-width:1500px){.cols{grid-template-columns:310px minmax(0,1fr) 360px}}
+
+.map{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.mh{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.wm{font:900 15px/1 "Montserrat",var(--ui);letter-spacing:-.04em;text-transform:uppercase;color:var(--ink)}
+.mh .sub{font-size:13px;color:var(--tx3);margin-top:6px}
+.params{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.prm{display:flex;flex-direction:column;gap:5px}
+.prm>span{font-size:13px;font-weight:500;color:var(--tx2)}
+.prm .hint{font-size:12px;color:var(--tx4);line-height:1.4}
+.seg{display:flex;background:var(--bg);border-radius:var(--rad-m);padding:3px;gap:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{flex:1 1 0;height:28px;padding:0 10px;border-radius:6px;font-size:12.5px;font-weight:500;color:var(--tx2);white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+.accst{margin-top:14px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--rad-m);background:var(--s2);font-size:12.5px;color:var(--tx2)}
+.accst b{color:var(--ink);font-weight:600}
+.accst button{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--acc-d);white-space:nowrap}
+
+.tree{flex:1;overflow-y:auto;padding:8px 10px 30px}
+.flow{padding:12px 8px 4px}
+.flow b{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3)}
+.flow s{display:block;text-decoration:none;font-size:12px;color:var(--tx4);line-height:1.35;margin-top:2px}
+.it{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:34px;padding:6px 8px;border-radius:var(--rad-s);position:relative}
+.it:hover{background:var(--s2)}
+.it.on{background:var(--acc-a)}
+.it.on::before{content:"";position:absolute;left:-8px;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--acc)}
+.it .cd{font:500 12px/1 var(--mono);color:var(--tx3);min-width:28px}
+.it.on .cd{color:var(--acc-d)}
+.it .nm{flex:1;min-width:0;font-weight:500;line-height:1.3}
+.it.on .nm{font-weight:600;color:var(--ink)}
+.it .dv{font-size:11px;font-weight:600;border-radius:8px;padding:1px 6px;flex:none;color:var(--tx3);background:var(--s1)}
+.it .dv.app{color:#1E5BD8;background:#EAF2FF}
+.it.ov{margin-bottom:4px}
+
+.stage{background:var(--page);display:flex;flex-direction:column;min-width:0;min-height:0}
+.tools{display:flex;align-items:center;gap:8px;padding:12px 16px;justify-content:center;flex-wrap:wrap}
+.ib{width:34px;height:34px;display:grid;place-items:center;color:var(--tx2);border-radius:var(--rad-m);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.ib:hover{color:var(--ink)}
+.ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dims{font:500 12px/1 var(--mono);color:var(--tx3)}
+.area{flex:1;min-height:0;position:relative;overflow:hidden}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0}
+/* окно компьютера */
+.win{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.08)}
+.wbar{height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#E9E9EB;border-bottom:1px solid #D9D9DC}
+.wbar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.wbar i:nth-child(2){background:#FEBC2E}.wbar i:nth-child(3){background:#28C840}
+.wbar .url{margin:0 auto;width:560px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font:500 14px/1 -apple-system,"Inter",sans-serif;color:#3C3C43}
+.wbar .url svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+/* телефон */
+.phone{background:#0d0d0f;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 0 0 1.5px #2a2a2e}
+.scrn{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+iframe{display:block;flex:none;border:0;background:#fff}
+.sys{position:absolute;left:0;right:0;pointer-events:none;color:#141414;z-index:2}
+.sys.top{top:0}.sys.bot{bottom:0}
+.sys .tm{position:absolute;font:600 16px/1 -apple-system,"Inter",sans-serif}
+.sys .isl{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:18px;background:#000}
+.sys .ic{position:absolute;display:flex;gap:6px;align-items:center}
+.sys .ic svg{fill:currentColor}
+.sys .hi{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#141414}
+.scrn.dk .sys{color:#fff}.scrn.dk .sys .hi{background:#fff}
+.bro{flex:none;position:relative;background:#F7F7F7;color:#141414;display:none}
+.bro.on{display:block}
+.bro .pill{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px -8px rgba(0,0,0,.25);font:500 15px/1 -apple-system,"Inter",sans-serif}
+.bro svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* схема флоу */
+.ovw{position:absolute;inset:0;overflow:auto;padding:24px 28px 40px;display:none}
+.ovw.on{display:block}
+.ovw .card{max-width:980px;margin:0 auto;background:#fff;border-radius:16px;padding:24px 28px;box-shadow:0 0 0 1px var(--line)}
+.ovw h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.ovw p{margin:6px 0 0;color:var(--tx3)}
+.ovw svg{display:block;width:100%;height:auto;margin-top:16px}
+.ovw .nd{cursor:pointer}
+.ovw .nd:hover rect{stroke-width:1.5}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--tx3)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;border-radius:3px}
+
+.info{border-left:1px solid var(--line);overflow-y:auto;padding:22px 24px 40px}
+.crumbs{font-size:13px;color:var(--tx3)}
+.ttl{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px}
+.ttl .cd{font:500 14px/1 var(--mono);color:var(--acc-d)}
+.ttl h1{font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:600;background:var(--s1);color:var(--tx2);text-decoration:none}
+.chip.app{background:#EAF2FF;color:#1E5BD8}
+.chip.pg{font:500 12px/1 var(--mono);background:none;box-shadow:inset 0 0 0 1px var(--line2)}
+.chip.pg:hover{color:var(--acc-d);box-shadow:inset 0 0 0 1px var(--acc)}
+.info h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);margin:24px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.info ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.info li{margin-bottom:6px}
+.info li::marker{color:var(--tx4)}
+.info p{margin:0 0 8px;color:var(--tx2);font-size:14.5px;line-height:1.55}
+.info .out{margin-top:14px;padding:10px 12px;border-radius:var(--rad-m);background:#FFF8E6;color:#7A5A00;font-size:13.5px}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:26px}
+.nav2 button{font-size:13.5px;font-weight:600;color:var(--acc-d);min-height:32px}
+.nav2 button:disabled{color:var(--tx4);cursor:default}
+.keys{margin-top:22px;font-size:12.5px;color:var(--tx4)}
+.keys kbd{font:500 11.5px/1 var(--mono);color:var(--tx3);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+</style>
+</head>
+<body>
+<div class="cols">
+  <aside class="map">
+    <div class="mh">
+      <div class="wm">Тренерграм</div>
+      <div class="sub">Первое касание тренера · регистрация и онбординг · стенд</div>
+      <div class="params" id="params"></div>
+      <div class="accst" id="accst"></div>
+    </div>
+    <nav class="tree" id="tree"></nav>
+  </aside>
+  <section class="stage">
+    <div class="tools">
+      <button class="ib" id="reload" title="Открыть экран заново (R)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/></svg></button>
+      <a class="ib" id="newtab" target="_blank" rel="noopener" title="Открыть страницу в новой вкладке"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <span class="dims" id="dims"></span>
+    </div>
+    <div class="area" id="area">
+      <div class="dev" id="dev"></div>
+      <div class="ovw" id="ovw"></div>
+    </div>
+  </section>
+  <aside class="info" id="info"></aside>
+</div>
+<script src="flow.js"></script>
+<script src="map.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = OB.esc;
+const IDS = Object.keys(OB_SCREENS);
+const PARAMS = [
+  { id: 'os', name: 'Телефон', opts: [['ios', 'iPhone'], ['android', 'Android']], hint: 'Какой стор предлагать и как выглядит телефон' },
+  { id: 'known', name: 'Номер', opts: [['0', 'Новый'], ['1', 'Зарегистрирован']], hint: 'Зарегистрирован — после кода «С возвращением» и кабинет' },
+  { id: 'app', name: 'Приложение на телефоне', opts: [['0', 'Не установлено'], ['1', 'Установлено']], hint: 'Для «Войти» с мобильного сайта (L1). «Открыть» в сторе ставит «Установлено»' },
+  { id: 'ref', name: 'Партнёрская ссылка', opts: [['0', 'Нет'], ['1', 'Есть']], hint: 'Пришёл по trenergram.ru/p/КОД — код подставлен на шаге 1' }
+];
+const PHONES = {
+  ios: { name: 'iPhone', w: 390, h: 844, r: 50, pad: 12, sa: [47, 34], web: [47, 84] },
+  android: { name: 'Android', w: 412, h: 892, r: 30, pad: 9, sa: [28, 16], web: [84, 16] }
+};
+const st = { id: 'ovw' };
+try { st.id = localStorage.getItem('obs.id') || 'ovw' } catch (e) {}
+/* ?s=код_экрана — ссылка сразу на экран (для обсуждения с командой) */
+const S0 = new URLSearchParams(location.search).get('s'); if (S0) st.id = S0;
+if (st.id !== 'ovw' && !OB_SCREENS[st.id]) st.id = 'ovw';
+const fr = document.createElement('iframe'); fr.title = 'Экран';
+const fwin = () => { try { return fr.contentWindow } catch (e) { return null } };
+
+/* ── параметры сценария ── */
+function params(){
+  const e = OB.env();
+  $('params').innerHTML = PARAMS.map(p => `<div class="prm"><span>${p.name}</span><div class="seg">${p.opts.map(([v, n]) => `<button class="${e[p.id] === v ? 'on' : ''}" data-p="${p.id}" data-v="${v}">${n}</button>`).join('')}</div><div class="hint">${p.hint}</div></div>`).join('');
+  $('params').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    OB.ls.set('ob.env', Object.assign(OB.env(), { [b.dataset.p]: b.dataset.v }));
+    params(); if (b.dataset.p === 'os') build(); open(true) });
+  accst();
+}
+const STAGE = { name: 'шаг 1', work: 'шаг 2', final: 'видео не показано', done: 'онбординг пройден' };
+function accst(){
+  const a = OB.acc();
+  if (!a) { $('accst').innerHTML = '<span>Аккаунта ещё нет — начните с регистрации</span>'; return }
+  const p = OB.progress(a, 'desk');
+  $('accst').innerHTML = `<span><b>${OB.telShow(a.phone)}</b> · ${STAGE[a.stage] || a.stage}${a.stage === 'done' ? ` · шаги ${p.n}/${p.of}` : ''}</span><button id="rst">Сбросить</button>`;
+  $('rst').onclick = () => { OB.reset(); accst(); open(true) };
+}
+
+/* ── карта ── */
+function tree(){
+  $('tree').innerHTML = `<button class="it ov${st.id === 'ovw' ? ' on' : ''}" data-id="ovw"><span class="cd">◎</span><span class="nm">Схема флоу и решения</span></button>`
+    + OB_GROUPS.map(g => `<div class="flow"><b>${g.name}</b><s>${g.sub}</s></div>`
+      + IDS.filter(id => OB_SCREENS[id].grp === g.id).map(id => { const s = OB_SCREENS[id];
+        return `<button class="it${id === st.id ? ' on' : ''}" data-id="${id}"><span class="cd">${s.code}</span><span class="nm">${esc(s.name)}</span><span class="dv${s.plat === 'app' ? ' app' : ''}">${s.dev === 'desk' ? '1920' : s.plat === 'app' ? 'прил.' : 'веб'}</span></button>` }).join('')).join('');
+  $('tree').querySelectorAll('[data-id]').forEach(b => b.onclick = () => go(b.dataset.id, true));
+}
+function go(id, prepare){
+  st.id = id; try { localStorage.setItem('obs.id', id) } catch (e) {}
+  if (prepare && id !== 'ovw') prep(OB_SCREENS[id]);
+  build(); open(true); tree(); info();
+}
+
+/* Состояние, без которого экран не откроется: стенд заводит аккаунт сам.
+   Уже есть аккаунт дальше нужного шага — не трогаем. */
+const RANK = { name: 1, work: 2, final: 3, done: 4 };
+function prep(s){
+  if (s.fresh) { const a = OB.acc(); if (a && a.phone === PH) OB.reset(); return }
+  if (!s.prep) return;
+  const need = s.prep.replace('-mweb', ''), a = OB.acc();
+  if (s.prep === 'final-mweb') { mk('final', 'mweb'); return }
+  /* анкету стенд всегда открывает с чистого листа — чтобы пройти её с первого вопроса */
+  if (need === 'work') { mk('work', s.dev === 'desk' ? 'web' : s.plat === 'app' ? 'app' : 'mweb', true); return }
+  if (a && (RANK[a.stage] || 0) >= RANK[need]) return;
+  mk(need, s.dev === 'desk' ? 'web' : s.plat === 'app' ? 'app' : 'mweb');
+}
+function mk(stage, platform, clean){
+  const a = OB.acc() && OB.acc().phone === PH ? OB.acc() : OB.startAcc(PH, platform);
+  a.platform = platform; a.stage = stage;
+  if (clean) { a.answers = { goals: [] }; delete a.srcSkip }
+  if (RANK[stage] >= 2 && !a.first) { a.first = 'Алексей'; a.last = 'Смирнов' }
+  if (RANK[stage] >= 3 && !OB.answersOk(a.answers)) a.answers = JSON.parse(JSON.stringify(OB.DEMO_ANS));
+  /* с компьютера и в приложении видео — последний экран онбординга: к «Началу работы» шаг уже пройден */
+  if (RANK[stage] >= 4 && platform !== 'mweb') a.video = true;
+  OB.save(a);
+}
+
+/* ── устройство ── */
+let DEV = null;
+function build(){
+  const s = OB_SCREENS[st.id];
+  $('ovw').classList.toggle('on', !s);
+  $('dev').style.display = s ? '' : 'none';
+  if (!s) { overview(); $('dims').textContent = 'Схема'; return }
+  const kind = s.dev === 'desk' ? 'desk' : 'phone:' + (OB.env().os === 'android' ? 'android' : 'ios') + ':' + s.plat;
+  if (DEV !== kind) {
+    DEV = kind;
+    if (s.dev === 'desk') {
+      $('dev').innerHTML = '<div class="win" id="win"><div class="wbar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 16 16"><rect x="4" y="7" width="8" height="6" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg><span id="host">trenergram.ru</span></span></div></div>';
+      fr.width = 1920; fr.height = 1080; delete fr.dataset.sa;
+      $('win').append(fr);
+    } else {
+      const d = phone(), app = s.plat === 'app', top = app ? 0 : d.web[0], bot = app ? 0 : d.web[1];
+      $('dev').innerHTML = `<div class="phone" style="padding:${d.pad}px;border-radius:${d.r + d.pad}px"><div class="scrn" id="scrn" style="width:${d.w}px;height:${d.h}px;border-radius:${d.r}px">
+        <div class="bro${top ? ' on' : ''}" id="broT" style="height:${top}px"></div><div class="bro${bot ? ' on' : ''}" id="broB" style="height:${bot}px"></div>
+        <div class="sys top" id="sysT"></div><div class="sys bot" id="sysB"></div></div></div>`;
+      fr.width = d.w; fr.height = d.h - top - bot;
+      if (app) fr.dataset.sa = d.sa.join(','); else delete fr.dataset.sa;
+      $('scrn').insertBefore(fr, $('broB'));
+      sys(app);
+    }
+  }
+  const d = phone();
+  $('dims').textContent = s.dev === 'desk' ? 'Компьютер · 1920 × 1080' : `${d.name} · ${s.plat === 'app' ? 'приложение' : 'браузер'} · ${d.w} × ${d.h}`;
+  fit();
+}
+const phone = () => PHONES[OB.env().os === 'android' ? 'android' : 'ios'];
+function sys(app){
+  const ios = OB.env().os !== 'android', d = phone();
+  const icons = '<svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12" width="26" height="12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2"/></svg>';
+  $('sysT').style.height = d.sa[0] + 'px';
+  $('sysT').innerHTML = ios ? `<span class="tm" style="left:42px;top:17px">9:41</span><span class="isl"></span><span class="ic" style="right:30px;top:18px">${icons}</span>`
+    : `<span class="tm" style="left:18px;top:8px;font:500 13px/1 Roboto,Inter,sans-serif">9:41</span><span class="ic" style="right:16px;top:9px">${icons}</span>`;
+  $('sysB').style.height = d.sa[1] + 'px';
+  $('sysB').innerHTML = app ? (ios ? '<i class="hi"></i>' : '<i class="hi" style="width:108px;margin-left:-54px;height:4px;opacity:.5"></i>') : '';
+  bars();
+}
+/* полосы браузера: Safari — адрес внизу, Chrome — сверху; адрес — из страницы во фрейме */
+function host(){ try { const w = fwin(); return w.document.documentElement.dataset.host || (w.location.pathname.includes('/landing/') ? 'trenergram.ru' : 'trenergram.ru') } catch (e) { return 'trenergram.ru' } }
+function bars(){
+  const s = OB_SCREENS[st.id]; if (!s) return;
+  if (s.dev === 'desk') { const h = $('host'); if (h) h.textContent = host(); return }
+  if (s.plat === 'app' || !$('broT')) return;
+  const ios = OB.env().os !== 'android', lock = '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
+  if (ios) { $('broT').innerHTML = ''; $('broB').innerHTML = `<span class="pill" style="left:64px;right:64px;top:10px;height:44px;border-radius:22px">${lock}${esc(host())}</span><i style="position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#141414"></i>` }
+  else { $('broT').innerHTML = `<span class="pill" style="left:12px;right:12px;top:36px;height:40px;border-radius:20px;justify-content:flex-start;padding:0 14px">${lock}${esc(host())}</span>`; $('broB').innerHTML = '' }
+}
+function fit(){
+  const s = OB_SCREENS[st.id]; if (!s) return;
+  const el = $('dev').firstElementChild; if (!el) return;
+  const W = el.offsetWidth, H = el.offsetHeight, A = $('area');
+  const k = Math.min(1, (A.clientHeight - 30) / H, (A.clientWidth - 40) / W);
+  $('dev').style.transform = `scale(${k})`;
+  $('dev').style.left = Math.max(20, (A.clientWidth - W * k) / 2) + 'px';
+  $('dev').style.top = '6px';
+}
+addEventListener('resize', fit);
+
+/* ── открыть экран ── */
+function open(force){
+  const s = OB_SCREENS[st.id]; if (!s) return;
+  const url = s.url;
+  $('newtab').href = url;
+  const abs = new URL(url, location.href).href;
+  let cur = ''; try { cur = fwin().location.href } catch (e) {}
+  if (!force && cur === abs) return;
+  if (cur && cur.split('#')[0] === abs.split('#')[0]) { fwin().location.replace(abs); fwin().location.reload() }
+  else fr.src = url;
+}
+fr.addEventListener('load', () => {
+  const w = fwin(); if (!w) return;
+  patch(w); locate(); bars(); accst();
+  w.addEventListener('hashchange', () => { locate(); bars(); accst() });
+  w.addEventListener('click', () => setTimeout(() => { bars(); accst() }, 300), true);
+});
+
+/* Лендинг и кабинет не меняем — стенд встраивает в них переходы нового флоу */
+function patch(w){
+  let u; try { u = new URL(w.location.href) } catch (e) { return }
+  const p = u.pathname;
+  /* в телефоне нет видимой полосы прокрутки */
+  if (w.innerWidth <= 760) try { const st = w.document.createElement('style'); st.textContent = '::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}'; w.document.head.appendChild(st) } catch (e) {}
+  if (/\/landing\/(index\.html)?$/.test(p)) {
+    w.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href="#signup"], a[href="#login"]'); if (!a) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const login = a.getAttribute('href') === '#login', mob = w.innerWidth <= 760;
+      w.location.href = '../onboarding/' + (!login ? 'web.html#signup' : !mob ? 'web.html#login' : OB.env().app === '1' ? 'app.html#phone' : 'web.html#open');
+    }, true);
+    return;
+  }
+  /* страницы кабинета (корень mvp/): пункт «Начало работы» и строка прогресса на дашборде */
+  const root = new URL('../', location.href).pathname, rest = p.startsWith(root) ? p.slice(root.length) : '-';
+  if (/^([a-z]+\.html)?$/.test(rest)) {
+    if (!w.document.getElementById('nav')) return;
+    const sc = w.document.createElement('script'); sc.src = 'onboarding/flow.js';
+    sc.onload = () => { try {
+      w.OB.navPatch(false);
+      if (/^(index\.html)?$/.test(rest) && typeof w.render === 'function') {
+        const css = w.document.createElement('style'); css.textContent = w.OB.DASH_CSS; w.document.head.append(css);
+        w.onbHTML = () => w.OB.dashCard(); w.render();
+      } } catch (e) { console.warn(e) } };
+    w.document.head.append(sc);
+  }
+}
+/* Какой экран сейчас во фрейме — карта идёт следом за переходами */
+function locate(){
+  const w = fwin(); let u; try { u = new URL(w.location.href) } catch (e) { return }
+  const cur = OB_SCREENS[st.id]; if (!cur) return;
+  const file = u.pathname.split('/').slice(-2).join('/');
+  const cand = IDS.filter(id => { const s = OB_SCREENS[id], su = new URL(s.url, location.href);
+    return su.pathname.split('/').slice(-2).join('/') === file && (su.hash || '') === (u.hash || (file.endsWith('web.html') ? '#signup' : file.endsWith('app.html') ? '#welcome' : '')) });
+  const pick = cand.find(id => id === st.id) || cand.find(id => OB_SCREENS[id].grp === cur.grp) || cand.find(id => OB_SCREENS[id].dev === cur.dev && OB_SCREENS[id].plat === cur.plat) || cand[0];
+  if (pick && pick !== st.id) { st.id = pick; try { localStorage.setItem('obs.id', pick) } catch (e) {} tree(); info(); const d = DEV; build(); if (DEV !== d) open(true) }
+  else if (!pick) info(u);
+}
+
+/* ── описание ── */
+function info(outside){
+  const s = OB_SCREENS[st.id];
+  if (!s) { $('info').innerHTML = overviewInfo(); return }
+  const g = OB_GROUPS.find(x => x.id === s.grp), i = IDS.indexOf(st.id);
+  const list = (h, xs) => xs && xs.length ? `<h3>${h}</h3><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const prev = IDS[i - 1], next = IDS[i + 1];
+  $('info').innerHTML = `<div class="crumbs">${esc(g.name)}</div>
+    <div class="ttl"><span class="cd">${s.code}</span><h1>${esc(s.name)}</h1></div>
+    <div class="chips"><span class="chip${s.plat === 'app' ? ' app' : ''}">${s.dev === 'desk' ? 'Компьютер 1920 × 1080' : s.plat === 'app' ? 'Приложение' : 'Браузер телефона'}</span><a class="chip pg" href="${esc(s.url)}" target="_blank" rel="noopener">onboarding/${esc(s.url.replace(/^\.\.\//, '../'))}</a></div>
+    ${outside ? `<div class="out">Во фрейме страница вне флоу: <b>${esc(outside.pathname.split('/').slice(-2).join('/'))}${esc(outside.hash)}</b>. Вернуться — выберите экран слева или нажмите R.</div>` : ''}
+    ${list('На экране', s.what)}${list('Логика', s.logic)}${list('Для разработки', s.tech)}
+    <div class="nav2"><button ${prev ? `data-go="${prev}"` : 'disabled'}>← ${prev ? OB_SCREENS[prev].code : ''}</button><button ${next ? `data-go="${next}"` : 'disabled'}>${next ? OB_SCREENS[next].code : ''} →</button></div>
+    <div class="keys"><kbd>↑</kbd> <kbd>↓</kbd> — экраны по порядку · <kbd>R</kbd> — открыть заново</div>`;
+  $('info').querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, true));
+}
+function overviewInfo(){
+  return `<div class="crumbs">Обзор</div><div class="ttl"><span class="cd">◎</span><h1>Первое касание тренера</h1></div>
+  <p>Регистрация и онбординг с учётом мобильных приложений. Образец — Everfit (в первую очередь) и Trenda. Согласовано 03.12.2026.</p>
+  <h3>Принципы</h3><ul>
+    <li>Один онбординг на все платформы. Его состояние хранится на сервере и привязано к номеру: любая платформа продолжает с того шага, где тренер остановился.</li>
+    <li>Вход и регистрация — один процесс: телефон и код из СМС, дальше решает номер.</li>
+    <li>Общие шаги: имя и анкета «Как вы работаете». Ответы подбирают первые шаги.</li>
+    <li>Финал зависит от платформы. Компьютер: видео → «Начало работы». Сайт с телефона: «Всё готово» со сторами. Приложение: видео → «Сегодня» с «Первыми шагами».</li>
+    <li>На сайте регистрация и анкета целиком проходят в браузере; скачать приложение предлагаем только последним экраном («Всё готово»), как у Everfit. Если звать в стор сразу после «Начать бесплатно», тренер уйдёт из воронки до того, как оставит номер.</li>
+    <li>Вход с мобильного сайта — развилка до входа: приложение стоит — открываем его, нет — стор или «Войти в браузере».</li></ul>
+  <h3>Решения 03.12.2026</h3><ul>
+    <li>«Продолжить в браузере» на мобильном — оставить, мелкой ссылкой.</li>
+    <li>Android — только Google Play.</li>
+    <li>«Начало работы» — отдельная страница кабинета и прогресс на дашборде.</li>
+    <li>Город из регистрации убран — он в профиле.</li></ul>
+  <h3>Уточнить</h3><ul>
+    <li>Согласие на обработку ПДн сейчас без отдельной галочки — строкой внизу экрана «Нажимая «Начать бесплатно», вы даёте согласие…». Проверить у юриста, допустимо ли так по 152-ФЗ (с 01.09.2025 согласие — отдельный документ); если нужна галочка — ставим её в ту же нижнюю строку.</li>
+    <li>Ролики: видео-приветствие 60–90 с и по 20–40 с на каждый шаг «Начала работы».</li>
+    <li>App Store id и package name для ссылок, apple-app-site-association и assetlinks.json на open.trenergram.ru.</li></ul>
+  <h3>Как пользоваться стендом</h3><ul>
+    <li>Слева — экраны по точкам входа. Стенд сам заводит аккаунт, если экрану нужен пройденный шаг.</li>
+    <li>Внутри экрана всё кликается: можно пройти путь от лендинга до «Начала работы» или «Сегодня». Карта идёт следом.</li>
+    <li>Параметры сверху — условия: система телефона, известный номер, установлено ли приложение, партнёрская ссылка.</li></ul>`;
+}
+/* Схема: три входа → общее → финал по платформе. Узлы кликабельны. */
+function overview(){
+  const B = (id, x, y, w, t, s, c) => { const C = { g: ['#F1EFE8', '#B4B2A9', '#2C2C2A', '#5F5E5A'], o: ['#FFF1EA', '#FC5200', '#7A2900', '#B83D00'], b: ['#EAF2FF', '#1E5BD8', '#0C3A8C', '#1E5BD8'], t: ['#E1F5EE', '#0F6E56', '#085041', '#0F6E56'] }[c];
+    return `<g class="nd" data-go="${id}"><rect x="${x}" y="${y}" width="${w}" height="56" rx="10" fill="${C[0]}" stroke="${C[1]}" stroke-width=".8"/><text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" font-size="14" font-weight="600" fill="${C[2]}">${t}</text><text x="${x + w / 2}" y="${y + 41}" text-anchor="middle" font-size="12" fill="${C[3]}">${s}</text></g>` };
+  const L = d => `<path d="${d}" fill="none" stroke="#9A9A9A" stroke-width="1.2" marker-end="url(#ar)"/>`;
+  $('ovw').innerHTML = `<div class="card"><h2>Схема флоу</h2><p>Нажмите на блок — откроется экран.</p>
+  <svg viewBox="0 0 900 640" font-family="Inter, sans-serif"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#9A9A9A" stroke-width="1.5"/></marker></defs>
+    ${B('d_land', 40, 20, 240, 'Сайт с компьютера', '«Начать бесплатно»', 'g')}${B('m_land', 330, 20, 240, 'Сайт с телефона', '«Начать бесплатно»', 'g')}${B('a_wel', 620, 20, 240, 'Приложение из стора', 'первый запуск', 'g')}
+    ${L('M160 76V100H420V124')}${L('M450 76V124')}${L('M740 76V100H480V124')}
+    ${B('d_code', 300, 126, 300, 'Телефон → код из СМС', 'номер известен — сразу вход', 'o')}${L('M450 182V218')}
+    ${B('d_name', 300, 220, 300, 'Шаг 1 · Как вас зовут', 'имя и фамилия', 'o')}${L('M450 276V312')}
+    ${B('d_work', 300, 314, 300, 'Шаг 2 · Как вы работаете', 'ответы задают первые шаги', 'o')}
+    ${L('M450 370V392H160V414')}${L('M450 370V414')}${L('M450 370V392H740V414')}
+    ${B('d_video', 40, 416, 240, 'Видео-приветствие', 'компьютер', 't')}${B('m_dl', 330, 416, 240, 'Всё готово', 'сторы — только последним экраном', 'b')}${B('a_video', 620, 416, 240, 'Видео-приветствие', 'если ещё не видел', 'b')}
+    ${L('M570 444H616')}${L('M160 472V514')}${L('M740 472V514')}
+    ${B('d_start', 40, 516, 240, 'Начало работы', 'кабинет + QR приложения', 't')}${B('a_today', 620, 516, 240, 'Первые шаги', 'на экране «Сегодня»', 'b')}
+    ${L('M280 544H616')}<text x="448" y="536" text-anchor="middle" font-size="12" fill="#6C6C70">прогресс шагов общий</text>
+    ${B('l_tap', 330, 576, 240, 'Вход с телефона', 'открыть приложение или стор', 'g')}
+  </svg>
+  <div class="lg"><span><i style="background:#FFF1EA;box-shadow:inset 0 0 0 1px #FC5200"></i>Общее для всех</span><span><i style="background:#E1F5EE;box-shadow:inset 0 0 0 1px #0F6E56"></i>Компьютер</span><span><i style="background:#EAF2FF;box-shadow:inset 0 0 0 1px #1E5BD8"></i>Телефон и приложение</span></div></div>`;
+  $('ovw').querySelectorAll('[data-go]').forEach(n => n.onclick = () => go(n.dataset.go, true));
+}
+
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  const i = IDS.indexOf(st.id);
+  if (e.key === 'ArrowDown') { e.preventDefault(); go(IDS[Math.min(IDS.length - 1, i + 1)], true) }
+  if (e.key === 'ArrowUp') { e.preventDefault(); i > 0 ? go(IDS[i - 1], true) : go('ovw') }
+  if (e.key === 'r' || e.key === 'R') open(true);
+});
+$('reload').onclick = () => open(true);
+params(); tree(); build(); info();
+if (OB_SCREENS[st.id]) { prep(OB_SCREENS[st.id]); open(true) }
+</script>
+</body>
+</html>

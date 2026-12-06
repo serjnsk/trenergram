@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Стор · прототип</title>
+<style>
+/* ═══════════ СТОР — условная страница App Store / Google Play ═══════════
+   Только для прототипа: показывает переход «сайт → стор → первый запуск».
+   «Загрузить» → «Открыть» → приложение тренера с первого экрана. */
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:#1C1C1E;font:400 16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit}
+.w{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#8E8E93;letter-spacing:.02em;margin-bottom:14px}
+.hd{display:flex;gap:16px;align-items:center}
+.hd img{width:110px;height:110px;border-radius:24px;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.hd h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.hd p{margin:2px 0 12px;color:#8E8E93;font-size:15px}
+.get{min-width:86px;height:32px;padding:0 18px;border-radius:16px;background:#007AFF;color:#fff;font-weight:700;font-size:15px;display:inline-grid;place-items:center}
+.and .get{background:#01875F;border-radius:8px;height:40px;width:100%}
+.ring{width:30px;height:30px;border-radius:50%;border:3px solid #E5E5EA;border-top-color:#007AFF;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.meta{display:flex;justify-content:space-around;margin:22px 0 0;padding:14px 0;border-top:.5px solid #E5E5EA;border-bottom:.5px solid #E5E5EA;text-align:center}
+.meta b{display:block;font-size:17px}
+.meta s{display:block;text-decoration:none;font-size:12px;color:#8E8E93}
+.shots{display:flex;gap:10px;margin-top:20px;overflow:hidden}
+.shots i{flex:none;width:150px;height:300px;border-radius:18px;background:#1C1C1E center/cover;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08);position:relative;overflow:hidden}
+/* кадры-заглушки: фото из зала с подписью, как рекламные скриншоты стора */
+.shots i::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;padding:14px 12px 30px;font:700 14px/1.25 var(--ui,system-ui);font-style:normal;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)}
+.d{margin-top:18px;color:#3C3C43;font-size:15px;line-height:1.45}
+.note{margin-top:22px;padding:12px 14px;border-radius:12px;background:#F2F2F7;font-size:13.5px;color:#3C3C43}
+</style>
+</head>
+<body>
+<div class="w" id="w"></div>
+<script src="flow.js"></script>
+<script>
+const q = new URLSearchParams(location.search), app = q.get('app') === 'client' ? 'client' : 'coach';
+const os = (q.get('os') || OB.env().os) === 'android' ? 'android' : 'ios';
+document.documentElement.dataset.host = os === 'android' ? 'play.google.com' : 'apps.apple.com';
+const A = app === 'coach'
+  ? { n: 'Тренерграм Тренер', s: 'Тренировки клиентам за минуты', ic: '../assets/app/icon-180.png', open: 'app.html?new=1' }
+  : { n: 'Тренерграм', s: 'Тренировки от вашего тренера', ic: '../brand/logo/trenergram-avatar.png', open: '../client/app.html' };
+const w = document.getElementById('w');
+w.className = 'w ' + (os === 'android' ? 'and' : 'ios');
+w.innerHTML = `<span class="tag">${os === 'android' ? 'Google Play' : 'App Store'} · прототип</span>
+  <div class="hd"><img src="${A.ic}" alt=""><div><h1>${A.n}</h1><p>${A.s}</p><span id="btn"><button class="get" id="get">${os === 'android' ? 'Установить' : 'Загрузить'}</button></span></div></div>
+  <div class="meta"><span><b>4,9</b><s>оценка</s></span><span><b>12+</b><s>возраст</s></span><span><b>Здоровье</b><s>категория</s></span></div>
+  <div class="shots">${(app === 'coach' ? [['class', 'Тренировка за минуту'], ['s1', 'Пишите как в заметках'], ['s2', 'Результаты клиентов']] : [['cheer', 'Тренировка на сегодня'], ['group', 'Веса под вас'], ['auth', 'Рекорды и прогресс']]).map(([f, t]) => `<i data-t="${t}" style="background-image:url(img/${f}.jpg)"></i>`).join('')}</div>
+  <p class="d">${app === 'coach' ? 'Клиенты, календарь и конструктор тренировок в телефоне. Уведомления о вопросах и результатах, работа без сети.' : 'Тренировки от тренера с весами под вас, отметки подходов и рекорды.'}</p>
+  <div class="note">Условная страница стора. После установки «Открыть» запускает ${app === 'coach' ? 'приложение тренера с первого экрана' : 'клиентское приложение'}.</div>`;
+document.getElementById('get').onclick = () => {
+  const b = document.getElementById('btn'); b.innerHTML = '<span class="ring"></span>';
+  setTimeout(() => { b.innerHTML = `<button class="get" id="op">Открыть</button>`; document.getElementById('op').onclick = () => { if(app === 'coach') OB.ls.set('ob.env', Object.assign(OB.env(), { app: '1' })); location.href = A.open } }, 1200);
+};
+</script>
+</body>
+</html>

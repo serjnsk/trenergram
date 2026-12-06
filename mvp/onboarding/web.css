@@ -1,0 +1,308 @@
+/* ═══════════════════════════════════════════════════════════════
+   ПЕРВОЕ КАСАНИЕ ТРЕНЕРА · сайт (web.html)
+   Раскладки — по Everfit (решение 03.12.2026):
+   · регистрация и вход — фото на левую половину экрана, справа на сером
+     фоне белая карточка формы; выбор «Я тренер / Я клиент»;
+   · шаги онбординга — карточка по центру: фото слева, справа логотип,
+     плашка «Шаг 1 из 2» с кольцом прогресса; шаг 1 — заголовок по центру
+     и поля столбиком, шаг 2 — предложение с серыми выпадающими пилюлями
+     и галочки-чипсы; «Не тренер?» — ссылка в подвале;
+   · видео — окно на тёмном фоне, под роликом приветствие и «Продолжить».
+   Телефон (до 760 px): без фото и карточек, всё одним столбцом, кнопка
+   сразу под полями — без пустот. Токены — общие с кабинетом.
+   ═══════════════════════════════════════════════════════════════ */
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#F4F4F6;color:var(--ink);font:400 15px/1.45 var(--ui);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit}
+svg{display:block}
+img{display:block;max-width:100%}
+
+/* ─── общие элементы ─── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:12px;
+  background:var(--acc);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,transform .1s}
+.btn:hover{background:var(--acc-d)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{background:#E4E4E7;color:#A1A1AA;cursor:default;transform:none}
+.btn.wide{width:100%}
+.btn svg{width:18px;height:18px}
+.lnk{color:var(--acc-d);font-weight:600;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.ul{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.ul:hover{color:var(--acc-d)}
+.tx3{color:var(--tx3)}
+
+/* поле: серая заливка без рамки, рамка — только в фокусе */
+.fld{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px;border-radius:12px;background:#F2F2F4;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s,background .15s}
+.fld:focus-within{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
+.fld .pre{font-size:17px;font-weight:600}
+.fld input{flex:1;min-width:0;width:100%;height:100%;border:0;outline:0;background:none;font-size:17px;font-weight:500}
+.fld input[type=tel]{font-variant-numeric:tabular-nums}
+.fld input::placeholder{color:#8E8E96;font-weight:400}
+.fld + .fld{margin-top:10px}
+
+/* согласие на обработку персональных данных — отдельной галочкой (152-ФЗ) */
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.45;color:var(--tx2);cursor:pointer}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:22px;height:22px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1.5px #C9C9CF;display:grid;place-items:center;color:#fff;transition:background .15s,box-shadow .15s}
+.box svg{width:14px;height:14px;opacity:0}
+.chk input:checked + .box{background:var(--acc);box-shadow:none}
+.chk input:checked + .box svg{opacity:1}
+.chk input:focus-visible + .box{outline:2px solid var(--acc);outline-offset:2px}
+.chk a{color:var(--ink)}
+
+.ref{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-a);color:var(--ok);font-size:14px;line-height:1.35;text-align:left}
+.ref svg{width:20px;height:20px;flex:none}
+.ref b{color:var(--ink);font-weight:600}
+
+/* кнопки сторов — обе всегда; первой — система телефона */
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.store{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 10px;border-radius:12px;background:#000;color:#fff;text-decoration:none;min-width:0}
+.store svg{width:22px;height:22px;flex:none}
+.store span{text-align:left;line-height:1.1;white-space:nowrap}
+.store small{display:block;font-size:11px;opacity:.8}
+.store b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+
+/* «Шаг 1 из 2» — плашка с кольцом прогресса, как у Everfit */
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:17px;background:#F2F2F4;font-size:13.5px;font-weight:500;color:var(--tx2);white-space:nowrap}
+.pill svg{width:18px;height:18px}
+
+.spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--acc);animation:rot .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ═══════════ РЕГИСТРАЦИЯ И ВХОД ═══════════ */
+.au{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.au-ph{position:relative;background:#111 center/cover no-repeat;color:#fff}
+.au-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.78))}
+.au-cap{position:absolute;z-index:1;left:40px;right:40px;bottom:36px}
+.au-cap img{height:26px;width:auto}
+.au-cap p{margin:14px 0 0;max-width:560px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.9)}
+.au-r{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;background:#F7F7F8}
+.card{width:100%;max-width:440px;background:#fff;border-radius:16px;padding:36px 36px 30px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 12px 32px -18px rgba(0,0,0,.18)}
+.card h1{margin:0;text-align:center;font:800 26px/1.2 var(--ui);letter-spacing:-.025em}
+.card .sub{margin:10px 0 0;text-align:center;color:var(--tx3);font-size:15px;line-height:1.5}
+.card .sub b{color:var(--ink);font-weight:600;white-space:nowrap}
+.card .fld{margin-top:22px}
+.card .btn.wide{margin-top:20px}
+.sw{margin:18px 0 0;text-align:center;color:var(--tx3);font-size:14.5px}
+.legal{width:100%;margin:6px 0 0;text-align:center;font-size:12px;line-height:1.5;color:var(--tx3)}
+.card .legal{margin-top:20px}
+.legal a{color:var(--tx2)}
+.mlogo{display:none}
+/* логотип — как в клиентском приложении: строка Montserrat Black 20px, без картинки */
+.wmk{font:900 20px/1 Montserrat,var(--ui);text-transform:uppercase;letter-spacing:-.035em;color:var(--ink)}
+
+/* главное поле экрана — номер телефона: белое, в рамке, крупный шрифт */
+.fld.main{height:60px;padding:0 18px;background:#fff;box-shadow:inset 0 0 0 1.5px #CFCFD4}
+.fld.main:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.fld.main{gap:12px;padding:0 16px 0 14px}
+.fld.main .cc,.fld.main input{font-size:20px;font-weight:600;letter-spacing:.01em}
+.fld.main input::placeholder{color:#B4B4BA;font-weight:500}
+.card .fld.main{margin-top:24px}
+
+/* подвал экрана: короткая ссылка для клиентов и одна строка о документах */
+.au-foot{width:100%;max-width:440px;margin-top:22px;text-align:center}
+.iscli{margin:0;font-size:14px;color:var(--tx3)}
+.iscli button{font:inherit;font-weight:500;color:var(--tx2);min-height:40px;padding:0 8px}
+.iscli button:hover{color:var(--ink)}
+
+/* код из СМС */
+.otp{position:relative;display:grid;grid-template-columns:repeat(4,64px);gap:10px;margin:26px auto 0;width:fit-content;cursor:text}
+.otp input{position:absolute;inset:0;opacity:0;font-size:16px;border:0}
+.otp span{height:68px;border-radius:12px;background:#F2F2F4;display:grid;place-items:center;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.otp.focus span.at{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
+.otp.wait span{color:var(--tx4)}
+.resend{margin:16px 0 0;text-align:center;font-size:14px;color:var(--tx3)}
+.resend button{min-height:44px;color:var(--acc-d);font-weight:600}
+.hello{text-align:center}
+.hello .av{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+
+/* ═══════════ ШАГИ ОНБОРДИНГА ═══════════ */
+.page{min-height:100vh;display:grid;place-items:center;padding:40px 32px;
+  background:radial-gradient(60% 50% at 85% 0%,#FFF1EA,transparent 70%),radial-gradient(50% 50% at 0% 100%,#EEF0F6,transparent 70%),#F7F7F8}
+.st{display:grid;grid-template-columns:400px minmax(0,1fr);width:min(1130px,100%);min-height:720px;padding:12px;background:#fff;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.05),0 30px 60px -36px rgba(0,0,0,.25)}
+.st-ph{border-radius:12px;background:#222 center/cover no-repeat}
+.st-r{display:flex;flex-direction:column;min-width:0;padding:12px 28px 28px 44px}
+.st-h{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+.st-h .logo{height:22px;width:auto}
+.st-b{flex:1;display:flex;flex-direction:column}
+
+/* шаг 1 — по центру, как у Everfit */
+.s1{width:100%;max-width:420px;margin:auto;padding:24px 0;text-align:center}
+.s1 h1{margin:0 0 30px;font:800 30px/1.2 var(--ui);letter-spacing:-.025em}
+.s1 .btn.wide{margin-top:34px}
+.st-f{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.st-f.c{justify-content:center}
+.st-f .btn{min-width:170px}
+.notco{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px}
+
+/* шаг 2 — предложение с выпадающими пилюлями и чипсы */
+.s2{padding-top:44px}
+.s2 h1{margin:0;font:800 30px/1.2 var(--ui);letter-spacing:-.025em}
+.s2 h1 span{display:block;font-weight:600;font-size:24px;letter-spacing:-.015em;color:var(--tx2);margin-top:4px}
+/* шаг 2: ответы складываются в предложение, под ним — один текущий вопрос */
+.sent{margin:28px 0 0;font-size:17px;line-height:1.5;display:flex;flex-wrap:wrap;gap:10px 14px}
+.cl{display:inline-flex;align-items:center;max-width:100%;min-width:0}
+.cl > span:first-child{flex:none;margin-right:8px}
+.cl > span:last-child{flex:none;margin-left:2px}
+.cl .sel{min-width:0;flex:0 1 auto}
+.sel{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:40px;line-height:1.2;padding:0 10px 0 12px;border-radius:10px;background:#F2F2F4;cursor:pointer;font-weight:500;font-size:16px}
+.sel:hover{background:#EAEAEE}
+.sel:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.sel b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sel svg{flex:none;width:16px;height:16px;color:var(--tx3)}
+.sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+.qnow{margin-top:30px}
+.sent + .qnow{padding-top:26px;border-top:1px solid #EDEDF0}
+.qnow.in{animation:qn-in .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes qn-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.qnow.in{animation:qn-fade .2s ease both}@keyframes qn-fade{from{opacity:0}}}
+.qn-t{margin:0 0 14px;font:700 19px/1.3 var(--ui);letter-spacing:-.01em}
+.qn-t s{text-decoration:none;font-weight:500;font-size:15px;color:var(--tx3);margin-left:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.two{display:grid;grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 16px 8px 12px;border-radius:12px;background:#F2F2F4;font-size:15px;font-weight:500;line-height:1.3;text-align:left}
+.opt .em{flex:none;width:28px;height:28px;display:grid;place-items:center;font-size:20px;line-height:1}
+.opt .em b{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:800 15px/1 var(--ui);color:#fff}
+.opt .em svg{width:22px;height:22px}
+.opt:hover{background:#FFF1EA;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.opt:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.skip{display:inline-block;margin-top:14px;min-height:40px;font-size:14px;color:var(--tx2)}
+.st-f.r{justify-content:flex-end}
+.gh3{margin:26px 0 12px;font-size:16px;font-weight:700}
+.gh3 s{text-decoration:none;font-weight:500;color:var(--tx3)}
+/* семь целей — сеткой в два столбца, чтобы карточка влезала в 1080 */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{max-width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px 8px 12px;border-radius:12px;background:#F2F2F4;font-size:14.5px;line-height:1.3;text-align:left}
+.chip:hover{background:#EAEAEE}
+.chip.on{background:var(--acc-a);color:var(--acc-d);font-weight:600}
+.chip.on .box{background:var(--acc);box-shadow:none}
+.chip.on .box svg{opacity:1}
+.s2 + .st-f{margin-top:auto;padding-top:28px}
+
+/* ═══════════ ВИДЕО-ПРИВЕТСТВИЕ ═══════════ */
+.vpage .page{background:#2E2E30}
+.vd{width:min(840px,100%);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.vid{position:relative;aspect-ratio:16/9;background:#0E0E10;display:grid;place-items:center;overflow:hidden;color:#fff}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,14,16,.9),rgba(14,14,16,.55))}
+.vid.on::before{display:none}
+.vid .ph{position:absolute;z-index:2;left:0;right:0;top:0;text-align:left;padding:26px 30px}
+.vid .ph small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.vid .ph b{display:block;margin-top:8px;font:800 32px/1.1 var(--ui);letter-spacing:-.03em}
+.vid .ph b em{font-style:normal;color:var(--acc)}
+.vid .play{position:absolute;z-index:2;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vid .play svg{width:28px;height:28px;margin-left:4px}
+.vid.on .play,.vid.on .ph{display:none}
+.vid .bar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}
+.vid .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.vid .len{position:absolute;z-index:2;right:14px;bottom:14px;font:500 12.5px/1 var(--mono);background:rgba(0,0,0,.55);padding:5px 7px;border-radius:6px}
+.vd-b{padding:28px 40px 34px;text-align:center}
+.vd-b h1{margin:0;font:700 26px/1.2 var(--ui);letter-spacing:-.02em}
+.vd-b p{margin:8px auto 0;max-width:520px;color:var(--tx3);font-size:15.5px}
+.vd-b .btn{margin-top:22px;min-width:220px}
+
+/* ═══════════ ТЕЛЕФОН: скачать приложение и open.trenergram.ru ═══════════ */
+.dl{width:min(440px,100%);background:#fff;border-radius:18px;padding:28px 28px 26px;text-align:center;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 30px 60px -36px rgba(0,0,0,.25)}
+.dl-h{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-bottom:22px}
+.dl-h .logo{height:20px;width:auto}
+.dl .ic{width:88px;height:88px;border-radius:20px;margin:6px auto 18px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
+.dl h1{margin:0;font:800 26px/1.2 var(--ui);letter-spacing:-.025em}
+.dl p{margin:10px 0 0;color:var(--tx3);font-size:15.5px;line-height:1.5}
+.dl p b{color:var(--ink);font-weight:600;white-space:nowrap}
+.pts{list-style:none;margin:22px 0 0;padding:16px;border-radius:14px;background:#F7F7F8;text-align:left;display:flex;flex-direction:column;gap:14px}
+.pts li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
+.pts i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--acc-a);color:var(--acc-d);display:grid;place-items:center}
+.pts i svg{width:19px;height:19px}
+.pts b{display:block;font-weight:600}
+.pts s{display:block;text-decoration:none;color:var(--tx3);font-size:14px}
+.dl .alt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;color:var(--ink);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.dl .sw{margin-top:6px}
+
+/* ═══════════ ТЕЛЕФОН (до 760 px) ═══════════ */
+@media (max-width:760px){
+  body,.page,.vpage .page{background:#fff}
+  .page{display:block;min-height:0;padding:0}
+
+  .au{display:block;min-height:0}
+  .au-ph{display:none}
+  .au-r{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100vh;min-height:100dvh;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:#fff}
+  .au-foot{max-width:none;margin-top:auto;padding-top:24px}
+  .mlogo{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:18px}
+  .mlogo img{height:20px;width:auto}
+  .mlogo{margin-bottom:28px}
+  .card{max-width:none;padding:0;border-radius:0;box-shadow:none}
+  .card h1{font-size:26px}
+  .legal{max-width:none}
+  .otp{grid-template-columns:repeat(4,minmax(0,64px));width:100%;max-width:286px}
+  .otp span{height:62px}
+
+  .st{display:block;width:100%;min-height:0;padding:0;border-radius:0;box-shadow:none}
+  .st-ph{display:none}
+  .st-r{padding:12px 20px calc(24px + env(safe-area-inset-bottom))}
+  .st-h{min-height:44px}
+  .st-h .logo{height:20px}
+  .s1{margin:0;padding:28px 0 0}
+  .s1 h1{font-size:26px;margin-bottom:24px}
+  .s1 .btn.wide{margin-top:26px}
+  .st-f{flex-direction:column-reverse;align-items:stretch;gap:6px;margin-top:22px}
+  .st-f .btn{width:100%}
+  .notco{justify-content:center}
+  .s2{padding-top:24px}
+  .s2 h1{font-size:26px}
+  .s2 h1 span{font-size:20px}
+  .sent{margin-top:24px;font-size:16px}
+  .sent p{display:block;margin:0}
+  .cl{display:flex;margin-bottom:10px}
+  .chip{font-size:15px}
+  .s2 + .st-f{padding-top:6px}
+
+  .vd{width:100%;border-radius:0;box-shadow:none}
+  .vd-b{padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .vd-b h1{font-size:22px}
+  .vd-b .btn{width:100%}
+
+  .dl{width:100%;border-radius:0;box-shadow:none;padding:12px 20px calc(24px + env(safe-area-inset-bottom))}
+  .dl-h{min-height:44px;margin-bottom:14px}
+  .dl h1{font-size:25px}
+}
+@media (max-width:359px){ .stores{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* ═══════════ ФИНАЛ НА ТЕЛЕФОНЕ «ВСЁ ГОТОВО» (web.html#download) ═══════════
+   Фирменный градиент сверху, почти чёрный #141414 снизу (брендбук). */
+.fin{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#141414;color:#fff}
+.fin-hero{position:relative;flex:1;display:flex;flex-direction:column;min-height:330px;padding:calc(env(safe-area-inset-top) + 28px) 20px 24px;background:linear-gradient(150deg,#FF7A1F 0%,#FC5200 48%,#E24400 100%);overflow:hidden}
+.fin-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(20,20,20,0),#141414)}
+.fin-logo{display:block;height:20px;margin:0 auto 26px}
+.mk{position:relative;z-index:1;width:100%;max-width:340px;height:215px;margin:auto}
+.mk-lap{position:absolute;left:34px;right:0;top:0}
+.mk-scr{height:170px;border-radius:12px 12px 0 0;border:7px solid #141414;border-bottom-width:9px;background:#fff;display:flex;overflow:hidden}
+.mk-sb{width:40px;background:#F7F7F7;border-right:1px solid #E3E3E3}
+.mk-main{flex:1;padding:10px;display:flex;flex-direction:column;gap:7px}
+.mk-main b{width:56%;height:9px;border-radius:3px;background:#141414}
+.mk-main span{height:16px;border-radius:5px;background:#F1F1F1}
+.mk-main span.o,.mk-ps span.o{background:#FFF1EA;box-shadow:inset 3px 0 0 #FC5200}
+.mk-base{display:block;height:9px;margin:0 -14px;border-radius:0 0 10px 10px;background:#2A2A2A}
+.mk-ph{position:absolute;left:0;top:44px;width:92px;height:184px;border-radius:20px;border:5px solid #141414;background:#fff;box-shadow:0 18px 30px -12px rgba(0,0,0,.5);overflow:hidden}
+.mk-ps{padding:16px 8px;display:flex;flex-direction:column;gap:6px}
+.mk-ps b{width:60%;height:8px;border-radius:3px;background:#141414;margin-bottom:2px}
+.mk-ps span{height:20px;border-radius:6px;background:#F1F1F1}
+.fin-b{flex:none;padding:8px 20px calc(env(safe-area-inset-bottom) + 20px);text-align:center;position:relative}
+.fin-b h1{margin:0;font:900 28px/1.1 "Montserrat",var(--ui);letter-spacing:-.025em;text-wrap:balance}
+.fin-b p{margin:12px auto 22px;max-width:360px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.72)}
+.fin-b p b{color:#fff;font-weight:600}
+.fin .store{background:#fff;color:#141414}
+.fin-sms{display:block;width:100%;height:54px;margin-top:10px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);color:#fff;font:600 16px var(--ui)}
+.fin-sms:disabled{color:#7ED6A6;box-shadow:inset 0 0 0 1.5px rgba(126,214,166,.4)}
+.fin-alt{display:inline-block;margin-top:14px;min-height:44px;line-height:44px;color:rgba(255,255,255,.6);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+
+/* самые узкие телефоны (320–374): номер другой страны должен влезать целиком */
+@media (max-width:374px){
+  .fld.main{gap:8px;padding:0 12px 0 12px}
+  .fld.main .cc,.fld.main input{font-size:17px}
+  .fld.main .cc{gap:4px}
+}

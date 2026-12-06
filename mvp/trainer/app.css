@@ -294,6 +294,11 @@ svg{display:block}
 .ocard .cbtn{margin:6px 0 0 34px;height:34px;padding:0 14px;font-size:14.5px;background:var(--bg)}
 .ocard .ock{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--tx2);background:var(--bg)}
 .ocard.next .ock{background:var(--acc);color:#fff}
+/* под текстом шага — ряд действий: кнопка шага и «Пропустить» (шаг засчитывается) */
+.oc-a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:6px 0 0 34px}
+.ocard .oc-a .cbtn{margin:0}
+.oskip{position:relative;height:34px;padding:0 8px;font-size:14px;font-weight:500;color:var(--tx3)}
+.oskip::after{content:"";position:absolute;inset:-5px 0}
 .ocard.done{opacity:.75}
 .ocard.done .ock{background:var(--ok-a);color:var(--ok)}
 .ocard.done .ock svg{width:14px;height:14px}

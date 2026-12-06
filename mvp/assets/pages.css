@@ -607,6 +607,8 @@ a.gchip:hover{background:var(--acc-a);color:var(--acc-d)}
 .onb .oh .ol{color:var(--tx3);font-weight:500;font-size:13.5px}
 .onb .ol{padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--acc);text-decoration:none;cursor:pointer;white-space:nowrap}
 .onb .ol:hover{text-decoration:underline}
+.onb .ol.sk{margin-left:10px;font-weight:500;color:var(--tx3)}
+.onb .ol.sk:hover{color:var(--ink);text-decoration:none}
 .onb .osteps{margin:6px 0 0;padding:0;list-style:none}
 .onb .st{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid var(--line2)}
 .onb .st:first-child{border-top:0}

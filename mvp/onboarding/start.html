@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Страница живёт в onboarding/, но работает как страница кабинета: все пути — от корня mvp/ -->
+<base href="../">
+<title>Начало работы · Тренерграм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base-trainer.css">
+<link rel="stylesheet" href="assets/theme-01-strava.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   НАЧАЛО РАБОТЫ — отдельная страница кабинета (решение 03.12.2026)
+   Раскладка — по Everfit «Getting Started»: приветствие по центру,
+   ниже нумерованные разделы-аккордеоны со счётчиком «N/M пройдено».
+   Раскрыт один раздел — с первым непройденным шагом. Внутри: список
+   шагов слева, справа превью выбранного шага, описание и кнопка.
+   Пункт меню — внизу сайдбара над поддержкой, как у Everfit; на
+   дашборде — компактная строка прогресса. Колонка 920 px — на 1920
+   не растягиваем.
+   ═══════════════════════════════════════════════════════════════ */
+.obw{max-width:920px;margin:0 auto;padding:18px 0 40px}
+.ob-hd{text-align:center;margin-bottom:26px}
+.ob-hd h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.ob-hd p{max-width:600px;margin:8px auto 0;color:var(--tx3);font-size:15px;line-height:1.5;text-wrap:balance}
+.ob-hd p a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.acc{background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--line),0 6px 18px -14px rgba(0,0,0,.25)}
+.acc + .acc{margin-top:12px}
+.acc-h{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:0 20px;text-align:left}
+.acc-h .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--s2);color:var(--tx2);display:grid;place-items:center;font-size:13.5px;font-weight:700}
+.acc.done .acc-h .no{background:var(--ok);color:#fff}
+.acc.done .acc-h .no svg{width:15px;height:15px}
+.acc-h b{flex:1;min-width:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.acc-h .cn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--tx3);white-space:nowrap}
+.acc-h .cn svg{width:18px;height:18px}
+.acc-h .ch{flex:none;width:18px;height:18px;color:var(--tx3);transition:transform .2s}
+.acc.open .acc-h .ch{transform:rotate(180deg)}
+.acc-b{display:none;padding:0 20px 22px}
+.acc.open .acc-b{display:block}
+.acc-b > .sub{margin:-4px 0 18px 42px;color:var(--tx3);font-size:14.5px}
+
+/* раздел из одного шага — по центру (как «Experience Client App») */
+.solo{text-align:center;padding:4px 0 6px}
+.solo .ill{display:flex;justify-content:center;align-items:flex-end;gap:12px;height:170px;margin-bottom:16px}
+.solo .ill i{display:block;width:104px;height:150px;border-radius:12px;background:#222 center/cover;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.solo .ill i.big{width:122px;height:170px;border:4px solid #141414;border-radius:20px}
+.solo p{margin:0 auto;max-width:540px;color:var(--tx2);font-size:15px;line-height:1.55}
+.solo .acts{justify-content:center}
+
+/* список шагов + превью */
+.two{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.sl{display:flex;flex-direction:column;gap:2px}
+.si{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:8px 10px;border-radius:10px;text-align:left;font-size:14.5px;line-height:1.35}
+.si:hover{background:var(--s2)}
+.si.on{background:var(--acc-a)}
+.si.on .t{font-weight:600;color:var(--acc-d)}
+.ck{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2);display:grid;place-items:center;color:#fff;background:var(--bg)}
+.ck svg{width:13px;height:13px;opacity:0}
+.si.done .ck{background:var(--ok);box-shadow:none}
+.si.done .ck svg{opacity:1}
+.si.done:not(.on) .t{color:var(--tx3)}
+.pv{border-left:1px solid var(--line);padding-left:24px}
+.media{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#141416 center/cover;display:grid;place-items:center;color:#fff}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,20,22,.78),rgba(20,20,22,.35))}
+.media.on::before{display:none}
+.media .cap{position:absolute;z-index:2;left:0;top:0;max-width:520px;padding:18px 20px}
+.media .cap small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.media .play{position:absolute;z-index:2;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center}
+.media .play svg{width:24px;height:24px;margin-left:3px}
+.media.on .play,.media.on .cap{display:none}
+.media .bar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18)}
+.media .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.media .len{position:absolute;z-index:2;right:10px;bottom:10px;font:500 12px/1 var(--mono);background:rgba(0,0,0,.55);padding:5px 7px;border-radius:6px}
+.pv h2{margin:16px 0 0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.pv .ds{margin:6px 0 0;color:var(--tx2);font-size:14.5px;line-height:1.55}
+.acts{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.acts .done{display:inline-flex;align-items:center;gap:8px;color:var(--ok);font-weight:600}
+.acts .done svg{width:18px;height:18px}
+.acts .btn svg{width:16px;height:16px}
+.skip{color:var(--tx3);font-weight:500;font-size:14px;padding:0 8px;min-height:40px}
+.skip:hover{color:var(--ink)}
+.qrb .acts{margin-top:10px}
+.qrb .skip{padding-left:0}
+
+/* скачать приложение тренера: код для камеры телефона */
+.qrb{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:center}
+.qr{width:180px;height:180px;background:#fff;border-radius:12px;padding:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.qr svg{width:100%;height:100%}
+.qrb h3{margin:0;font-size:18px;font-weight:700}
+.qrb p{margin:6px 0 0;color:var(--tx2);font-size:14.5px;line-height:1.5}
+.bdg{display:flex;gap:8px;margin-top:14px}
+.bdg span{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:10px;background:#000;color:#fff;font-size:14px;font-weight:600}
+.bdg svg{width:18px;height:18px}
+.wait{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--tx3)}
+.wait i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+
+.fin{padding:40px 24px;text-align:center}
+.fin .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--ok-a);color:var(--ok);display:grid;place-items:center}
+.fin .ic svg{width:30px;height:30px}
+.fin h2{margin:0;font-size:22px}
+.fin p{margin:8px auto 0;max-width:460px;color:var(--tx2)}
+.fin .btn{margin-top:18px}
+.hidebar{display:flex;justify-content:center;margin-top:14px}
+.hidebar button{font-size:13.5px;color:var(--tx3);font-weight:500;min-height:40px}
+.hidebar button:hover{color:var(--ink)}
+
+.use{margin-top:30px}
+.use h3{margin:0 0 12px;font-size:16px;font-weight:700}
+.use-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.use a{display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.use a:hover{box-shadow:0 0 0 1px var(--line2)}
+.use a i{width:40px;height:40px;border-radius:10px;background:var(--acc-a);color:var(--acc-d);display:grid;place-items:center;margin-bottom:4px}
+.use a i svg{width:20px;height:20px}
+.use a b{font-size:15px}
+.use a s{text-decoration:none;color:var(--tx3);font-size:13.5px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.wait i{animation:none}.acc-h .ch{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav" id="nav"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page"><div class="pagewrap wide" style="padding-top:14px">
+      <section class="pane" id="page"></section>
+    </div></div>
+  </div>
+</div>
+<div class="ov" id="ov"></div>
+<script src="assets/exdb.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/dd.js"></script>
+<script src="assets/ui.js"></script>
+<script src="onboarding/flow.js"></script>
+<script>
+const OBI = {
+  ok: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
+  tg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L19 7l-8 8 .5 5 3-3.5 4 3z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h17v4h-17zM5 13v8h14v-8M12 9v12M12 9S10 3.5 7.5 4.6C5.7 5.4 7 9 12 9Zm0 0s2-5.5 4.5-4.4C18.3 5.4 17 9 12 9Z"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4 1.2 0 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.3-.9-2.3-4.1ZM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z"/></svg>',
+  gplay: '<svg viewBox="0 0 24 24"><path d="M4 3.2v17.6c0 .4.4.6.7.4l9.6-9.2-9.6-9.2c-.3-.2-.7 0-.7.4Z" fill="#34A853"/><path d="m14.3 12 2.8 2.7 3.5-2c.5-.3.5-1 0-1.3l-3.5-2z" fill="#FBBC04"/><path d="m4.7 20.8 12.4-6.1-2.8-2.7z" fill="#EA4335"/><path d="M4.7 3.2 14.3 12l2.8-2.7z" fill="#4285F4"/></svg>'
+};
+/* Условный QR (прототип): в продукте — код на trenergram.ru/app, страница сама
+   открывает App Store или Google Play по системе телефона */
+function qrSVG(){
+  let s = 7, seed = 1234567; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const N = 29, cell = 100 / N; let r = '';
+  const finder = (x, y) => `<rect x="${x * cell}" y="${y * cell}" width="${7 * cell}" height="${7 * cell}" fill="#141414"/><rect x="${(x + 1) * cell}" y="${(y + 1) * cell}" width="${5 * cell}" height="${5 * cell}" fill="#fff"/><rect x="${(x + 2) * cell}" y="${(y + 2) * cell}" width="${3 * cell}" height="${3 * cell}" fill="#141414"/>`;
+  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){
+    if((x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9)) continue;
+    if(rnd() > .52) r += `<rect x="${x * cell}" y="${y * cell}" width="${cell + .05}" height="${cell + .05}"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-label="QR-код ссылки на приложение" role="img"><g fill="#141414">${r}</g>${finder(0, 0)}${finder(N - 7, 0)}${finder(0, N - 7)}</svg>`;
+}
+
+/* превью шагов — кадры из зала; в продукте — ролики 20–40 с */
+const SHOT = { video: 'onboarding/img/poster.jpg', cal: 'onboarding/img/class.jpg', text: 'onboarding/img/s1.jpg', pm: 'onboarding/img/kb.jpg',
+  invite: 'onboarding/img/auth.jpg', import: 'onboarding/img/bike.jpg', group: 'onboarding/img/group.jpg', program: 'onboarding/img/class.jpg',
+  results: 'onboarding/img/cheer.jpg', fee: 'onboarding/img/bike.jpg' };
+const ring = k => { const c = 2 * Math.PI * 7; return `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--line2)" stroke-width="2.2"/>${k > 0 ? `<circle cx="9" cy="9" r="7" fill="none" stroke="${k >= 1 ? 'var(--ok)' : 'var(--acc)'}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${c * k} ${c}" transform="rotate(-90 9 9)"/>` : ''}</svg>` };
+const CHEV = '<svg class="ch" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>';
+const ARR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+
+const Q0 = new URLSearchParams(location.search);
+let CUR = Q0.get('step'), OPEN = null;
+function draw(){
+  let a = OB.acc();
+  /* открыли страницу без регистрации в прототипе — заводим демо-аккаунт, чтобы было что показать */
+  if(!a){ a = OB.save({ phone: '9000000000', platform: 'web', stage: 'done', first: 'Тренер', last: 'Новый', answers: { goals: [] }, video: false, steps: {} }) }
+  const st = OB.stepsFor(a, 'desk'), next = st.find(s => !OB.isDone(a, s.id));
+  if(!CUR || !st.some(s => s.id === CUR)) CUR = next ? next.id : null;
+  const secs = OB.SEC_ORDER.filter(k => st.some(s => s.sec === k));
+  if(!OPEN || !secs.includes(OPEN)) OPEN = CUR ? st.find(s => s.id === CUR).sec : null;
+  const doneN = id => OB.isDone(a, id);
+
+  const body = k => {
+    const ss = st.filter(s => s.sec === k);
+    if(k === 'phone'){ const s = ss[0], d = doneN(s.id);
+      return `<div class="qrb"><div class="qr">${qrSVG()}</div><div>
+        <h3>Наведите камеру телефона на код</h3>
+        <p>Откроется App Store или Google Play — по системе телефона. Войдите в приложении тем же номером: клиенты, календарь и тренировки уже будут там.</p>
+        <div class="bdg"><span>${OBI.apple}App Store</span><span>${OBI.gplay}Google Play</span></div>
+        ${d ? `<div class="acts"><span class="done">${OBI.ok}Готово</span></div>`
+          : `<div class="wait"><i></i>Шаг отметится сам, когда вы войдёте в приложении</div>
+             <div class="acts"><button class="skip" data-skip="${s.id}">Пропустить — работаю с компьютера</button></div>`}</div></div>` }
+    if(k === 'client'){ const s = ss[0], d = doneN(s.id);
+      return `<div class="solo">
+        <div class="ill" aria-hidden="true"><i style="background-image:url(onboarding/img/group.jpg)"></i><i class="big" style="background-image:url(onboarding/img/s2.jpg)"></i><i style="background-image:url(onboarding/img/cheer.jpg)"></i></div>
+        <p>${esc(s.long)}</p>
+        <div class="acts">${d ? `<span class="done">${OBI.ok}Готово</span>` : ''}<a class="btn${d ? ' gh' : ''}" href="${s.d}" data-go="${s.id}">Пригласить себя</a>
+          ${d ? '' : `<button class="skip" data-skip="${s.id}">Пропустить</button>`}</div></div>` }
+    const cur = ss.find(s => s.id === CUR) || ss.find(s => !doneN(s.id)) || ss[0], d = doneN(cur.id);
+    return `<p class="sub">${esc(OB.SEC_SUB[k])}</p><div class="two">
+      <div class="sl">${ss.map(s => `<button class="si${doneN(s.id) ? ' done' : ''}${s.id === cur.id ? ' on' : ''}" data-s="${s.id}"><span class="ck">${OBI.ok}</span><span class="t">${esc(s.t)}</span></button>`).join('')}</div>
+      <div class="pv">
+        <div class="media" id="media" style="background-image:url(${SHOT[cur.id] || SHOT.video})">${cur.id === 'video' ? '<video id="v" src="brand/animation/trenergram-barbell.mp4" muted playsinline preload="none"></video>' : ''}
+          <div class="cap"><small>${cur.id === 'video' ? 'Видео-приветствие' : 'Короткий ролик'}</small></div>
+          <button class="play" id="pl" aria-label="Смотреть">${OBI.play}</button><span class="len">${cur.id === 'video' ? '1:30' : '0:30'}</span><div class="bar"><i id="bar"></i></div></div>
+        <h2>${esc(cur.t)}</h2><p class="ds">${esc(cur.long)}</p>
+        <div class="acts">${d ? `<span class="done">${OBI.ok}Готово</span>` : ''}
+          ${cur.id !== 'video' ? `<a class="btn${d ? ' gh' : ''}" href="${cur.d}" data-go="${cur.id}">${esc(cur.btn)}${ARR}</a>` : ''}
+          ${d ? '' : `<button class="skip" data-skip="${cur.id}">Пропустить</button>`}</div>
+      </div></div>`;
+  };
+
+  const sections = next ? secs.map((k, i) => { const ss = st.filter(s => s.sec === k), n = ss.filter(s => doneN(s.id)).length, all = n === ss.length;
+      return `<section class="acc${OPEN === k ? ' open' : ''}${all ? ' done' : ''}" data-k="${k}">
+        <button class="acc-h" aria-expanded="${OPEN === k}"><span class="no">${all ? OBI.ok : i + 1}</span><b>${esc(OB.SECS[k])}</b>
+          <span class="cn">${ring(n / ss.length)}${n}/${ss.length} пройдено</span>${CHEV}</button>
+        <div class="acc-b">${OPEN === k ? body(k) : ''}</div></section>` }).join('')
+    : `<div class="acc fin"><div class="ic">${OBI.ok}</div><h2>Основное освоено</h2>
+        <p>Демо-клиент остаётся — на нём можно пробовать новое, клиенты его не видят. Ответы на вопросы — в базе знаний и в поддержке.</p>
+        <button class="btn" id="fin">Убрать из меню и перейти на дашборд</button></div>`;
+
+  $('#page').innerHTML = `<div class="obw">
+    <div class="ob-hd"><h1>👋 Добро пожаловать, ${esc(a.first || 'тренер')}!</h1>
+      <p>К каждой важной функции — короткий обучающий ролик. Остались вопросы — пишите в <a href="https://t.me/trenergram_support_bot" target="_blank" rel="noopener">Telegram</a>.</p></div>
+    ${sections}
+    ${next ? '<div class="hidebar"><button id="hide">Убрать «Начало работы» из меню</button></div>' : ''}
+    <div class="use"><h3>Полезное</h3><div class="use-g">
+      <a href="#" onclick="return false"><i>${OBI.book}</i><b>База знаний</b><s>Короткие статьи и ролики по каждому разделу кабинета</s></a>
+      <a href="${SUPPORT_TG}" target="_blank" rel="noopener"><i>${OBI.tg}</i><b>Поддержка в Telegram</b><s>Что-то не получается — напишите, разберёмся</s></a>
+      <a href="profile.html?new=1#partner"><i>${OBI.gift}</i><b>Пригласите коллегу</b><s>Процент с каждой оплаты тренера, которого вы привели</s></a>
+    </div></div>
+  </div>`;
+  $$('.acc-h').forEach(b => b.onclick = () => { const k = b.closest('.acc').dataset.k; OPEN = OPEN === k ? '-' : k;
+    if(OPEN === k){ const f = st.find(s => s.sec === k && !doneN(s.id)) || st.find(s => s.sec === k); CUR = f.id } draw() });
+  $$('.si').forEach(b => b.onclick = () => { CUR = b.dataset.s; draw() });
+  const h = $('#hide'); if(h) h.onclick = hideAll;
+  const fin = $('#fin'); if(fin) fin.onclick = hideAll;
+  $$('[data-skip]').forEach(b => b.onclick = () => { OB.mark(b.dataset.skip); CUR = null; OPEN = null; draw(); refreshNav() });
+  $$('[data-go]').forEach(x => x.addEventListener('click', () => OB.mark(x.dataset.go)));
+  const pl = $('#pl'); if(pl) pl.onclick = () => { $('#media').classList.add('on'); const v = $('#v'); if(v){ v.loop = true; v.play().catch(() => {}) }
+    const id = CUR, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 6000), b = $('#bar'); if(!b) return; b.style.width = k * 100 + '%';
+      if(k >= 1){ OB.mark(id); refreshNav(); setTimeout(() => { if(CUR === id){ CUR = null; OPEN = null; draw() } }, 600) } else requestAnimationFrame(f) }; requestAnimationFrame(f) };
+}
+function hideAll(){ OB.patch({ hidden: true }); location.href = 'index.html?new=1' }
+function refreshNav(){ document.querySelectorAll('#nav .ob-navbox').forEach(x => x.remove()); OB.navPatch(true) }
+initShell({ page: 'onboarding/start.html', title: 'Начало работы' });
+OB.navPatch(true);
+draw();
+</script>
+</body>
+</html>
