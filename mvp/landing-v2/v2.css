@@ -762,7 +762,7 @@ figcaption span b{color:#fff}
   /* телефон и планшет: порядок — заголовок, текст, слайдер, кнопка (колонка текста раскрыта, слайдер встаёт после текста) */
   .hero-l{display:contents}
   .hero h1{order:1}
-  .hero-sub{order:2;margin-top:18px}
+  .hero-sub{display:none}
   .lead{order:3}
   .reel{order:4}
   .hero-cta{order:5;margin-top:28px}
@@ -872,6 +872,12 @@ figcaption span b{color:#fff}
 .acc-i p{display:none;padding:0 18px 18px;margin-top:-4px;font-size:15px;line-height:1.5;color:var(--tx2)}
 .acc-i.on p{display:block}
 .acc-i:not(.on):hover{border-color:#BDBDBD}
+/* шеврон справа: видно, что пункт раскрывается; у открытого — повёрнут вверх на тёмной подложке */
+.acc-b::after{content:'';flex:none;margin-left:auto;width:28px;height:28px;border-radius:50%;
+  background:#ECECEC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
+  transition:transform .25s,background-color .2s}
+.acc-i:not(.on) .acc-b:hover::after{background-color:#D6D6D6}
+.acc-i.on .acc-b::after{transform:rotate(180deg);background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 5.25 7 8.75l3.5-3.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 
 /* ── кадры карточек-групп: у каждой функции свой сценарий и своя анимация (разметка — .gv[data-k] в index.html).
    Сцена .x-st — 30×34 em по центру кадра; em считается от размеров кадра, поэтому сцена одинаково
@@ -1513,4 +1519,4 @@ figcaption span b{color:#fff}
 .fx-c6 .st3 .x-r>span i{width:.75em;height:.75em;border-radius:50%}
 .fx-c6 .d1{background:#FC5200}.fx-c6 .d2{background:#5B8CFF}.fx-c6 .d3{background:#30D158}
 .fx-c6 .st3 .x-r>b{font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.gv,.acc-i{transition:none}}
+@media (prefers-reduced-motion:reduce){.gv,.acc-i,.acc-b::after{transition:none}}
