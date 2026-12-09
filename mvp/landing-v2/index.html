@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тренерграм — лендинг, версия 2 (прототип, вариант A)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#top" aria-label="Тренерграм — в начало"><img class="logo-full" src="img/logo.svg" alt="" width="190" height="19"><img class="logo-mark" src="img/mark.svg" alt="" width="34" height="34"></a>
+    <nav class="top-nav" aria-label="Разделы">
+      <a href="#features">Возможности</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#pricing">Тариф</a>
+    </nav>
+    <a class="top-in-link" href="https://trenergram.ru/">Войти</a>
+    <a class="btn btn-acc btn-s" href="https://trenergram.ru/">Начать<span class="top-long">&nbsp;бесплатно</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Первый экран: слева заголовок, текст и кнопка, справа вертикальный слайдер.
+     Слайды стоят столбиком: текущий в центре, предыдущий выглядывает сверху, следующий — снизу.
+     Раз в 5 секунд лента едет вверх на один слайд. На текущем слайде сначала видно живое фото,
+     затем поверх наезжают карточки с функцией приложения. Точки справа показывают номер слайда и переключают их. -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-l">
+      <h1 aria-label="Приложение для тренера"><span>Приложение <em>для</em></span> <span class="rot" id="rot" aria-hidden="true"><b class="on">кроссфит-тренера</b><b>тренера групп</b><b>тренера</b><b>онлайн-тренера</b></span></h1>
+      <p class="hero-sub">Автоматизируем тренерскую рутину</p>
+      <p class="lead">CRM-платформа для фитнес-тренеров, помогающая ускорить и упростить процесс создания тренировок и ведения клиентов.</p>
+      <div class="hero-cta">
+        <a class="btn btn-acc" href="https://trenergram.ru/">Начать бесплатно</a>
+        <span class="hero-note">14 дней бесплатно · без карты</span>
+      </div>
+    </div>
+
+    <div class="reel" id="reel">
+      <div class="reel-track">
+        <div class="reel-s on" style="--d:0">
+          <div class="hcap"><b>Авторасчёт рабочих весов</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s2.jpg" alt="Спортсменка с гирей в зале" width="1120" height="896">
+          <div class="hx hx-kg" data-len="60000" aria-hidden="true">
+            <div class="hc st" data-at="250"><small>Становая тяга · 3×3</small>
+              <div class="stp"><i>−</i><b><span data-count="70,80,1000,5" data-at="900">70</span> %</b><i class="pl" data-at="900,1400"><i class="x-tap" data-at="900"></i>+</i></div>
+              <small>нагрузка от 1ПМ каждого</small></div>
+            <span class="chip" data-at="2300">Округлено до блинов</span>
+            <div class="hc tb" data-at="550"><div class="x-r"><u class="x-av">ИП</u><span>Иван П. <i>1ПМ 210</i></span><b><span data-count="147.5,167.5,1000,2.5" data-at="900">147,5</span> кг</b></div><div class="x-r"><u class="x-av k">МС</u><span>Мария С. <i>1ПМ 125</i></span><b><span data-count="87.5,100,1000,2.5" data-at="900">87,5</span> кг</b></div><div class="x-r"><u class="x-av g">ОР</u><span>Олег Р. <i>1ПМ 180</i></span><b><span data-count="125,145,1000,2.5" data-at="900">125</span> кг</b></div></div>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s" style="--d:1">
+          <div class="hcap"><b>Группы клиентов</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s3.jpg" alt="Две спортсменки на разминке" width="1120" height="896">
+          <div class="hx hx-grp" data-len="60000" aria-hidden="true">
+            <div class="src" data-at="1500">
+              <div class="hc wk" data-at="550"><small>Тренировка на сегодня</small><b>Присед со штангой · 5×3</b>
+                <div class="ft"><em class="x-pl">75 % от 1ПМ</em><span class="snd" data-at="1250">Отправить группе<i class="x-tap" data-at="1250"></i></span></div></div>
+              <div class="hc gc" data-at="150"><div class="avs"><u class="x-av">ИП</u><u class="x-av k">МС</u><u class="x-av g">ОР</u><u class="x-av k">+5</u></div><span><b>Группа «Утро 7:00»</b><small>8 человек</small></span></div>
+            </div>
+            <div class="cl c1" data-at="1650"><span class="who"><u class="x-av k">МС</u>Мария С.</span><small>Присед · 5×3</small><b class="kg">67,5 кг</b></div>
+            <div class="cl c2" data-at="1750"><span class="who"><u class="x-av">ИП</u>Иван П.</span><small>Присед · 5×3</small><b class="kg">145 кг</b></div>
+            <div class="cl c3" data-at="1850"><em class="x-pl">замена · колено</em><span class="who"><u class="x-av">ПЖ</u>Павел Ж.</span><small>Жим ногами · 5×3</small><b class="kg">160 кг</b></div>
+            <span class="sent" data-at="2600">✓ Отправлено 8 атлетам, у каждого свой вес</span>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s" style="--d:2">
+          <div class="hcap"><b>AI-разбор текста</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s1.jpg" alt="Тренер поправляет клиентке технику с гантелями" width="1120" height="896">
+          <div class="hx hx-ai" data-len="60000" aria-hidden="true">
+            <div class="hc nt" data-at="100,2900">
+              <div class="x-hd"><span class="ttl"><b class="t1">Заметки · вторник</b><b class="t2">Вторник · 2 блока</b></span><span class="aib" data-at="2350,2600"><i></i>AI</span></div>
+              <div class="ln"><span class="raw" data-type="присед 5х5 75%" data-at="200"></span><span class="pr"><span>Присед со штангой</span><b>5×5 · 75 %</b></span></div><div class="ln"><span class="raw" data-type="жим 4х8 70" data-at="800"></span><span class="pr"><span>Жим лёжа</span><b>4×8 · 70 %</b></span></div><div class="ln"><span class="raw" data-type="амрап 12: подтяг 10, махи 15" data-at="1250"></span><span class="pr"><span>AMRAP 12</span><b>подтягивания, махи</b></span></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s far" style="--d:3">
+          <div class="hcap"><b>Лента событий</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s4.jpg" alt="Бег по набережной" width="1120" height="896">
+          <div class="hx hx-feed" data-len="60000" aria-hidden="true">
+            <div class="fd">
+              <div class="ev" data-at="1700"><div class="ec"><em class="q">Вопрос · сейчас</em><b>Мария Соколова · Жим лёжа</b><span>Плечо побаливает, снизить вес?</span>
+                <span class="rp" data-at="2700,3050"><i class="x-tap" data-at="2700"></i><span class="r1">Ответить</span><span class="r2">✓ Ответ отправлен</span></span></div></div>
+              <div class="ev" data-at="1000"><div class="ec"><em>Пропуск · 5 дней</em><b>Олег Руденко</b></div></div>
+              <div class="ev" data-at="300"><div class="ec"><em class="ok">Рекорд</em><b>Иван Петров · Присед 195 кг</b><span>веса в программе пересчитаны</span></div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s far" style="--d:4" aria-hidden="true">
+          <div class="hcap"><b>Авторасчёт рабочих весов</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s2.jpg" alt="" width="1120" height="896">
+          <div class="hx hx-kg" data-len="60000" aria-hidden="true">
+            <div class="hc st" data-at="250"><small>Становая тяга · 3×3</small>
+              <div class="stp"><i>−</i><b><span data-count="70,80,1000,5" data-at="900">70</span> %</b><i class="pl" data-at="900,1400"><i class="x-tap" data-at="900"></i>+</i></div>
+              <small>нагрузка от 1ПМ каждого</small></div>
+            <span class="chip" data-at="2300">Округлено до блинов</span>
+            <div class="hc tb" data-at="550"><div class="x-r"><u class="x-av">ИП</u><span>Иван П. <i>1ПМ 210</i></span><b><span data-count="147.5,167.5,1000,2.5" data-at="900">147,5</span> кг</b></div><div class="x-r"><u class="x-av k">МС</u><span>Мария С. <i>1ПМ 125</i></span><b><span data-count="87.5,100,1000,2.5" data-at="900">87,5</span> кг</b></div><div class="x-r"><u class="x-av g">ОР</u><span>Олег Р. <i>1ПМ 180</i></span><b><span data-count="125,145,1000,2.5" data-at="900">125</span> кг</b></div></div>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s far" style="--d:-3" aria-hidden="true">
+          <div class="hcap"><b>Группы клиентов</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s3.jpg" alt="" width="1120" height="896">
+          <div class="hx hx-grp" data-len="60000" aria-hidden="true">
+            <div class="src" data-at="1500">
+              <div class="hc wk" data-at="550"><small>Тренировка на сегодня</small><b>Присед со штангой · 5×3</b>
+                <div class="ft"><em class="x-pl">75 % от 1ПМ</em><span class="snd" data-at="1250">Отправить группе<i class="x-tap" data-at="1250"></i></span></div></div>
+              <div class="hc gc" data-at="150"><div class="avs"><u class="x-av">ИП</u><u class="x-av k">МС</u><u class="x-av g">ОР</u><u class="x-av k">+5</u></div><span><b>Группа «Утро 7:00»</b><small>8 человек</small></span></div>
+            </div>
+            <div class="cl c1" data-at="1650"><span class="who"><u class="x-av k">МС</u>Мария С.</span><small>Присед · 5×3</small><b class="kg">67,5 кг</b></div>
+            <div class="cl c2" data-at="1750"><span class="who"><u class="x-av">ИП</u>Иван П.</span><small>Присед · 5×3</small><b class="kg">145 кг</b></div>
+            <div class="cl c3" data-at="1850"><em class="x-pl">замена · колено</em><span class="who"><u class="x-av">ПЖ</u>Павел Ж.</span><small>Жим ногами · 5×3</small><b class="kg">160 кг</b></div>
+            <span class="sent" data-at="2600">✓ Отправлено 8 атлетам, у каждого свой вес</span>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s" style="--d:-2" aria-hidden="true">
+          <div class="hcap"><b>AI-разбор текста</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s1.jpg" alt="" width="1120" height="896">
+          <div class="hx hx-ai" data-len="60000" aria-hidden="true">
+            <div class="hc nt" data-at="100,2900">
+              <div class="x-hd"><span class="ttl"><b class="t1">Заметки · вторник</b><b class="t2">Вторник · 2 блока</b></span><span class="aib" data-at="2350,2600"><i></i>AI</span></div>
+              <div class="ln"><span class="raw" data-type="присед 5х5 75%" data-at="200"></span><span class="pr"><span>Присед со штангой</span><b>5×5 · 75 %</b></span></div><div class="ln"><span class="raw" data-type="жим 4х8 70" data-at="800"></span><span class="pr"><span>Жим лёжа</span><b>4×8 · 70 %</b></span></div><div class="ln"><span class="raw" data-type="амрап 12: подтяг 10, махи 15" data-at="1250"></span><span class="pr"><span>AMRAP 12</span><b>подтягивания, махи</b></span></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="reel-s" style="--d:-1" aria-hidden="true">
+          <div class="hcap"><b>Лента событий</b></div>
+          <div class="rph">
+            <img src="img/reel/p-s4.jpg" alt="" width="1120" height="896">
+          <div class="hx hx-feed" data-len="60000" aria-hidden="true">
+            <div class="fd">
+              <div class="ev" data-at="1700"><div class="ec"><em class="q">Вопрос · сейчас</em><b>Мария Соколова · Жим лёжа</b><span>Плечо побаливает, снизить вес?</span>
+                <span class="rp" data-at="2700,3050"><i class="x-tap" data-at="2700"></i><span class="r1">Ответить</span><span class="r2">✓ Ответ отправлен</span></span></div></div>
+              <div class="ev" data-at="1000"><div class="ec"><em>Пропуск · 5 дней</em><b>Олег Руденко</b></div></div>
+              <div class="ev" data-at="300"><div class="ec"><em class="ok">Рекорд</em><b>Иван Петров · Присед 195 кг</b><span>веса в программе пересчитаны</span></div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="reel-nav" role="group" aria-label="Слайды">
+        <button type="button" aria-label="Слайд 1 из 4"></button>
+        <button type="button" aria-label="Слайд 2 из 4"></button>
+        <button type="button" aria-label="Слайд 3 из 4"></button>
+        <button type="button" aria-label="Слайд 4 из 4"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Доверие: строка кружков с фото тренеров. Кружки встают в строку по одному, счётчик справа
+     растёт вместе с ними; дальше раз в пару секунд в конец строки приходит новый, а самый левый уходит.
+     ВНИМАНИЕ: кроме Кирилла и Марины, лица здесь — временные заглушки. Перед публикацией их нужно
+     заменить фото настоящих тренеров с их согласия. Список фото — в data-pool. -->
+<section class="trust" aria-label="Нам доверяют">
+  <div class="wrap trust-in">
+    <p class="trust-t">Доверяют более <b>1000</b> тренеров</p>
+    <div class="trust-row" id="trust" aria-hidden="true" data-pool="img/kirill-a.jpg img/marina-a.jpg https://randomuser.me/api/portraits/women/44.jpg https://randomuser.me/api/portraits/men/32.jpg https://randomuser.me/api/portraits/women/68.jpg https://randomuser.me/api/portraits/men/75.jpg https://randomuser.me/api/portraits/women/17.jpg https://randomuser.me/api/portraits/men/11.jpg https://randomuser.me/api/portraits/women/90.jpg https://randomuser.me/api/portraits/men/52.jpg https://randomuser.me/api/portraits/women/26.jpg https://randomuser.me/api/portraits/men/86.jpg https://randomuser.me/api/portraits/women/63.jpg https://randomuser.me/api/portraits/men/22.jpg https://randomuser.me/api/portraits/women/33.jpg https://randomuser.me/api/portraits/men/64.jpg"><span class="trust-more" id="trustMore">+1000</span></div>
+  </div>
+</section>
+
+<!-- 3. Возможности: четыре вкладки, один большой кадр. В кадре — спокойное статичное фото фоном
+     (почти один тон, один объект), поверх него по частям появляется функция из сервиса. -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <h2>Комплексная работа с каждым клиентом</h2>
+
+    <div class="stage" id="stage">
+      <div class="scene on" data-i="0">
+        <img class="scene-bg" src="img/reel/bg-kb.jpg" alt="" width="1600" height="748" style="object-position:44% 15%" loading="lazy">
+        <!-- Анимация по сценарию ролика Everfit «AI workout builder», на нашем интерфейсе. Шаги включает скрипт,
+             добавляя сцене классы s1…s12 (см. v2.js); стили каждого шага — в v2.css. -->
+        <div class="aid" id="aid" aria-hidden="true">
+          <i class="aid-glow"></i>
+          <div class="aid-panel">
+            <div class="aid-left">
+              <span class="aid-pill"><i class="aid-spark"></i>AI-помощник</span>
+              <i class="aid-orb"></i>
+              <b class="aid-h">Напишите тренировку текстом</b>
+              <small class="aid-sub">Разберу её на блоки и упражнения</small>
+              <div class="aid-box">
+                <div class="aid-txt">
+                  <p>Вторник · Сила + AMRAP</p>
+                  <p>&nbsp;</p>
+                  <p>Присед 5×5 75 %</p>
+                  <p>Жим лёжа 4×8 70 %</p>
+                  <p>AMRAP 12: подтягивания 10,</p>
+                  <p>махи гирей 15</p>
+                </div>
+                <div class="aid-row"><span class="aid-ic"></span><span class="aid-ghost">Вставить пример</span><span class="aid-go"><i class="aid-spark"></i>Разобрать<i class="aid-rip"></i></span></div>
+              </div>
+            </div>
+            <div class="aid-right">
+              <div class="aid-title"><b>Вторник · Сила + AMRAP</b><span>•••</span></div>
+              <i class="aid-sk" style="width:40%"></i><i class="aid-sk" style="width:26%"></i>
+              <div class="aid-view"><div class="aid-scroll">
+                <div class="aid-ex">
+                  <div class="aid-exh"><img src="img/ex-squat.jpg" alt=""><b>Присед со штангой</b><em>от 1ПМ</em></div>
+                  <div class="aid-tb"><small>Подход</small><small>Вес</small><small>Повторы</small><small>%</small><span>1</span><span>112,5 кг</span><span>5</span><span>75</span><span>2</span><span>112,5 кг</span><span>5</span><span>75</span><span>3</span><span>112,5 кг</span><span>5</span><span>75</span><span>4</span><span>112,5 кг</span><span>5</span><span>75</span><span>5</span><span>112,5 кг</span><span>5</span><span>75</span></div>
+                  <div class="aid-exf"><span>Пауза 1 сек внизу</span><span>+ Подход</span></div>
+                </div>
+                <div class="aid-ex b">
+                  <div class="aid-exh"><img src="img/ex-bench.jpg" alt=""><b>Жим лёжа</b><em>от 1ПМ</em></div>
+                  <div class="aid-tb"><small>Подход</small><small>Вес</small><small>Повторы</small><small>%</small><span>1</span><span class="aid-v">77,5 кг</span><span class="aid-v">8</span><span class="aid-v">70</span><span>2</span><span class="aid-v">77,5 кг</span><span class="aid-v">8</span><span class="aid-v">70</span><span>3</span><span class="aid-v">77,5 кг</span><span class="aid-v">8</span><span class="aid-v">70</span><span>4</span><span class="aid-v">77,5 кг</span><span class="aid-v">8</span><span class="aid-v">70</span></div>
+                  <div class="aid-exf"><span>Заметка к упражнению</span><span>+ Подход</span></div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+          <div class="aid-mini"><div class="aid-c"><b>Сила + AMRAP</b><span><i>5×5</i>Присед со штангой</span><span><i>4×8</i>Жим лёжа</span><span><i>12′</i>AMRAP</span></div></div>
+          <div class="aid-cal">
+            <div class="aid-calh"><b>Календарь группы</b><span class="aid-av"><i></i><i></i><i></i><i></i><u>+16</u></span><span class="aid-seg"><i>1 неделя</i><i class="on">2 недели</i><i>4 недели</i></span></div>
+            <div class="aid-days"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span></div>
+            <div class="aid-wk"><em>Неделя 1</em><div class="aid-cell"><small>День 1</small></div><div class="aid-cell"><small>День 2</small><div class="aid-c"><b>Сила + AMRAP</b><span><i>5×5</i>Присед со штангой</span><span><i>4×8</i>Жим лёжа</span><span><i>12′</i>AMRAP</span></div></div><div class="aid-cell"><small>День 3</small></div><div class="aid-cell"><small>День 4</small><div class="aid-c"><b>Тяга + EMOM</b><span><i>3×3</i>Становая тяга</span><span><i>12′</i>EMOM</span></div></div><div class="aid-cell"><small>День 5</small></div><div class="aid-cell"><small>День 6</small><div class="aid-c"><b>Меткон</b><span><i>3 р.</i>На время</span><span><i>20</i>Эйрбайк, кал</span></div></div></div>
+            <div class="aid-wk"><em>Неделя 2</em><div class="aid-cell"><small>День 1</small></div><div class="aid-cell"><small>День 2</small><div class="aid-c w2"><b>Сила + AMRAP</b><span><i>5×5</i>Присед со штангой</span><span><i>4×8</i>Жим лёжа</span><span><i>12′</i>AMRAP</span></div></div><div class="aid-cell"><small>День 3</small></div><div class="aid-cell"><small>День 4</small><div class="aid-c w2"><b>Тяга + EMOM</b><span><i>3×3</i>Становая тяга</span><span><i>12′</i>EMOM</span></div></div><div class="aid-cell"><small>День 5</small></div><div class="aid-cell"><small>День 6</small><div class="aid-c w2"><b>Меткон</b><span><i>3 р.</i>На время</span><span><i>20</i>Эйрбайк, кал</span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="scene" data-i="1">
+        <!-- КОНЦЕПТ: этой функции в продукте пока нет — показана «как будто есть» по просьбе заказчика.
+             До публикации — либо сделать функцию, либо пометить «Скоро». -->
+        <img class="scene-bg" src="img/reel/bg-pair.jpg" alt="" width="1600" height="748" style="object-position:50% 55%" loading="lazy">
+        <div class="tx tx-food" data-len="60000" aria-hidden="true"><div class="tx-in">
+          <div class="tc ring" data-at="200">
+            <div class="x-hd"><b>Питание · сегодня</b><em class="x-pl">Мария С.</em></div>
+            <div class="rg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="p" cx="60" cy="60" r="50" pathLength="100"/></svg>
+              <span><b data-count="0,1640,1600,10" data-at="400">0</b><small>из 2 100 ккал</small></span></div>
+            <div class="mac">
+              <div><span>Белки</span><i style="--w:84%"></i><b>118 / 140 г</b></div>
+              <div><span>Жиры</span><i style="--w:72%"></i><b>51 / 70 г</b></div>
+              <div><span>Углеводы</span><i style="--w:76%"></i><b>190 / 250 г</b></div>
+            </div>
+          </div>
+          <div class="tc meals" data-at="500">
+            <div class="x-hd"><b>План на вторник</b><em class="x-pl ok">от тренера</em></div>
+            <div class="ml" data-at="900"><i class="ck"></i><span><b>Завтрак</b>Овсянка, яйца</span><em>520 ккал</em></div>
+            <div class="ml" data-at="1300"><i class="ck"></i><span><b>Обед</b>Курица, рис, овощи</span><em>640 ккал</em></div>
+            <div class="ml" data-at="1700"><i class="ck"></i><span><b>Перекус</b>Творог, ягоды</span><em>480 ккал</em></div>
+            <div class="ml"><i class="ck"></i><span><b>Ужин</b>Рыба, салат</span><em>в 19:30</em></div>
+            <div class="cm" data-at="2300"><b>Тренер:</b> отлично, добери белок вечером 💪</div>
+          </div>
+        </div></div>
+      </div>
+      <div class="scene" data-i="2">
+        <!-- КОНЦЕПТ: этой функции в продукте пока нет — показана «как будто есть» по просьбе заказчика.
+             До публикации — либо сделать функцию, либо пометить «Скоро». -->
+        <img class="scene-bg" src="img/reel/bg-run.jpg" alt="" width="1600" height="748" style="object-position:60% 40%" loading="lazy">
+        <div class="tx tx-act" data-len="60000" aria-hidden="true"><div class="tx-in">
+          <div class="tc steps" data-at="200">
+            <div class="x-hd"><b>Активность · Иван П.</b><em class="x-pl">неделя</em></div>
+            <small>Шаги сегодня</small>
+            <div class="big"><b data-count="0,8432,1500,1" data-at="400">0</b><span>/ 10 000</span></div>
+            <i class="bar"><i></i></i>
+            <div class="wk"><span style="--h:62%"><i></i><small>Пн</small></span><span style="--h:88%"><i></i><small>Вт</small></span><span style="--h:45%"><i></i><small>Ср</small></span><span style="--h:97%"><i></i><small>Чт</small></span><span style="--h:71%"><i></i><small>Пт</small></span><span style="--h:100%"><i></i><small>Сб</small></span><span style="--h:84%"><i></i><small>Вс</small></span></div>
+          </div>
+          <div class="col">
+            <div class="tc mini" data-at="900"><small>Сон</small><b>7 ч 40 мин</b>
+              <span class="ph"><i style="--w:18%"></i><i class="d" style="--w:26%"></i><i style="--w:22%"></i><i class="d" style="--w:20%"></i><i style="--w:14%"></i></span></div>
+            <div class="tc mini" data-at="1300"><small>Пульс в покое</small><b><span data-count="72,58,1000,1" data-at="1300">72</span> уд/мин</b>
+              <svg class="hb" viewBox="0 0 160 30" preserveAspectRatio="none"><path pathLength="1" d="M0 16 H40 L48 6 L56 26 L64 2 L72 16 H100 L108 8 L116 24 L124 16 H160"/></svg></div>
+            <div class="tc src x-ap" data-at="2000"><i class="wt"></i><span><b>Синхронизировано с часами</b><small>2 минуты назад</small></span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="scene" data-i="3">
+        <!-- КОНЦЕПТ: этой функции в продукте пока нет — показана «как будто есть» по просьбе заказчика.
+             До публикации — либо сделать функцию, либо пометить «Скоро». -->
+        <img class="scene-bg" src="img/reel/bg-group.jpg" alt="" width="1600" height="748" style="object-position:40% 50%" loading="lazy">
+        <div class="tx tx-ch" data-len="60000" aria-hidden="true"><div class="tx-in">
+          <div class="tc lb" data-at="200">
+            <div class="x-hd"><b>Челлендж · 100 приседаний</b><em class="x-pl">ещё 3 дня</em></div>
+            <div class="lst">
+              <div class="lr a" data-at="1900" style="--i:0"><em>1</em><u class="x-av">ИП</u><span>Иван П.</span><i class="pb" style="--w:84%"><i></i></i><b><span data-count="60,84,1200,1" data-at="500">60</span></b></div>
+              <div class="lr b" data-at="1900" style="--i:1"><em>2</em><u class="x-av k">МС</u><span>Мария С.</span><i class="pb" style="--w:92%"><i></i></i><b><span data-count="50,92,1700,1" data-at="500">50</span></b></div>
+              <div class="lr" style="--i:2"><em>3</em><u class="x-av g">ОР</u><span>Олег Р.</span><i class="pb" style="--w:61%"><i></i></i><b><span data-count="40,61,1200,1" data-at="500">40</span></b></div>
+              <div class="lr" style="--i:3"><em>4</em><u class="x-av">АК</u><span>Аня К.</span><i class="pb" style="--w:47%"><i></i></i><b><span data-count="30,47,1200,1" data-at="500">30</span></b></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="tc streak" data-at="900"><i class="fl">🔥</i><span><b><span data-count="0,12,900,1" data-at="900">0</span> дней подряд</b><small>Мария С.</small></span></div>
+            <div class="tc badge" data-at="2500"><i class="md">🏅</i><span><small>Новая награда</small><b>Неделя без пропусков</b></span></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="Возможности">
+      <button class="tab on" role="tab" aria-selected="true" data-i="0" style="--dur:7.4s"><i class="tab-pg"></i><b>Конструктор тренировок</b><span>Пишете тренировку строками, как в заметках. Блоки и упражнения подставятся сами.</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-i="1"><i class="tab-pg"></i><b>Учёт питания</b><span>Норма КБЖУ и план питания от тренера. Клиент отмечает приёмы пищи — вы видите, где он отклоняется.</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-i="2"><i class="tab-pg"></i><b>Учёт активности</b><span>Шаги, сон и пульс подтягиваются с телефона и часов клиента — видно, кто восстановился к тренировке.</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-i="3"><i class="tab-pg"></i><b>Челленджи и геймификация</b><span>Челленджи для групп и клиентов: рейтинг, серии без пропусков, награды — клиенты возвращаются чаще.</span></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 3б. Все возможности — группами, как у Everfit: слева метка, заголовок и список,
+     в списке открыт один пункт; справа кадр с живым фото и экраном приложения. -->
+<section class="grp-sec" id="all">
+  <div class="wrap">
+    <div class="grp-head">
+      <h2>Всё ведение клиентов — в одном сервисе</h2>
+      <p>От первой программы до рекорда клиента.</p>
+    </div>
+
+    <article class="grp">
+      <div class="grp-l">
+        <span class="grp-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5.5h10M5 10h10M5 14.5h6"/></svg>Тренировки</span>
+        <h3>Программа на неделю — за один заход.</h3>
+        <div class="acc">
+          <div class="acc-i on" data-k="k1">
+            <button class="acc-b" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h7"/></svg><b>Конструктор тренировок</b></button>
+            <p>Неделя клиента на одном экране: дни, блоки, упражнения из базы. Добавляйте готовые блоки и шаблоны, меняйте порядок, копируйте дни — без таблиц и формул.</p>
+          </div>
+          <div class="acc-i" data-k="k2">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/></svg><b>Ввод текстом и AI</b></button>
+            <p>Наберите тренировку целиком с клавиатуры или вставьте из заметок. По кнопке AI текст разложится на блоки, упражнения из базы, подходы и проценты — и после публикации окажется у клиента в телефоне уже в килограммах.</p>
+          </div>
+          <div class="acc-i" data-k="k3">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.5 8.5 10 12l3.5-3.5M4 16h12"/></svg><b>Перенос по фото и скриншоту</b></button>
+            <p>Сделайте скриншот программы откуда угодно — из таблицы, заметок или чата — и вставьте в конструктор. Тренерграм распознает его и сразу добавит всю программу текстом.</p>
+          </div>
+          <div class="acc-i" data-k="k4">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M5.5 6.5v7M14.5 6.5v7M3 8v4M17 8v4"/></svg><b>1 300 упражнений с анимацией</b></button>
+            <p>База на русском с превью и GIF: клиент видит технику, свои упражнения добавляются за секунду.</p>
+          </div>
+          <div class="acc-i" data-k="k5">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.500 4h-6A1.500 1.500 0 0 0 4 5.500v6A1.500 1.500 0 0 0 5.500 13H7"/></svg><b>Календарь и массовое копирование</b></button>
+            <p>Выделите дни — скопируйте или перенесите их клиенту или группе. Раскладка по дням сохранится.</p>
+          </div>
+          <div class="acc-i" data-k="k6">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5"/><circle cx="6" cy="6" r="1.800"/><circle cx="14" cy="14" r="1.800"/></svg><b>Авторасчёт весов от 1ПМ</b></button>
+            <p>Нагрузку задаёте от максимума — 1ПМ, 3ПМ или рекорда. Клиенту приходит готовый вес, округлённый до блинов. Поставил новый рекорд — веса в следующих тренировках пересчитаются сами.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grp-v" style="--ph:url(img/kirill.jpg);--pos:50% 18%">
+        <div class="gv on" data-k="k1" data-len="4600" aria-hidden="true"><div class="x-st fx-k1">
+          <div class="x-c wk">
+            <div class="x-hd"><b>Неделя · Артём Ковалёв</b></div>
+            <div class="days"><span>Пн<i>Сила</i></span><span class="sel" data-at="700">Вт<i>Сила + AMRAP</i><i class="x-tap" data-at="450"></i></span><span>Ср<i>Отдых</i></span><span>Чт<i>Тяга</i></span><span>Пт<i>Гимн.</i></span><span>Сб<i>Меткон</i></span></div>
+          </div>
+          <div class="x-c day" data-at="950">
+            <div class="x-hd"><b>Вторник · Сила + AMRAP</b><em class="x-pl">Черновик</em></div>
+            <div class="blk x-ap" data-at="1250"><span class="x-lb">Разминка</span><div class="x-r"><span>Гребля</span><b>500 м</b></div></div>
+            <div class="blk x-ap" data-at="1450"><span class="x-lb">Силовая</span><div class="x-r"><span>Присед со штангой</span><b>5×5 · 75 %</b></div></div>
+            <div class="tpl" data-at="1950,2650"><span class="x-lb">Из «Мои блоки»</span><b>AMRAP 12 «Классика»</b><i>подтягивания 10 · махи гирей 15</i></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="k2" data-len="5400" aria-hidden="true"><div class="x-st fx-k2">
+          <div class="x-c note" data-at="3200">
+            <div class="x-hd ttl"><b class="t1">Вы пишете тренировку</b><b class="t2">Вторник · Сила + AMRAP</b><em class="x-pl ok t2">2 блока</em></div>
+            <div class="ln"><span class="raw" data-type="Присед 5×5 75 %" data-at="200"></span><span class="pr"><span>Присед со штангой</span><b>5×5 · 75 %</b></span></div><div class="ln"><span class="raw" data-type="Жим лёжа 4×8 70 %" data-at="750"></span><span class="pr"><span>Жим лёжа</span><b>4×8 · 70 %</b></span></div><div class="ln"><span class="raw" data-type="AMRAP 12: подтягивания 10" data-at="1350"></span><span class="pr"><span>Подтягивания</span><b>10 · AMRAP 12</b></span></div><div class="ln"><span class="raw" data-type="махи гирей 15 по 24" data-at="2200"></span><span class="pr"><span>Махи гирей</span><b>15 · 24 кг</b></span></div>
+            <div class="ft"><span class="ai" data-at="2900"><i></i>Разобрать</span></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="k3" data-len="4600" aria-hidden="true"><div class="x-st fx-k3">
+          <div class="shot">
+            <div class="sh-top"><i></i>Программа_ноябрь.xlsx</div>
+            <div class="sh-g"><span class="h">Упражнение</span><span class="h">Схема</span><span class="h">Вес</span><span>Присед</span><span>5х5</span><span>75%</span><span>Жим</span><span>4х8</span><span>70%</span><span>Тяга</span><span>3х3</span><span>80%</span><span>Подтяг.</span><span>10</span><span>—</span><span>Махи</span><span>15</span><span>24</span></div>
+            <i class="scan" data-at="500"></i>
+          </div>
+          <div class="x-c res" data-at="1700">
+            <div class="x-hd"><b>Распознано с фото</b><em class="x-pl ok">5 упражнений</em></div>
+            <div class="x-r fly" data-at="1900"><span>Присед со штангой</span><b>5×5 · 75 %</b></div>
+            <div class="x-r fly" data-at="2100"><span>Жим лёжа</span><b>4×8 · 70 %</b></div>
+            <div class="x-r fly" data-at="2300"><span>Становая тяга</span><b>3×3 · 80 %</b></div>
+            <div class="x-r fly" data-at="2500"><span>Подтягивания</span><b>10</b></div>
+            <div class="x-btns x-ap" data-at="2900"><span class="x-bt">Оставить текстом</span><span class="x-bt p">Принять</span></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="k4" data-len="4200" aria-hidden="true"><div class="x-st fx-k4">
+          <div class="x-c srch" data-at="1400"><i class="mag"></i><span class="q" data-type="присед" data-at="500"></span><i class="caret"></i><em class="cnt"><span class="c1">1 342</span><span class="c2">найдено 3</span></em></div>
+          <div class="x-c lst" data-at="1400"><div class="it first" data-at="2300"><img src="img/ex-squat.jpg" alt=""><span><b>Приседания со штангой</b><small>Ноги · штанга</small></span><em class="add">+ В тренировку</em></div><div class="it x"><img src="img/ex-bench.jpg" alt=""><span><b>Жим лёжа</b><small>Грудь · штанга</small></span><em class="add">+ В тренировку</em></div><div class="it "><img src="img/ex-squat.jpg" alt=""><span><b>Фронтальный присед</b><small>Ноги · штанга</small></span><em class="add">+ В тренировку</em></div><div class="it x"><img src="img/ex-pull.jpg" alt=""><span><b>Подтягивания</b><small>Спина · турник</small></span><em class="add">+ В тренировку</em></div><div class="it "><img src="img/ex-kb.jpg" alt=""><span><b>Присед с гирей</b><small>Ноги · гиря</small></span><em class="add">+ В тренировку</em></div><div class="it x"><img src="img/ex-kb.jpg" alt=""><span><b>Махи гирей</b><small>Всё тело · гиря</small></span><em class="add">+ В тренировку</em></div></div>
+        </div></div>
+        <div class="gv" data-k="k5" data-len="4400" aria-hidden="true"><div class="x-st fx-k5">
+          <div class="x-c cal">
+            <div class="x-hd"><b>Календарь · Артём</b><em class="x-pl">2 недели</em></div>
+            <div class="g"><span class="cell" style="grid-row:1;grid-column:1"><small>Пн</small><b>Сила</b></span><span class="cell" style="grid-row:1;grid-column:2"><small>Вт</small><b>Тяга</b></span><span class="cell" style="grid-row:1;grid-column:3"><small>Ср</small><b>Меткон</b></span><span class="cell e" style="grid-row:1;grid-column:4"><small>Чт</small></span><span class="cell e" style="grid-row:1;grid-column:5"><small>Пт</small></span><span class="cell e" style="grid-row:1;grid-column:6"><small>Сб</small></span><span class="cell e" style="grid-row:2;grid-column:1"><small>Пн</small></span><span class="cell e" style="grid-row:2;grid-column:2"><small>Вт</small></span><span class="cell e" style="grid-row:2;grid-column:3"><small>Ср</small></span><span class="cell e" style="grid-row:2;grid-column:4"><small>Чт</small></span><span class="cell e" style="grid-row:2;grid-column:5"><small>Пт</small></span><span class="cell e" style="grid-row:2;grid-column:6"><small>Сб</small></span>
+              <i class="marq" data-at="500,2000"></i>
+              <span class="cp" style="grid-column:1" data-at="1400,1900"><small>Пн</small><b>Сила</b></span><span class="cp" style="grid-column:2" data-at="1400,1900"><small>Вт</small><b>Тяга</b></span><span class="cp" style="grid-column:3" data-at="1400,1900"><small>Ср</small><b>Меткон</b></span>
+            </div>
+          </div>
+          <div class="x-c toast x-ap" data-at="2700"><i class="ok-ic">✓</i><span><b>Скопировано 3 дня</b><small>на неделю 2 · ещё 12 клиентам</small></span></div>
+        </div></div>
+        <div class="gv" data-k="k6" data-len="3800" aria-hidden="true"><div class="x-st fx-k6">
+          <div class="x-c ctl" data-at="600">
+            <div class="x-hd"><b>Становая тяга · 3×3</b><em class="x-pl">от 1ПМ</em></div>
+            <div class="sl"><i class="tr"><i class="fill"></i><i class="knob"></i></i><b class="pct"><span data-count="70,80,1400,1" data-at="600">70</span>&nbsp;%</b></div>
+            <small>Двигаете процент — веса у каждого пересчитываются</small>
+          </div>
+          <div class="x-c tb" data-at="2100"><div class="x-r"><u class="x-av">ИП</u><span>Иван П. <i>1ПМ 210</i></span><b><span data-count="147.5,167.5,1400,2.5" data-at="600">147,5</span> кг</b></div><div class="x-r"><u class="x-av k">МС</u><span>Мария С. <i>1ПМ 125</i></span><b><span data-count="87.5,100.0,1400,2.5" data-at="600">87,5</span> кг</b></div><div class="x-r"><u class="x-av g">ОР</u><span>Олег Р. <i>1ПМ 180</i></span><b><span data-count="125.0,145.0,1400,2.5" data-at="600">125</span> кг</b></div><div class="x-r"><u class="x-av">АК</u><span>Аня К. <i>1ПМ 95</i></span><b><span data-count="67.5,75.0,1400,2.5" data-at="600">67,5</span> кг</b></div></div>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="grp">
+      <div class="grp-l">
+        <span class="grp-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.500l1.900 3.900 4.300.600-3.100 3 .700 4.300L10 13.300l-3.800 2 .700-4.300-3.100-3 4.300-.600z"/></svg>Личный бренд</span>
+        <h3>Клиенты приходят к вам, а не в приложение.</h3>
+        <div class="acc">
+          <div class="acc-i on" data-k="b1">
+            <button class="acc-b" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.500 11.500a3 3 0 0 0 4.200 0l2.600-2.600a3 3 0 0 0-4.200-4.200l-1 1M11.500 8.500a3 3 0 0 0-4.200 0l-2.600 2.600a3 3 0 0 0 4.200 4.200l1-1"/></svg><b>Ссылка и QR-приглашение</b></button>
+            <p>Одна постоянная ссылка и QR-код — для соцсетей, визитки и зала. Клиент переходит, ставит приложение и сразу оказывается у вас: без поиска и кодов.</p>
+          </div>
+          <div class="acc-i" data-k="b2">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.500" y="3.500" width="13" height="13" rx="2.500"/><circle cx="10" cy="8.500" r="2"/><path d="M6.500 14c.600-1.600 1.900-2.400 3.500-2.400s2.900.800 3.500 2.400"/></svg><b>Страница тренера</b><em>Скоро</em></button>
+            <p>Публичная страница с вашими программами, отзывами и результатами клиентов. Ссылку — в шапку профиля, запись — в один клик.</p>
+          </div>
+          <div class="acc-i" data-k="b3">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l-.800 9H5.800zM7.500 7V6a2.500 2.500 0 0 1 5 0v1"/></svg><b>Продажа программ и марафонов</b><em>Скоро</em></button>
+            <p>Выставьте готовую программу или марафон с ценой. Оплата проходит в сервисе, покупатель сразу получает тренировки — вы видите продажи и выручку.</p>
+          </div>
+          <div class="acc-i" data-k="b4">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><circle cx="7.500" cy="8.500" r=".800"/><circle cx="11" cy="7" r=".800"/><circle cx="13" cy="10.500" r=".800"/></svg><b>Своё оформление приложения</b><em>Скоро</em></button>
+            <p>Ваш цвет, логотип и название в приложении клиента. Клиент видит ваш бренд, а не наш.</p>
+          </div>
+          <div class="acc-i" data-k="b5">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.500 6.500 10 3l3.500 3.500M5 11v4.500h10V11"/></svg><b>Рекорды клиентов для соцсетей</b><em>Скоро</em></button>
+            <p>Новый рекорд клиента превращается в готовую историю с вашим именем. Клиент делится — его подписчики узнают о вас.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grp-v" style="--ph:url(img/marina.jpg);--pos:50% 20%">
+        <div class="gv on" data-k="b1" data-len="4200" aria-hidden="true"><div class="x-st fx-b1">
+          <div class="x-c qrc" data-at="100">
+            <div class="x-hd"><b>Ваша ссылка для клиентов</b><em class="x-pl ok">постоянная</em></div>
+            <div class="qr"><i class="on" style="--d:41"></i><i class="on" style="--d:47"></i><i class="on" style="--d:106"></i><i class="on" style="--d:167"></i><i class="on" style="--d:118"></i><i class="on" style="--d:149"></i><i class="on" style="--d:236"></i><i class="" style="--d:208"></i><i class="on" style="--d:231"></i><i class="" style="--d:279"></i><i class="on" style="--d:335"></i><i class="on" style="--d:338"></i><i class="on" style="--d:390"></i><i class="" style="--d:371"></i><i class="on" style="--d:464"></i><i class="on" style="--d:435"></i><i class="on" style="--d:476"></i><i class="on" style="--d:556"></i><i class="on" style="--d:584"></i><i class="on" style="--d:606"></i><i class="on" style="--d:567"></i><i class="on" style="--d:101"></i><i class="" style="--d:130"></i><i class="" style="--d:134"></i><i class="" style="--d:118"></i><i class="" style="--d:168"></i><i class="" style="--d:173"></i><i class="on" style="--d:267"></i><i class="" style="--d:241"></i><i class="on" style="--d:270"></i><i class="" style="--d:353"></i><i class="on" style="--d:395"></i><i class="on" style="--d:410"></i><i class="" style="--d:388"></i><i class="" style="--d:439"></i><i class="on" style="--d:432"></i><i class="" style="--d:518"></i><i class="" style="--d:484"></i><i class="" style="--d:576"></i><i class="" style="--d:539"></i><i class="" style="--d:639"></i><i class="on" style="--d:614"></i><i class="on" style="--d:119"></i><i class="" style="--d:171"></i><i class="on" style="--d:180"></i><i class="on" style="--d:194"></i><i class="on" style="--d:208"></i><i class="" style="--d:255"></i><i class="on" style="--d:298"></i><i class="" style="--d:310"></i><i class="on" style="--d:311"></i><i class="" style="--d:397"></i><i class="" style="--d:346"></i><i class="" style="--d:431"></i><i class="on" style="--d:435"></i><i class="" style="--d:477"></i><i class="on" style="--d:484"></i><i class="" style="--d:553"></i><i class="on" style="--d:513"></i><i class="on" style="--d:547"></i><i class="on" style="--d:625"></i><i class="" style="--d:641"></i><i class="on" style="--d:637"></i><i class="on" style="--d:127"></i><i class="" style="--d:131"></i><i class="on" style="--d:202"></i><i class="on" style="--d:221"></i><i class="on" style="--d:201"></i><i class="" style="--d:309"></i><i class="on" style="--d:261"></i><i class="" style="--d:351"></i><i class="" style="--d:348"></i><i class="on" style="--d:380"></i><i class="" style="--d:438"></i><i class="" style="--d:400"></i><i class="" style="--d:454"></i><i class="" style="--d:508"></i><i class="on" style="--d:565"></i><i class="" style="--d:589"></i><i class="on" style="--d:540"></i><i class="on" style="--d:567"></i><i class="on" style="--d:677"></i><i class="" style="--d:655"></i><i class="on" style="--d:726"></i><i class="on" style="--d:185"></i><i class="" style="--d:227"></i><i class="on" style="--d:225"></i><i class="on" style="--d:232"></i><i class="on" style="--d:273"></i><i class="" style="--d:337"></i><i class="on" style="--d:324"></i><i class="" style="--d:310"></i><i class="" style="--d:381"></i><i class="on" style="--d:378"></i><i class="on" style="--d:419"></i><i class="" style="--d:436"></i><i class="" style="--d:498"></i><i class="" style="--d:526"></i><i class="on" style="--d:567"></i><i class="" style="--d:542"></i><i class="on" style="--d:581"></i><i class="on" style="--d:645"></i><i class="on" style="--d:667"></i><i class="" style="--d:714"></i><i class="on" style="--d:707"></i><i class="on" style="--d:157"></i><i class="" style="--d:223"></i><i class="" style="--d:266"></i><i class="" style="--d:259"></i><i class="" style="--d:342"></i><i class="" style="--d:333"></i><i class="on" style="--d:353"></i><i class="" style="--d:423"></i><i class="" style="--d:393"></i><i class="on" style="--d:414"></i><i class="on" style="--d:504"></i><i class="on" style="--d:510"></i><i class="" style="--d:499"></i><i class="" style="--d:537"></i><i class="on" style="--d:568"></i><i class="" style="--d:560"></i><i class="" style="--d:606"></i><i class="" style="--d:669"></i><i class="" style="--d:712"></i><i class="" style="--d:719"></i><i class="on" style="--d:778"></i><i class="on" style="--d:240"></i><i class="on" style="--d:236"></i><i class="on" style="--d:240"></i><i class="on" style="--d:340"></i><i class="on" style="--d:345"></i><i class="on" style="--d:387"></i><i class="on" style="--d:419"></i><i class="" style="--d:450"></i><i class="on" style="--d:398"></i><i class="" style="--d:478"></i><i class="on" style="--d:535"></i><i class="" style="--d:547"></i><i class="on" style="--d:554"></i><i class="" style="--d:582"></i><i class="on" style="--d:611"></i><i class="on" style="--d:638"></i><i class="on" style="--d:629"></i><i class="on" style="--d:705"></i><i class="on" style="--d:753"></i><i class="on" style="--d:751"></i><i class="on" style="--d:735"></i><i class="" style="--d:220"></i><i class="" style="--d:232"></i><i class="" style="--d:278"></i><i class="" style="--d:336"></i><i class="" style="--d:328"></i><i class="" style="--d:350"></i><i class="" style="--d:407"></i><i class="" style="--d:468"></i><i class="on" style="--d:420"></i><i class="" style="--d:516"></i><i class="on" style="--d:522"></i><i class="" style="--d:513"></i><i class="" style="--d:610"></i><i class="" style="--d:608"></i><i class="" style="--d:607"></i><i class="" style="--d:697"></i><i class="" style="--d:676"></i><i class="" style="--d:716"></i><i class="" style="--d:777"></i><i class="" style="--d:774"></i><i class="" style="--d:816"></i><i class="on" style="--d:286"></i><i class="" style="--d:311"></i><i class="on" style="--d:319"></i><i class="on" style="--d:321"></i><i class="" style="--d:369"></i><i class="on" style="--d:452"></i><i class="on" style="--d:412"></i><i class="" style="--d:446"></i><i class="" style="--d:515"></i><i class="on" style="--d:564"></i><i class="" style="--d:507"></i><i class="" style="--d:570"></i><i class="" style="--d:571"></i><i class="" style="--d:621"></i><i class="" style="--d:637"></i><i class="on" style="--d:672"></i><i class="" style="--d:736"></i><i class="on" style="--d:728"></i><i class="" style="--d:752"></i><i class="" style="--d:807"></i><i class="" style="--d:813"></i><i class="on" style="--d:315"></i><i class="on" style="--d:283"></i><i class="" style="--d:343"></i><i class="on" style="--d:360"></i><i class="" style="--d:408"></i><i class="on" style="--d:436"></i><i class="" style="--d:466"></i><i class="on" style="--d:461"></i><i class="on" style="--d:501"></i><i class="on" style="--d:565"></i><i class="" style="--d:610"></i><i class="" style="--d:621"></i><i class="" style="--d:632"></i><i class="" style="--d:626"></i><i class="" style="--d:659"></i><i class="" style="--d:697"></i><i class="on" style="--d:722"></i><i class="on" style="--d:809"></i><i class="on" style="--d:806"></i><i class="on" style="--d:794"></i><i class="" style="--d:833"></i><i class="" style="--d:283"></i><i class="on" style="--d:367"></i><i class="" style="--d:354"></i><i class="" style="--d:440"></i><i class="" style="--d:476"></i><i class="" style="--d:439"></i><i class="on" style="--d:518"></i><i class="" style="--d:478"></i><i class="on" style="--d:587"></i><i class="on" style="--d:549"></i><i class="on" style="--d:584"></i><i class="" style="--d:615"></i><i class="on" style="--d:643"></i><i class="on" style="--d:674"></i><i class="" style="--d:713"></i><i class="on" style="--d:753"></i><i class="" style="--d:735"></i><i class="" style="--d:801"></i><i class="" style="--d:868"></i><i class="" style="--d:878"></i><i class="on" style="--d:904"></i><i class="on" style="--d:327"></i><i class="" style="--d:338"></i><i class="" style="--d:387"></i><i class="" style="--d:411"></i><i class="on" style="--d:480"></i><i class="" style="--d:463"></i><i class="" style="--d:547"></i><i class="on" style="--d:591"></i><i class="" style="--d:603"></i><i class="on" style="--d:573"></i><i class="" style="--d:595"></i><i class="on" style="--d:651"></i><i class="on" style="--d:656"></i><i class="" style="--d:743"></i><i class="on" style="--d:708"></i><i class="on" style="--d:806"></i><i class="" style="--d:833"></i><i class="" style="--d:872"></i><i class="on" style="--d:877"></i><i class="" style="--d:901"></i><i class="" style="--d:899"></i><i class="" style="--d:369"></i><i class="" style="--d:389"></i><i class="" style="--d:409"></i><i class="on" style="--d:470"></i><i class="on" style="--d:457"></i><i class="" style="--d:530"></i><i class="on" style="--d:513"></i><i class="on" style="--d:570"></i><i class="" style="--d:579"></i><i class="" style="--d:670"></i><i class="" style="--d:634"></i><i class="on" style="--d:661"></i><i class="" style="--d:700"></i><i class="" style="--d:712"></i><i class="on" style="--d:790"></i><i class="on" style="--d:841"></i><i class="" style="--d:804"></i><i class="" style="--d:877"></i><i class="on" style="--d:893"></i><i class="on" style="--d:908"></i><i class="on" style="--d:942"></i><i class="" style="--d:366"></i><i class="" style="--d:435"></i><i class="" style="--d:490"></i><i class="" style="--d:506"></i><i class="" style="--d:532"></i><i class="" style="--d:594"></i><i class="" style="--d:534"></i><i class="" style="--d:609"></i><i class="on" style="--d:667"></i><i class="on" style="--d:624"></i><i class="on" style="--d:673"></i><i class="" style="--d:685"></i><i class="on" style="--d:734"></i><i class="on" style="--d:751"></i><i class="on" style="--d:772"></i><i class="" style="--d:870"></i><i class="" style="--d:845"></i><i class="on" style="--d:908"></i><i class="" style="--d:941"></i><i class="on" style="--d:937"></i><i class="on" style="--d:931"></i><i class="on" style="--d:480"></i><i class="on" style="--d:443"></i><i class="on" style="--d:502"></i><i class="on" style="--d:485"></i><i class="on" style="--d:538"></i><i class="on" style="--d:534"></i><i class="on" style="--d:641"></i><i class="" style="--d:599"></i><i class="" style="--d:626"></i><i class="" style="--d:672"></i><i class="on" style="--d:687"></i><i class="on" style="--d:743"></i><i class="" style="--d:781"></i><i class="" style="--d:790"></i><i class="" style="--d:789"></i><i class="" style="--d:842"></i><i class="" style="--d:860"></i><i class="on" style="--d:891"></i><i class="on" style="--d:935"></i><i class="" style="--d:991"></i><i class="" style="--d:989"></i><i class="on" style="--d:477"></i><i class="" style="--d:512"></i><i class="" style="--d:562"></i><i class="" style="--d:526"></i><i class="" style="--d:566"></i><i class="" style="--d:604"></i><i class="on" style="--d:590"></i><i class="" style="--d:648"></i><i class="on" style="--d:646"></i><i class="" style="--d:742"></i><i class="" style="--d:765"></i><i class="on" style="--d:785"></i><i class="on" style="--d:839"></i><i class="on" style="--d:847"></i><i class="" style="--d:862"></i><i class="" style="--d:879"></i><i class="" style="--d:897"></i><i class="on" style="--d:986"></i><i class="" style="--d:941"></i><i class="on" style="--d:996"></i><i class="" style="--d:996"></i><i class="on" style="--d:449"></i><i class="" style="--d:485"></i><i class="on" style="--d:584"></i><i class="on" style="--d:564"></i><i class="on" style="--d:615"></i><i class="" style="--d:608"></i><i class="on" style="--d:623"></i><i class="" style="--d:654"></i><i class="" style="--d:720"></i><i class="" style="--d:785"></i><i class="" style="--d:804"></i><i class="on" style="--d:793"></i><i class="on" style="--d:807"></i><i class="on" style="--d:869"></i><i class="on" style="--d:886"></i><i class="" style="--d:938"></i><i class="on" style="--d:900"></i><i class="" style="--d:963"></i><i class="on" style="--d:975"></i><i class="on" style="--d:1028"></i><i class="on" style="--d:1043"></i><i class="on" style="--d:540"></i><i class="" style="--d:587"></i><i class="on" style="--d:557"></i><i class="on" style="--d:591"></i><i class="on" style="--d:652"></i><i class="" style="--d:616"></i><i class="on" style="--d:655"></i><i class="" style="--d:705"></i><i class="" style="--d:718"></i><i class="on" style="--d:733"></i><i class="on" style="--d:794"></i><i class="on" style="--d:813"></i><i class="on" style="--d:879"></i><i class="" style="--d:859"></i><i class="" style="--d:944"></i><i class="on" style="--d:937"></i><i class="" style="--d:987"></i><i class="on" style="--d:1031"></i><i class="" style="--d:985"></i><i class="" style="--d:1073"></i><i class="" style="--d:1125"></i><i class="on" style="--d:568"></i><i class="" style="--d:549"></i><i class="on" style="--d:627"></i><i class="on" style="--d:652"></i><i class="on" style="--d:688"></i><i class="" style="--d:646"></i><i class="on" style="--d:759"></i><i class="" style="--d:774"></i><i class="" style="--d:815"></i><i class="" style="--d:838"></i><i class="on" style="--d:787"></i><i class="on" style="--d:893"></i><i class="on" style="--d:853"></i><i class="on" style="--d:925"></i><i class="" style="--d:976"></i><i class="on" style="--d:992"></i><i class="" style="--d:1014"></i><i class="on" style="--d:1038"></i><i class="" style="--d:1072"></i><i class="" style="--d:1047"></i><i class="" style="--d:1072"></i><i class="on" style="--d:592"></i><i class="" style="--d:592"></i><i class="" style="--d:597"></i><i class="" style="--d:649"></i><i class="" style="--d:674"></i><i class="" style="--d:698"></i><i class="on" style="--d:729"></i><i class="" style="--d:811"></i><i class="" style="--d:819"></i><i class="" style="--d:793"></i><i class="on" style="--d:899"></i><i class="on" style="--d:845"></i><i class="" style="--d:950"></i><i class="on" style="--d:972"></i><i class="on" style="--d:956"></i><i class="" style="--d:1040"></i><i class="on" style="--d:1052"></i><i class="on" style="--d:1069"></i><i class="on" style="--d:1070"></i><i class="" style="--d:1076"></i><i class="" style="--d:1178"></i><i class="on" style="--d:622"></i><i class="on" style="--d:625"></i><i class="on" style="--d:706"></i><i class="on" style="--d:710"></i><i class="on" style="--d:708"></i><i class="on" style="--d:759"></i><i class="on" style="--d:787"></i><i class="" style="--d:815"></i><i class="" style="--d:854"></i><i class="on" style="--d:822"></i><i class="" style="--d:842"></i><i class="on" style="--d:877"></i><i class="" style="--d:953"></i><i class="" style="--d:973"></i><i class="on" style="--d:978"></i><i class="on" style="--d:991"></i><i class="on" style="--d:1075"></i><i class="on" style="--d:1082"></i><i class="on" style="--d:1144"></i><i class="" style="--d:1106"></i><i class="" style="--d:1149"></i></div>
+            <div class="lnk"><span data-type="trenergram.ru/i/artem" data-at="1500"></span></div>
+          </div>
+          <div class="x-c nw x-ap" data-at="2600"><u class="x-av">АК</u><span><b>Аня Ким</b><small>новый клиент · пришла по вашей ссылке</small></span><em class="x-pl ok">+1</em></div>
+        </div></div>
+        <div class="gv" data-k="b2" data-len="4200" aria-hidden="true"><div class="x-st fx-b2">
+          <div class="x-c pg" data-at="100,1100">
+            <i class="cov"></i><i class="ava">АК</i>
+            <div class="sk"><i style="width:55%"></i><i style="width:75%"></i><i style="width:40%"></i><i class="b"></i></div>
+            <div class="real">
+              <b class="nm">Артём Ковалёв</b><small>Силовые и кроссфит · Новосибирск</small>
+              <span class="stars"><i data-at="1400">★</i><i data-at="1520">★</i><i data-at="1640">★</i><i data-at="1760">★</i><i data-at="1880">★</i><em>4,9 · 38 отзывов</em></span>
+              <div class="prg"><span>Сильная спина · 21 день</span><span>Присед +20 кг</span><span>Онлайн-ведение</span></div>
+              <span class="x-bt p">Записаться</span>
+            </div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="b3" data-len="4200" aria-hidden="true"><div class="x-st fx-b3">
+          <div class="x-c prod" data-at="100"><i class="cv"><b>21</b><small>день</small></i><b class="t">Марафон «Сильная спина»</b><small>видео, программа, чат с тренером</small>
+            <div class="pr"><b>2 900 ₽</b><em class="x-pl ok">в продаже</em></div></div>
+          <div class="buys">
+            <div class="bu" data-at="900"><u class="x-av">АН</u><span><b>Анна купила</b><small>только что</small></span></div>
+            <div class="bu" data-at="1500"><u class="x-av k">ИГ</u><span><b>Игорь купил</b><small>2 минуты назад</small></span></div>
+            <div class="bu" data-at="2100"><u class="x-av g">ОЛ</u><span><b>Ольга купила</b><small>5 минут назад</small></span></div>
+          </div>
+          <div class="x-c tot" data-at="700"><span><small>Продано за неделю</small><b><span data-count="0,37,2200,1" data-at="900">0</span></b></span><span><small>Выручка</small><b><span data-count="0,107300,2200,100" data-at="900">0</span> ₽</b></span></div>
+        </div></div>
+        <div class="gv" data-k="b4" data-len="4600" aria-hidden="true"><div class="x-st fx-b4">
+          <div class="ph2" data-at="700,1600,2500">
+            <div class="sc">
+              <div class="tp"><i class="lg"><span class="l0">ТМ</span><span class="l1">АК</span></i><b><span class="n0">Тренерграм</span><span class="n1">АК Fitness</span></b></div>
+              <small>Четверг · Тяга + EMOM</small>
+              <div class="rw"><i></i><span>Подход 1 · 3 × 167,5 кг</span></div>
+              <div class="rw"><i></i><span>Подход 2 · 3 × 167,5 кг</span></div>
+              <div class="rw e"><i></i><span>Подход 3 · 3 × 167,5 кг</span></div>
+              <span class="bt">Записать подход</span>
+            </div>
+          </div>
+          <div class="x-c sw" data-at="200"><b>Ваш стиль</b><small>Цвет и логотип в приложении клиента</small>
+            <div class="dots"><i class="s1" data-at="700,1600"></i><i class="s2" data-at="1600,2500"></i><i class="s3" data-at="2500"></i></div>
+            <div class="up"><i></i>Логотип загружен</div></div>
+        </div></div>
+        <div class="gv" data-k="b5" data-len="4400" aria-hidden="true"><div class="x-st fx-b5">
+          <div class="sty" data-at="200">
+            <small class="t1">Новый рекорд</small>
+            <b class="num"><span data-count="150,195,1400,5" data-at="500">150</span></b><span class="u">кг · присед</span>
+            <span class="who"><u class="x-av k">МС</u>Мария Соколова</span>
+            <span class="ft">Тренер Артём Ковалёв · Тренерграм</span>
+          </div>
+          <div class="x-c shr" data-at="2200"><b>Поделиться</b>
+            <div class="ic"><span><i class="tg">✈</i>Telegram</span><span><i class="vk">VK</i>ВКонтакте</span><span><i class="st">◎</i>Истории</span></div></div>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="grp">
+      <div class="grp-l">
+        <span class="grp-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v5.500a2 2 0 0 0 4 0V3M8 3v14M14 17V3c-1.700 1-2.500 3-2.500 5.500V11H14"/></svg>Питание</span>
+        <h3>Тренировки и питание — в одних руках.</h3>
+        <div class="acc">
+          <div class="acc-i on" data-k="n1">
+            <button class="acc-b" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><circle cx="10" cy="10" r="3"/></svg><b>Норма КБЖУ</b><em>Скоро</em></button>
+            <p>Задайте клиенту калории, белки, жиры и углеводы — или рассчитайте их по весу, росту и цели. Норма у клиента перед глазами каждый день.</p>
+          </div>
+          <div class="acc-i" data-k="n2">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.500" y="4.500" width="13" height="12" rx="2"/><path d="M3.500 8.500h13M7 3v3M13 3v3"/></svg><b>План питания от тренера</b><em>Скоро</em></button>
+            <p>Приёмы пищи на неделю: блюда, граммовки, замены. Отправляется клиенту так же, как тренировка.</p>
+          </div>
+          <div class="acc-i" data-k="n3">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500h9a1.500 1.500 0 0 1 1.500 1.500v11H6.500A1.500 1.500 0 0 1 5 14.500zM8 7.500h4.500M8 10.500h4.500"/></svg><b>Дневник питания клиента</b><em>Скоро</em></button>
+            <p>Клиент отмечает, что съел, — вы видите день целиком и где он ушёл от нормы.</p>
+          </div>
+          <div class="acc-i" data-k="n4">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 7A1.500 1.500 0 0 1 5 5.500h1.800L8 4h4l1.200 1.500H15A1.500 1.500 0 0 1 16.500 7v7.500A1.500 1.500 0 0 1 15 16H5a1.500 1.500 0 0 1-1.500-1.500z"/><circle cx="10" cy="10.500" r="2.800"/></svg><b>Распознавание блюда по фото</b><em>Скоро</em></button>
+            <p>Клиент фотографирует тарелку — сервис сам определит продукты, вес и КБЖУ. Без ручного поиска по базе.</p>
+          </div>
+          <div class="acc-i" data-k="n5">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3.500 6.500 3.500L10 10.500 3.500 7zM3.500 10.500 10 14l6.500-3.500"/></svg><b>Шаблоны рационов</b><em>Скоро</em></button>
+            <p>Сушка, поддержание, набор: соберите шаблон один раз и назначайте его клиентам или целой группе.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grp-v" style="--ph:url(img/food.jpg);--pos:64% 40%">
+        <div class="gv on" data-k="n1" data-len="4000" aria-hidden="true"><div class="x-st fx-n1">
+          <div class="x-c nr" data-at="100">
+            <div class="x-hd"><b>Норма на день · Мария С.</b></div>
+            <div class="dn"><svg viewBox="0 0 120 120">
+              <circle class="sg a" cx="60" cy="60" r="46" pathLength="100" data-at="500" style="--l:25.6;--r:0deg"/>
+              <circle class="sg b" cx="60" cy="60" r="46" pathLength="100" data-at="1000" style="--l:28.6;--r:97.2deg"/>
+              <circle class="sg c" cx="60" cy="60" r="46" pathLength="100" data-at="1500" style="--l:41.6;--r:205.2deg"/></svg>
+              <span><b><span data-count="0,2100,1400,10" data-at="500">0</span></b><small>ккал</small></span></div>
+            <div class="lg2"><span class="a"><i></i>Белки<b>140 г</b></span><span class="b"><i></i>Жиры<b>70 г</b></span><span class="c"><i></i>Углеводы<b>250 г</b></span></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="n2" data-len="4200" aria-hidden="true"><div class="x-st fx-n2">
+          <div class="x-c mp" data-at="100">
+            <div class="x-hd"><b>План питания · Мария С.</b></div>
+            <div class="gp"><span class="h" style="grid-row:1;grid-column:2">Пн</span><span class="h" style="grid-row:1;grid-column:3">Вт</span><span class="h" style="grid-row:1;grid-column:4">Ср</span>
+              <span class="r" style="grid-row:2;grid-column:1">Завтрак</span><span class="r" style="grid-row:3;grid-column:1">Обед</span><span class="r" style="grid-row:4;grid-column:1">Ужин</span>
+              <span class="cl" style="grid-row:2;grid-column:2"></span><span class="cl" style="grid-row:2;grid-column:3"></span><span class="cl" style="grid-row:2;grid-column:4"></span><span class="cl" style="grid-row:3;grid-column:2"></span><span class="cl" style="grid-row:3;grid-column:3"></span><span class="cl" style="grid-row:3;grid-column:4"></span><span class="cl" style="grid-row:4;grid-column:2"></span><span class="cl" style="grid-row:4;grid-column:3"></span><span class="cl" style="grid-row:4;grid-column:4"></span><span class="ch" style="grid-row:2;grid-column:2" data-at="500">Овсянка</span><span class="ch" style="grid-row:2;grid-column:3" data-at="670">Сырники</span><span class="ch" style="grid-row:2;grid-column:4" data-at="840">Омлет</span><span class="ch" style="grid-row:3;grid-column:2" data-at="1010">Курица, рис</span><span class="ch" style="grid-row:3;grid-column:3" data-at="1180">Индейка</span><span class="ch" style="grid-row:3;grid-column:4" data-at="1350">Рыба, булгур</span><span class="ch" style="grid-row:4;grid-column:2" data-at="1520">Творог</span><span class="ch" style="grid-row:4;grid-column:3" data-at="1690">Салат, яйца</span><span class="ch" style="grid-row:4;grid-column:4" data-at="1860">Стейк, овощи</span></div>
+          </div>
+          <div class="x-c sent x-ap" data-at="2300"><i class="ok-ic">✓</i>План в приложении клиента</div>
+        </div></div>
+        <div class="gv" data-k="n3" data-len="4200" aria-hidden="true"><div class="x-st fx-n3">
+          <div class="x-c dy" data-at="100">
+            <div class="x-hd"><b>Дневник · Мария С.</b></div>
+            <div class="tl"><i class="ln2"></i>
+              <div class="en" data-at="600"><i class="dt"></i><em>08:30</em><span class="pl">🥣</span><span><b>Овсянка с ягодами</b><small>Б 18 · Ж 9 · У 64</small></span><b class="kc">420</b></div>
+              <div class="en" data-at="1100"><i class="dt"></i><em>13:10</em><span class="pl">🍗</span><span><b>Курица, рис, овощи</b><small>Б 46 · Ж 14 · У 72</small></span><b class="kc">640</b></div>
+              <div class="en" data-at="1600"><i class="dt"></i><em>16:40</em><span class="pl">🍎</span><span><b>Творог и яблоко</b><small>Б 28 · Ж 6 · У 30</small></span><b class="kc">300</b></div>
+            </div>
+            <div class="sm" data-at="2000"><span>За день</span><i class="br"><i></i></i><b><span data-count="0,1360,900,10" data-at="2000">0</span> / 2 100</b></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="n4" data-len="4400" aria-hidden="true"><div class="x-st fx-n4">
+          <div class="plate" data-at="100"><i class="rim"></i><i class="ring2" data-at="500"></i>
+            <span class="f f1">🍗</span><span class="f f2">🍚</span><span class="f f3">🥦</span>
+            <span class="lb2 l1" data-at="1500">Курица · 150 г</span><span class="lb2 l2" data-at="1750">Рис · 120 г</span><span class="lb2 l3" data-at="2000">Брокколи · 100 г</span>
+          </div>
+          <div class="x-c tt x-ap" data-at="2400"><span><small>Распознано по фото</small><b>540 ккал</b></span><span class="mm">Б 48 · Ж 12 · У 58</span></div>
+        </div></div>
+        <div class="gv" data-k="n5" data-len="4200" aria-hidden="true"><div class="x-st fx-n5">
+          <div class="fan" data-at="300,1500">
+            <div class="tpc t1"><small>Шаблон</small><b>Сушка</b><em>1 800 ккал</em><span>Б 160 · Ж 55 · У 160</span></div>
+            <div class="tpc t2"><small>Шаблон</small><b>Поддержание</b><em>2 200 ккал</em><span>Б 140 · Ж 70 · У 250</span></div>
+            <div class="tpc t3"><small>Шаблон</small><b>Набор массы</b><em>2 800 ккал</em><span>Б 170 · Ж 85 · У 330</span></div>
+          </div>
+          <div class="x-c asg x-ap" data-at="2200"><i class="ok-ic">✓</i><span><b>«Поддержание» назначено</b><small>5 клиентам группы «Утро 7:00»</small></span></div>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="grp">
+      <div class="grp-l">
+        <span class="grp-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.500"/><path d="M7.500 17h5M10 14v3"/></svg>Кабинет тренера</span>
+        <h3>Все клиенты и группы — на одном экране.</h3>
+        <div class="acc">
+          <div class="acc-i on" data-k="k11">
+            <button class="acc-b" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.500h12M4 10h12M4 14.500h12"/><circle cx="4" cy="5.500" r=".600"/></svg><b>Лента событий</b></button>
+            <p>Утром открываете кабинет и сразу видите, кому ответить, у кого рекорд, кто пропал на неделю и у кого кончается программа. На вопрос по тренировке отвечаете прямо из ленты.</p>
+          </div>
+          <div class="acc-i" data-k="k7">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.500" cy="7" r="2.500"/><circle cx="14" cy="8" r="2"/><path d="M3 16c.5-2.800 2.200-4 4.500-4s4 1.200 4.500 4M13 12.200c2 .100 3.300 1.300 3.800 3.300"/></svg><b>Группы клиентов</b></button>
+            <p>Напишите тренировку один раз и отдайте её группе в 20–30 человек. Каждый получит свои веса от своего максимума, а тому, у кого травма, вы поправите только его день — у остальных ничего не изменится.</p>
+          </div>
+          <div class="acc-i" data-k="k8">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V9M8 16V4M12 16v-5M16 16V7"/></svg><b>Рекорды и замеры</b></button>
+            <p>Учёт тренировок и результатов в карточке клиента: 1ПМ, 3ПМ, вес и обхваты — прогресс на графике.</p>
+          </div>
+          <div class="acc-i" data-k="k9">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.500 14V9a4.500 4.500 0 0 1 9 0v5l1.500 1.500H4zM8.500 17h3"/></svg><b>Никого не забудете</b></button>
+            <p>Кабинет напомнит, у кого кончается программа, и откроет конструктор на нужной дате.</p>
+          </div>
+          <div class="acc-i" data-k="k12">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="3" width="8" height="14" rx="2"/><path d="M9 14.500h2"/></svg><b>Приложение тренера</b></button>
+            <p>Кабинет в кармане: лента событий, календарь каждого клиента и группы, конструктор тренировок и разбор фото тетради. Ответить клиенту, поправить день или собрать тренировку можно прямо из зала — всё сразу видно в кабинете на компьютере.</p>
+          </div>
+          <div class="acc-i" data-k="k15">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 15a3 3 0 0 1-.500-5.900A4.500 4.500 0 0 1 14.200 8a3.500 3.500 0 0 1 .300 7zM4 4l12 12"/></svg><b>Работает без интернета</b></button>
+            <p>Нет связи в зале — приложение тренера всё равно открывает клиентов, календарь и тренировки. Правки сохраняются в телефоне и сами уходят в кабинет и клиентам, как только сеть вернётся.</p>
+          </div>
+          <div class="acc-i" data-k="k10">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3 8.500h14"/></svg><b>Оплаты</b><em>Скоро</em></button>
+            <p>Подписка или разовые тренировки, автопродление, промокоды. Не оплатил — доступ к новым тренировкам закрывается сам, по вашей настройке.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grp-v" style="--ph:url(img/reel/p-s1.jpg);--pos:50% 40%">
+        <div class="gv on" data-k="k11" data-len="5600" aria-hidden="true"><div class="x-st fx-k11">
+          <div class="x-c feed">
+            <div class="x-hd"><b>События</b><em class="x-pl"><span data-count="0,3,1300,1" data-at="300">0</span> новых</em></div>
+            <div class="evs">
+              <div class="ev" data-at="300"><em class="ok">Рекорд</em><b>Иван Петров · Присед 195 кг</b><span>+5 кг к 1ПМ — веса пересчитаны</span></div>
+              <div class="ev" data-at="800"><em>Пропуск</em><b>Олег Руденко</b><span>Не тренировался 5 дней</span></div>
+              <div class="ev" data-at="1300"><em class="q">Вопрос</em><b>Мария Соколова · Жим лёжа</b><span>Плечо побаливает на последнем подходе, снизить вес?</span></div>
+              <div class="me" data-at="3700">Сними до 70 %, техника важнее</div>
+            </div>
+            <div class="rep" data-at="2000,3600"><span class="typ" data-type="Сними до 70 %, техника важнее" data-at="2100"></span><span class="ph">Ответить…</span><i class="snd" data-at="3400">↑</i></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="k7" data-len="4200" aria-hidden="true"><div class="x-st fx-k7">
+          <div class="x-c hub" data-at="300,2700"><small class="h1">Тренировка группы</small><b>Присед 5×3</b><em class="x-pl">75 % от 1ПМ</em><small class="h2">20 атлетов · у каждого свои веса</small></div>
+          <span class="bub" style="--a:-90deg" data-at="900"><i>ИП</i><b>142,5 кг</b></span><span class="bub" style="--a:-60deg" data-at="980"><i>МС</i><b>65 кг</b></span><span class="bub" style="--a:-30deg" data-at="1060"><i>ОР</i><b>120 кг</b></span><span class="bub" style="--a:0deg" data-at="1140"><i>АК</i><b>52,5 кг</b></span><span class="bub" style="--a:30deg" data-at="1220"><i>ДЛ</i><b>110 кг</b></span><span class="bub" style="--a:60deg" data-at="1300"><i>КВ</i><b>72,5 кг</b></span><span class="bub" style="--a:90deg" data-at="1380"><i>СТ</i><b>97,5 кг</b></span><span class="bub" style="--a:120deg" data-at="1460"><i>НБ</i><b>132,5 кг</b></span><span class="bub" style="--a:150deg" data-at="1540"><i>ЛМ</i><b>60 кг</b></span><span class="bub" style="--a:180deg" data-at="1620"><i>АГ</i><b>112,5 кг</b></span><span class="bub own" style="--a:210deg" data-at="1700,2300"><i>ПЖ</i><b>замена</b></span><span class="bub" style="--a:240deg" data-at="1780"><i>ЮН</i><b>57,5 кг</b></span>
+        </div></div>
+        <div class="gv" data-k="k8" data-len="4000" aria-hidden="true"><div class="x-st fx-k8">
+          <div class="x-c ch" data-at="400">
+            <div class="x-hd"><b>Присед со штангой</b><em class="x-pl">1ПМ</em></div>
+            <div class="big"><span data-count="160,195,1700,5" data-at="400">160</span> кг</div>
+            <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="30" x2="300" y2="30"/><line x1="0" y1="70" x2="300" y2="70"/><line x1="0" y1="110" x2="300" y2="110"/>
+              <path class="ar" d="M6 104 L64 92 L122 86 L180 62 L238 50 L294 14 L294 120 L6 120 Z"/>
+              <path class="pl" pathLength="1" d="M6 104 L64 92 L122 86 L180 62 L238 50 L294 14"/>
+              <circle cx="294" cy="14" r="6"/>
+            </svg>
+            <div class="mo"><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span></div>
+            <span class="badge" data-at="2100">Новый рекорд · +5 кг</span>
+          </div>
+          <div class="ms">
+            <div class="x-c m x-ap" data-at="2500"><small>Вес</small><b><span data-count="85,82.4,900,0.1" data-at="2500">85</span> кг</b></div>
+            <div class="x-c m x-ap" data-at="2650"><small>Талия</small><b><span data-count="90,84,900,1" data-at="2650">90</span> см</b></div>
+            <div class="x-c m x-ap" data-at="2800"><small>Грудь</small><b><span data-count="100,104,900,1" data-at="2800">100</span> см</b></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="k9" data-len="4600" aria-hidden="true"><div class="x-st fx-k9">
+          <div class="nts">
+            <div class="nt t" data-at="300,2300,2700"><i class="ic">ТМ</i><span><small>Тренерграм · сейчас</small><b>Аня Ким</b>Программа кончается в пятницу</span></div>
+            <div class="nt" data-at="900,2700"><i class="ic">ТМ</i><span><small>Тренерграм · 2 мин назад</small><b>Олег Руденко</b>Нет программы на следующую неделю</span></div>
+            <div class="nt" data-at="1500,2700"><i class="ic">ТМ</i><span><small>Тренерграм · вчера</small><b>Маша Соколова</b>Программа до 2 ноября</span></div>
+          </div>
+          <div class="x-c open" data-at="2900">
+            <div class="x-hd"><b>Аня Ким · следующая неделя</b></div>
+            <div class="wk7"><span class="add">Пн<i>+</i></span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+            <div class="x-btns"><span class="x-bt p">Открыть конструктор на понедельник</span></div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="k12" data-len="4400" aria-hidden="true"><div class="x-st fx-k12">
+          <div class="lap">
+            <div class="scr">
+              <div class="x-hd"><b>Кабинет · сегодня</b></div>
+              <div class="x-r"><span>Вторник · Артём Ковалёв</span><span class="flip" data-at="2600"><i class="f">Черновик</i><i class="b ok">Опубликовано</i></span></div>
+              <div class="x-r"><span>Мария Соколова · вопрос</span><span class="flip" data-at="2800"><i class="f">Ждёт ответа</i><i class="b ok">Ответ отправлен</i></span></div>
+              <div class="x-r"><span>Группа «Утро 7:00»</span><i>20 атлетов</i></div>
+            </div>
+            <i class="base"></i>
+          </div>
+          <svg class="arc" viewBox="0 0 30 34" aria-hidden="true"><path class="ar" d="M10.5 18.5 C 12 11, 15 9.5, 18.5 9.8"/><path class="pk" data-at="1600" pathLength="1" d="M10.5 18.5 C 12 11, 15 9.5, 18.5 9.8"/></svg>
+          <div class="ph">
+            <div class="scr">
+              <small>9:41</small>
+              <b>Вторник · Артём</b>
+              <div class="tg" data-at="1200"><span>Опубликовать</span><i><i></i></i></div>
+              <div class="msg">Ответ Марии: «Сними до 70 %»</div>
+            </div>
+          </div>
+          <div class="x-c chip x-ap" data-at="3000"><i class="ok-ic">✓</i>Сразу видно в кабинете на компьютере</div>
+        </div></div>
+        <div class="gv" data-k="k15" data-len="4800" aria-hidden="true"><div class="x-st fx-k15">
+          <div class="x-c net" data-at="400,3000">
+            <svg viewBox="0 0 40 30" aria-hidden="true"><path class="a3" d="M2 10 Q20 -6 38 10"/><path class="a2" d="M8 16 Q20 5 32 16"/><path class="a1" d="M14 22 Q20 17 26 22"/><circle cx="20" cy="26.5" r="2.4"/><line class="sl" x1="6" y1="3" x2="34" y2="29"/></svg>
+            <span class="st"><b class="pre">В зале · связь есть</b><b class="off">Нет связи в зале</b><b class="on">Связь вернулась</b><small>Клиенты и тренировки — в телефоне</small></span>
+          </div>
+          <div class="x-c sets" data-at="3200">
+            <div class="x-hd"><b>Правки в приложении тренера</b></div>
+            <div class="set" data-at="1000"><i class="ck"></i><span>Иван П. <i>присед → 135 кг</i></span><em class="qd"><i class="w">ждёт сети</i><i class="d">отправлено</i></em></div>
+            <div class="set" data-at="1500"><i class="ck"></i><span>Мария С. <i>замена: жим гантелей</i></span><em class="qd"><i class="w">ждёт сети</i><i class="d">отправлено</i></em></div>
+            <div class="set" data-at="2000"><i class="ck"></i><span>Олег Р. <i>тренировка на четверг</i></span><em class="qd"><i class="w">ждёт сети</i><i class="d">отправлено</i></em></div>
+          </div>
+          <div class="x-c up x-ap" data-at="3600"><i class="ok-ic">✓</i>Правки ушли в кабинет и клиентам</div>
+        </div></div>
+        <div class="gv" data-k="k10" data-len="3900" aria-hidden="true"><div class="x-st fx-k10">
+          <div class="x-c sum" data-at="300">
+            <div class="x-hd"><small>Поступило в октябре</small><em class="x-pl soon">Скоро</em></div>
+            <div class="big"><span data-count="0,148500,1500,100" data-at="300">0</span> ₽</div>
+            <div class="bars"><i style="--h:35%"></i><i style="--h:48%"></i><i style="--h:42%"></i><i style="--h:60%"></i><i style="--h:72%"></i><i style="--h:100%"></i></div>
+          </div>
+          <div class="x-c pays"><div class="x-r"><u class="x-av">ИП</u><span class="nm"><b>Иван Петров</b><i>Онлайн-ведение · месяц</i></span><span class="flip" data-at="1300"><i class="f">Ждёт оплаты</i><i class="b ok">Оплачено</i></span></div><div class="x-r"><u class="x-av">МС</u><span class="nm"><b>Мария Соколова</b><i>Группа «Утро 7:00»</i></span><span class="flip" data-at="1700"><i class="f">Ждёт оплаты</i><i class="b au">Автопродление</i></span></div><div class="x-r"><u class="x-av">ОР</u><span class="nm"><b>Олег Руденко</b><i>Онлайн-ведение · месяц</i></span><span class="flip" data-at="2100"><i class="f">Ждёт оплаты</i><i class="b no">Доступ закрыт</i></span></div><div class="x-r"><u class="x-av">АК</u><span class="nm"><b>Аня Ким</b><i>Курс «Подтягивания с нуля»</i></span><span class="flip" data-at="2500"><i class="f">Ждёт оплаты</i><i class="b ok">Оплачено</i></span></div></div>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="grp">
+      <div class="grp-l">
+        <span class="grp-tag"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="3" width="8" height="14" rx="2"/><path d="M9 14.500h2"/></svg>Приложение клиента</span>
+        <h3>Клиент открывает тренировку — и просто делает.</h3>
+        <div class="acc">
+          <div class="acc-i on" data-k="k13">
+            <button class="acc-b" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="3" width="8" height="14" rx="2"/><path d="m8.300 10 1.300 1.300 2.200-2.600"/></svg><b>Тренировка и отметка подходов</b></button>
+            <p>Тренировка в телефоне с весами, анимацией упражнений и вашими заметками. Клиент отмечает подходы, пишет комментарии и видит свои рекорды — а вы получаете это в ленту.</p>
+          </div>
+          <div class="acc-i" data-k="c2">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4h9A1.500 1.500 0 0 1 16 5.500v6a1.500 1.500 0 0 1-1.500 1.500H9l-3.500 3v-3A1.500 1.500 0 0 1 4 11.500z"/></svg><b>Вопросы тренеру в тренировке</b></button>
+            <p>Клиент пишет вопрос прямо у упражнения. Вы видите, к какому подходу он относится, и отвечаете там же — переписка остаётся в тренировке.</p>
+          </div>
+          <div class="acc-i" data-k="c3">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.500" width="8" height="15" rx="2"/><path d="M9 14.500h2"/></svg><b>Бесплатно для клиентов</b></button>
+            <p>Клиенту приложение ничего не стоит: он ставит его по вашей ссылке и сразу видит свои тренировки.</p>
+          </div>
+          <div class="acc-i" data-k="k14">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="5.500"/><path d="M10 8v3l2 1.200M8 3h4"/></svg><b>Таймер для интервалов</b><em>Скоро</em></button>
+            <p>Вы написали «EMOM 12» — клиент нажимает «Старт». Раунды и отдых считаются сами.</p>
+          </div>
+          <div class="acc-i" data-k="c6">
+            <button class="acc-b" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="2"/><path d="M7.500 6V3.500h5V6M7.500 14v2.500h5V14"/></svg><b>Шаги, сон и пульс</b><em>Скоро</em></button>
+            <p>Данные с телефона и часов клиента приходят в его карточку — видно, восстановился ли он к тренировке.</p>
+          </div>
+        </div>
+      </div>
+      <div class="grp-v" style="--ph:url(img/reel/p-s2.jpg);--pos:50% 30%">
+        <div class="gv on" data-k="k13" data-len="4000" aria-hidden="true"><div class="x-st fx-k13">
+          <div class="x-c cph">
+            <div class="x-hd"><span><small>Четверг · у клиента</small><b>Тяга + EMOM</b></span>
+              <span class="rg" data-at="700,1300,1900"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="p" cx="18" cy="18" r="15.9" pathLength="100"/></svg><b class="n"></b></span></div>
+            <div class="set" data-at="700"><i class="ck"></i><span>Подход 1</span><b>3 × 167,5 кг</b></div>
+            <div class="set" data-at="1300"><i class="ck"></i><span>Подход 2</span><b>3 × 167,5 кг</b></div>
+            <div class="set" data-at="1900"><i class="ck"></i><span>Подход 3</span><b>3 × 167,5 кг</b></div>
+          </div>
+          <div class="burst"><i class="cf" style="--x:-9.0em;--y:-6.0em;--r:40deg;--c:#FC5200" data-at="2500"></i><i class="cf" style="--x:-6.0em;--y:-9.0em;--r:120deg;--c:#F7D54A" data-at="2500"></i><i class="cf" style="--x:-2.0em;--y:-10.0em;--r:200deg;--c:#3FD3E6" data-at="2500"></i><i class="cf" style="--x:2.0em;--y:-10.0em;--r:80deg;--c:#FC5200" data-at="2500"></i><i class="cf" style="--x:6.0em;--y:-9.0em;--r:300deg;--c:#B37BFF" data-at="2500"></i><i class="cf" style="--x:9.0em;--y:-6.0em;--r:160deg;--c:#8FE36B" data-at="2500"></i><i class="cf" style="--x:-10.0em;--y:-1.0em;--r:260deg;--c:#FF6FA8" data-at="2500"></i><i class="cf" style="--x:10.0em;--y:-2.0em;--r:20deg;--c:#F7D54A" data-at="2500"></i><i class="cf" style="--x:-7.0em;--y:3.0em;--r:90deg;--c:#3FD3E6" data-at="2500"></i><i class="cf" style="--x:7.0em;--y:3.0em;--r:210deg;--c:#FC5200" data-at="2500"></i><i class="cf" style="--x:-4.0em;--y:-12.0em;--r:330deg;--c:#8FE36B" data-at="2500"></i><i class="cf" style="--x:4.0em;--y:-12.0em;--r:60deg;--c:#FF6FA8" data-at="2500"></i></div>
+          <div class="x-c rec" data-at="2400"><i class="md">🏅</i><span><small>Новый рекорд</small><b>Присед · 195 кг</b><i>Тренер уже видит в ленте</i></span></div>
+        </div></div>
+        <div class="gv" data-k="c2" data-len="4800" aria-hidden="true"><div class="x-st fx-c2">
+          <div class="x-c wq">
+            <div class="x-hd"><span><small>У клиента · четверг</small><b>Тяга + EMOM</b></span></div>
+            <div class="ex"><i class="qk d"></i><span>Становая тяга</span><b>3 × 167,5 кг</b></div>
+            <div class="ex q" data-at="500"><i class="qk"></i><span>Жим лёжа</span><b>4 × 77,5 кг</b><i class="cb">вопрос</i></div>
+            <div class="th" data-at="800">
+              <div class="m c" data-at="900">Плечо побаливает на последнем подходе — снизить вес?</div>
+              <div class="ty" data-at="1700,2700"><i></i><i></i><i></i></div>
+              <div class="m t" data-at="2700">Сними до 70 %, техника важнее. В пятницу посмотрим.</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="gv" data-k="c3" data-len="4200" aria-hidden="true"><div class="x-st fx-c3">
+          <div class="hs" data-at="100">
+            <small class="tm">9:41</small>
+            <div class="ig"><i class="ap" style="--c:#5AC8FA"></i><i class="ap" style="--c:#34C759"></i><i class="ap" style="--c:#FF9500"></i><i class="ap" style="--c:#AF52DE"></i><i class="ap" style="--c:#FF3B30"></i><i class="ap" style="--c:#007AFF"></i><i class="ap" style="--c:#FFCC00"></i><i class="ap slot"></i><i class="ap" style="--c:#5856D6"></i><i class="ap" style="--c:#FF2D55"></i><i class="ap" style="--c:#30B0C7"></i><i class="ap" style="--c:#8E8E93"></i><i class="tmi" data-at="700"><b>ТМ</b><span class="cap" data-at="1300">Тренерграм</span></i></div>
+          </div>
+          <div class="x-c fr x-ap" data-at="1900"><b class="zero">0 ₽</b><span><b>Для клиентов бесплатно</b><small>App Store, Google Play или иконкой с сайта</small></span></div>
+        </div></div>
+        <div class="gv" data-k="k14" data-len="5200" aria-hidden="true"><div class="x-st fx-k14">
+          <div class="x-c src" data-at="0,800"><small>Вы написали в тренировке</small><b>EMOM 12: тяга 3, бёрпи 6</b><em class="x-pl soon">Скоро</em></div>
+          <div class="tmr" data-at="1000">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52" pathLength="100"/></svg>
+            <span class="ctr"><b><span data-count="60,47,2600,1,time" data-at="1500">01:00</span></b><small>Раунд 7 из 12</small></span>
+          </div>
+          <span class="x-bt p go-bt" data-at="1100">Старт</span>
+        </div></div>
+        <div class="gv" data-k="c6" data-len="4200" aria-hidden="true"><div class="x-st fx-c6">
+          <div class="wch" data-at="100"><i class="strap"></i>
+            <div class="face"><svg viewBox="0 0 120 120">
+              <circle class="tr r1" cx="60" cy="60" r="50"/><circle class="tr r2" cx="60" cy="60" r="38"/><circle class="tr r3" cx="60" cy="60" r="26"/>
+              <circle class="pg r1" cx="60" cy="60" r="50" pathLength="100" data-at="500"/><circle class="pg r2" cx="60" cy="60" r="38" pathLength="100" data-at="900"/><circle class="pg r3" cx="60" cy="60" r="26" pathLength="100" data-at="1300"/></svg></div>
+          </div>
+          <div class="x-c st3" data-at="1700">
+            <div class="x-hd"><b>У тренера в карточке</b></div>
+            <div class="x-r"><span><i class="d1"></i>Шаги</span><b><span data-count="0,8432,1000,1" data-at="1700">0</span></b></div>
+            <div class="x-r"><span><i class="d2"></i>Сон</span><b>7 ч 40 мин</b></div>
+            <div class="x-r"><span><i class="d3"></i>Пульс в покое</span><b>58</b></div>
+          </div>
+        </div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 4. Отзывы: фото и цифра рядом с цитатой -->
+<section class="sec sec-cream" id="reviews">
+  <div class="wrap">
+    <h2>Тренеры, которые уже перешли</h2>
+
+    <div class="wall" id="wall">
+      <!-- Видеоотзывы: в карточке ролик крутится без звука, по нажатию открывается окно с тем же видео.
+           СЕЙЧАС ВСЕ ШЕСТЬ РОЛИКОВ — «РЫБА»: люди в кадре сгенерированы нейросетью, ролики немые. Они показывают
+           тренерам формат и на сайт не идут — перед публикацией заменить записями настоящих тренеров.
+           Карточки Марины и Кирилла — настоящие отзывы с действующего сайта. -->
+      <button class="rv rv-video" type="button" data-video="img/reel/coach-f.mp4" data-poster="img/reel/coach-f.jpg" aria-label="Смотреть видеоотзыв 1">
+        <video src="img/reel/coach-f.mp4" poster="img/reel/coach-f.jpg" muted loop playsinline preload="none"></video>
+        <em class="rv-mark">Пример</em>
+        <span class="rv-cap">
+          <q>Место для короткой цитаты из видеоотзыва</q>
+          <span><b>Имя тренера</b> · направление, город</span>
+        </span>
+        <i class="rv-play" aria-hidden="true"></i>
+      </button>
+
+      <figure class="rv rv-photo">
+        <img src="img/kirill.jpg" alt="Кирилл, тренер по кроссфиту, на тренировке с канатом" width="720" height="900" loading="lazy">
+        <figcaption>
+          <div class="rv-tag"><b>75 %</b><span>пишет один раз — килограммы у каждого свои</span></div>
+          <q>Поставил человек новый максимум — следующие тренировки пересчитались сами.</q>
+          <span><b>Кирилл</b> · кроссфит, Новосибирск</span>
+          <a href="https://t.me/bura_rrr" rel="noopener">Telegram</a>
+        </figcaption>
+      </figure>
+
+      <button class="rv rv-video" type="button" data-video="img/reel/coach-m.mp4" data-poster="img/reel/coach-m.jpg" aria-label="Смотреть видеоотзыв 2">
+        <video src="img/reel/coach-m.mp4" poster="img/reel/coach-m.jpg" muted loop playsinline preload="none"></video>
+        <em class="rv-mark">Пример</em>
+        <span class="rv-cap">
+          <q>Место для короткой цитаты из видеоотзыва</q>
+          <span><b>Имя тренера</b> · направление, город</span>
+        </span>
+        <i class="rv-play" aria-hidden="true"></i>
+      </button>
+
+      <figure class="rv rv-photo">
+        <img src="img/marina.jpg" alt="Марина, тренер по кроссфиту, со штангой" width="720" height="900" loading="lazy">
+        <figcaption>
+          <div class="rv-tag"><b>2 года</b><span>программ из заметок и таблиц перенесла скриншотами</span></div>
+          <q>Сделала скрины старых программ, вставила, и они разложились по блокам.</q>
+          <span><b>Марина</b> · кроссфит, Новосибирск</span>
+          <a href="https://www.instagram.com/marina_fittest" rel="noopener">Профиль в Instagram</a>
+        </figcaption>
+      </figure>
+
+      <button class="rv rv-video" type="button" data-video="img/reel/coach-f2.mp4" data-poster="img/reel/coach-f2.jpg" aria-label="Смотреть видеоотзыв 3">
+        <video src="img/reel/coach-f2.mp4" poster="img/reel/coach-f2.jpg" muted loop playsinline preload="none"></video>
+        <em class="rv-mark">Пример</em>
+        <span class="rv-cap">
+          <q>Место для короткой цитаты из видеоотзыва</q>
+          <span><b>Имя тренера</b> · направление, город</span>
+        </span>
+        <i class="rv-play" aria-hidden="true"></i>
+      </button>
+
+      <button class="rv rv-video" type="button" data-video="img/reel/coach-m2.mp4" data-poster="img/reel/coach-m2.jpg" aria-label="Смотреть видеоотзыв 4">
+        <video src="img/reel/coach-m2.mp4" poster="img/reel/coach-m2.jpg" muted loop playsinline preload="none"></video>
+        <em class="rv-mark">Пример</em>
+        <span class="rv-cap">
+          <q>Место для короткой цитаты из видеоотзыва</q>
+          <span><b>Имя тренера</b> · направление, город</span>
+        </span>
+        <i class="rv-play" aria-hidden="true"></i>
+      </button>
+
+      <button class="rv rv-video" type="button" data-video="img/reel/coach-f3.mp4" data-poster="img/reel/coach-f3.jpg" aria-label="Смотреть видеоотзыв 5">
+        <video src="img/reel/coach-f3.mp4" poster="img/reel/coach-f3.jpg" muted loop playsinline preload="none"></video>
+        <em class="rv-mark">Пример</em>
+        <span class="rv-cap">
+          <q>Место для короткой цитаты из видеоотзыва</q>
+          <span><b>Имя тренера</b> · направление, город</span>
+        </span>
+        <i class="rv-play" aria-hidden="true"></i>
+      </button>
+
+      <button class="rv rv-video" type="button" data-video="img/reel/coach-m3.mp4" data-poster="img/reel/coach-m3.jpg" aria-label="Смотреть видеоотзыв 6">
+        <video src="img/reel/coach-m3.mp4" poster="img/reel/coach-m3.jpg" muted loop playsinline preload="none"></video>
+        <em class="rv-mark">Пример</em>
+        <span class="rv-cap">
+          <q>Место для короткой цитаты из видеоотзыва</q>
+          <span><b>Имя тренера</b> · направление, город</span>
+        </span>
+        <i class="rv-play" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="wall-nav" aria-label="Листать отзывы">
+      <button type="button" data-dir="-1" aria-label="Назад">←</button>
+      <button type="button" data-dir="1" aria-label="Вперёд">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Тариф -->
+<section class="sec" id="pricing">
+  <div class="wrap price">
+    <div class="price-l">
+      <h2>Один тариф.<br>Всё включено</h2>
+      <p class="sub">Цена зависит только от числа клиентов.</p>
+    </div>
+    <div class="price-card">
+      <div class="price-top"><b id="prSum">490 ₽</b><span>в месяц</span><em id="prLbl">до 5 клиентов</em></div>
+      <input type="range" id="prRange" min="0" max="5" step="1" value="0" aria-label="Число клиентов">
+      <div class="price-ticks" aria-hidden="true"><span>5</span><span>10</span><span>20</span><span>50</span><span>100</span><span>100+</span></div>
+      <a class="btn btn-acc btn-w" href="https://trenergram.ru/">Начать бесплатно</a>
+      <p class="price-note">14 дней бесплатно, без карты · отмена в любой момент</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Вопросы — блок с действующего сайта без изменений: те же восемь вопросов, ответы и оформление -->
+<section class="faqx" id="faq">
+  <div class="wrap faqx-in">
+    <div class="sh">
+      <h2 class="kick">FAQ</h2>
+      <p class="h2">У вас наверняка есть вопросы</p>
+      <p class="sub">Не нашли ответ — напишите нам, ответим в течение часа в рабочее время.</p>
+      <a class="lb ln" href="https://t.me/trenergram_support_bot" target="_blank" rel="noopener">Задать вопрос</a>
+    </div>
+    <div class="qa">
+      <details open><summary><h3>Сколько стоит приложение для моих клиентов?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Нисколько. Клиент открывает вашу ссылку и добавляет Тренерграм иконкой на экран телефона — дальше всё как в обычном приложении. Приложение уже доступно в App Store и Google Play. Вы платите только за приложение для фитнес-тренера — стоимость зависит от числа клиентов в кабинете.</p></div></details>
+      <details><summary><h3>Как перенести клиентов и программы из таблиц или TRNR?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Загрузите файл Google Таблиц, Excel или CSV — или подключите аккаунт TRNR. Программы разложатся по дням, упражнения сопоставятся с базой. Что не узнали — останется текстом, его можно поправить или разобрать кнопкой AI.</p></div></details>
+      <details><summary><h3>Будет ли работать без интернета?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Пока нет — офлайн-режим в разработке и скоро появится. Программа будет храниться на телефоне клиента: он сможет открыть тренировку и отметить подходы без сети, а результаты уйдут тренеру, когда связь вернётся.</p></div></details>
+      <details><summary><h3>Что делает кнопка AI и куда уходят мои тексты?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Кнопка AI переводит текст тренировки в структуру: блоки, упражнения из базы, подходы, проценты. Без нажатия ничего не разбирается — текст хранится как вы его написали. Разбор идёт на серверах в России, имена и данные клиентов в модель не передаются.</p></div></details>
+      <details><summary><h3>Можно вести группу, где у всех разные веса?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Это наш главный сценарий. Вы пишете тренировку группы один раз в процентах от ПМ — каждый атлет получает свой вес. Тому, у кого травма, правите его день отдельно: у остальных ничего не меняется.</p></div></details>
+      <details><summary><h3>Как клиент попадает ко мне в кабинет?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>У вас одна постоянная ссылка-приглашение — отправьте её в чат или повесьте QR-код в зале. Клиент входит по номеру телефона, заполняет короткую анкету и сразу появляется у вас в списке.</p></div></details>
+      <details><summary><h3>Мои данные и данные клиентов в безопасности?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Данные, которые поступают через приложения для тренера и клиента, хранятся в дата-центрах в России. Их обработка соответствует 152-ФЗ. Доступ к программам и результатам клиента есть только у его тренера.</p></div></details>
+      <details><summary><h3>Что будет, если я отменю подписку?</h3><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></i></summary>
+        <div class="a"><p>Доступ сохранится до конца оплаченного периода. Потом кабинет перейдёт в режим чтения: программы, история и результаты клиентов останутся на месте, а вернуться можно в любой момент.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Финал -->
+<section class="fin">
+  <div class="wrap fin-in">
+    <h2>Верните себе рабочий день в неделю</h2>
+    <a class="btn btn-ink" href="https://trenergram.ru/">Начать бесплатно</a>
+    <span class="fin-note">14 дней бесплатно · без карты</span>
+  </div>
+</section>
+
+<!-- окно с видеоотзывом: открывается по нажатию на карточку с видео, закрывается крестиком, Esc или щелчком мимо -->
+<dialog class="vmodal" id="vmodal" aria-label="Видеоотзыв">
+  <button class="vmodal-x" type="button" aria-label="Закрыть">×</button>
+  <video controls playsinline></video>
+</dialog>
+
+</main>
+
+<!-- Подвал по образцу Everfit: слева логотип, колонки ссылок с мелкими подписями,
+     справа соцсети (вместо рассылки), внизу логотип во всю ширину. -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="foot-logo" href="#top" aria-label="Тренерграм — в начало"><img src="img/logo.svg" alt="Тренерграм" width="220" height="22"></a>
+
+      <nav class="foot-col" aria-label="Продукт">
+        <h2>Продукт</h2>
+        <a href="#all">Возможности</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#pricing">Тариф</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <nav class="foot-col" aria-label="Приложения">
+        <h2>Тренеру</h2>
+        <a href="https://apps.apple.com/ru/app/%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B3%D1%80%D0%B0%D0%BC-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80/id6838811340" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=ru.trenergram.coach" rel="noopener">Google Play</a>
+        <h2>Клиенту</h2>
+        <a href="https://apps.apple.com/ru/app/%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B3%D1%80%D0%B0%D0%BC/id6822591299" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=ru.trenergram.app" rel="noopener">Google Play</a>
+      </nav>
+
+      <nav class="foot-col" aria-label="Документы">
+        <h2>Документы</h2>
+        <a href="https://trenergram.ru/oferta">Публичная оферта</a>
+        <a href="https://trenergram.ru/privacy">Политика конфиденциальности</a>
+        <a href="https://trenergram.ru/privacy#cookie">Использование cookie</a>
+        <a href="https://trenergram.ru/oferta#rekvizity">Реквизиты</a>
+        <a href="https://trenergram.ru/delete-account">Удаление аккаунта</a>
+      </nav>
+
+      <nav class="foot-col" aria-label="Тренерграм в деле">
+        <h2>Тренерграм в деле</h2>
+        <a href="https://trenergram.ru/">Начать бесплатно</a>
+        <a href="https://trenergram.ru/">Войти</a>
+        <h2>Контакты</h2>
+        <a href="mailto:serj.nsk@gmail.com">serj.nsk@gmail.com</a>
+        <a href="tel:+79137530537">+7 913 753-05-37</a>
+      </nav>
+
+      <div class="foot-soc">
+        <b>Мы в соцсетях</b>
+        <div class="foot-ic">
+          <!-- адрес аккаунта Instagram нужно подставить: в материалах проекта его нет -->
+          <a href="#" aria-label="Instagram" data-todo="ссылка на Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://t.me/trenergram_support_bot" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 4.500 3.500 11l5 2 2 6 3-4 4.500 3.500z"/><path d="m8.500 13 8-5.500-6 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <img class="foot-word" src="img/logo.svg" alt="" width="1240" height="124" loading="lazy">
+
+    <div class="foot-end">
+      <span>© 2026 Тренерграм</span>
+      <span>ИП Власенко С. В.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="v2.js"></script>
+</body>
+</html>
