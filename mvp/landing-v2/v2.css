@@ -759,18 +759,21 @@ figcaption span b{color:#fff}
   .hero-bg i:nth-child(1){left:calc(50% - min(65vw,320px));top:auto;bottom:-120px;width:min(130vw,640px);height:min(130vw,640px)}
   .hero-bg i:nth-child(2){left:-30%;top:-10%;width:110vw;height:110vw}
   .hero-bg i:nth-child(4),.hero-bg i:nth-child(5){display:none}
-  /* телефон и планшет: порядок — заголовок, слайдер, текст, кнопка (колонка текста раскрыта, слайдер встаёт вторым) */
+  /* телефон и планшет: порядок — заголовок, текст, слайдер, кнопка (колонка текста раскрыта, слайдер встаёт после текста) */
   .hero-l{display:contents}
   .hero h1{order:1}
-  .reel{order:2}
-  .hero-sub{order:3;margin-top:26px}
-  .lead{order:4}
-  .hero-cta{order:5}
+  .hero-sub{order:2;margin-top:18px}
+  .lead{order:3}
+  .reel{order:4}
+  .hero-cta{order:5;margin-top:28px}
   .hero-in{padding-bottom:40px}
   /* слайдер горизонтальный: слайды в ряд, текущий по центру, соседи выглядывают слева и справа; точки — под слайдом */
   .reel{--cw:min(78vw,380px);--gap:12px;margin:22px calc(var(--gut)*-1) 0;min-height:0;height:calc(var(--ch) + 40px);overflow:hidden}
-  .reel-s{top:0;margin:0 0 0 calc(var(--cw)/-2);transform:translateX(calc(var(--d,0)*(var(--cw) + var(--gap)))) scale(.9)}
-  .reel-s.on{transform:translateX(0) scale(1)}
+  .reel{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+  .reel-s{top:0;margin:0 0 0 calc(var(--cw)/-2);transform:translateX(calc(var(--d,0)*(var(--cw) + var(--gap)) + var(--dx,0px))) scale(.9)}
+  .reel-s img{-webkit-user-drag:none}
+  .reel.drag .reel-s{transition:none}
+  .reel-s.on{transform:translateX(var(--dx,0px)) scale(1)}
   .reel-nav{left:50%;top:auto;bottom:0;transform:translateX(-50%);display:flex}
   .reel-nav button::before{transition:width .3s,background .3s}
   .reel-nav button.on::before{height:8px;width:22px}
@@ -784,6 +787,7 @@ figcaption span b{color:#fff}
   .tab{padding:16px 0 14px}
   .tab span{display:none}
   .tab.on span{display:block}
+  .tabs>.stage{margin:4px 0 14px}
   /* отзывы — лента с прокруткой */
   .wall-nav{display:none}
   .wall{grid-auto-columns:min(78vw,320px);scroll-snap-type:x mandatory;
@@ -1250,6 +1254,7 @@ figcaption span b{color:#fff}
   .grp-tag{order:1}
   .grp h3{order:2}
   .grp-v{order:3;min-height:0;height:430px;margin-top:22px}
+  .acc-i>.grp-v{margin:0 18px 18px;height:400px;border-radius:12px}
   .gv{font-size:min(3.3cqw,12.4px)}
   .acc{order:4;padding-top:16px}
 }
@@ -1258,6 +1263,7 @@ figcaption span b{color:#fff}
   .grp-v{height:400px}
   .acc-b{padding:8px 14px}
   .acc-i p{padding:0 14px 16px}
+  .acc-i>.grp-v{margin:0 10px 10px;height:380px}
 }
 /* ── новые сцены карточек: личный бренд (b1–b5), питание (n1–n5), приложение клиента (c2, c3, c6). Сцена — те же 30×34 em */
 .fx-b1 .qrc,.fx-b1 .nw,.fx-b2 .pg,.fx-b3 .prod,.fx-b3 .tot,.fx-b4 .sw,.fx-n1 .nr,.fx-n2 .mp,.fx-n3 .dy,.fx-c6 .st3{

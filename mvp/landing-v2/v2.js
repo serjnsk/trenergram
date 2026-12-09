@@ -58,6 +58,37 @@
       if (!calm && seen && !document.hidden) timer = setInterval(() => go(1), 5000);
     };
     dots.forEach((b, k) => b.addEventListener('click', () => { go((k - cur % N + N) % N); run(); }));
+    /* телефон и планшет: слайды листаются пальцем. Лента едет за пальцем; отпустили дальше пятой части
+       ширины слайда или резким движением — следующий/предыдущий слайд, иначе возврат. Вертикальный жест
+       отдаём прокрутке страницы (touch-action: pan-y). */
+    const mq = matchMedia('(max-width:1020px)');
+    let x0 = null, y0 = 0, t0 = 0, dx = 0, drag = false;
+    reel.addEventListener('pointerdown', e => {
+      if (!mq.matches || e.target.closest('button')) return;
+      x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; drag = false;
+    });
+    reel.addEventListener('pointermove', e => {
+      if (x0 === null) return;
+      const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!drag) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        if (Math.abs(my) > Math.abs(mx)) { x0 = null; return; }
+        drag = true; clearInterval(timer); reel.classList.add('drag');
+        try { reel.setPointerCapture(e.pointerId); } catch {}
+      }
+      dx = mx; reel.style.setProperty('--dx', dx + 'px');
+    });
+    const release = e => {
+      if (x0 === null) return;
+      x0 = null;
+      if (!drag) return;
+      drag = false; reel.classList.remove('drag'); reel.style.setProperty('--dx', '0px');
+      const w = ss[0].offsetWidth, fast = Math.abs(dx) / (performance.now() - t0) > .4;
+      if (e.type === 'pointerup' && (Math.abs(dx) > w * .2 || (fast && Math.abs(dx) > 24))) go(dx < 0 ? 1 : -1);
+      run();
+    };
+    reel.addEventListener('pointerup', release);
+    reel.addEventListener('pointercancel', release);
     place();
     new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }, { threshold: .2 }).observe(reel);
     document.addEventListener('visibilitychange', run);
@@ -162,11 +193,30 @@
     else $('#stage').addEventListener('scene', e => (e.detail === 0 ? play() : stop()));
   }
 
-  /* ── вкладки: листаются сами, пока человек не выбрал вкладку; под курсором и вне экрана стоят */
+  /* ── телефон и планшет: кадр вкладок и кадр карточки стоят прямо под выбранным пунктом, а не над списком,
+        иначе выбранная картинка меняется за краем экрана. Кадр переносится в DOM под пункт; страница
+        прокручивается так, чтобы нажатый пункт остался под пальцем, и докручивается, если кадр не влез.
+        На широком экране кадр возвращается на своё место. */
+  const narrow = matchMedia('(max-width:1020px)');
+  const follow = (frame, host, before, btn) => {
+    const y0 = btn ? btn.getBoundingClientRect().top : 0;
+    if (frame.parentNode !== host || frame.nextSibling !== before) host.insertBefore(frame, before);
+    if (!btn) return;
+    const y1 = btn.getBoundingClientRect().top;
+    if (Math.abs(y1 - y0) > 1) scrollBy({ top: y1 - y0, behavior: 'instant' });
+    const over = frame.getBoundingClientRect().bottom - innerHeight + 12;
+    const room = btn.getBoundingClientRect().top - (($('.top') || {}).offsetHeight || 60) - 8;
+    if (over > 0 && room > 0) scrollBy({ top: Math.min(over, room), behavior: calm ? 'instant' : 'smooth' });
+  };
+
+  /* ── вкладки: листаются сами, пока человек не выбрал вкладку; под курсором и вне экрана стоят.
+        На телефоне сами не листаются: кадр стоит под выбранной вкладкой и не должен прыгать по странице. */
   const tabs = $('#tabs'), stage = $('#stage');
   if (tabs && stage) {
     const tb = $$('.tab', tabs), sc = $$('.scene', stage);
-    let auto = !calm;
+    const home = [stage.parentNode, stage.nextSibling];
+    const dock = btn => narrow.matches ? follow(stage, tabs, $('.tab.on', tabs).nextSibling, btn) : follow(stage, home[0], home[1]);
+    let auto = !calm && !narrow.matches;
     const show = i => {
       tb.forEach((t, n) => {
         t.classList.remove('auto');
@@ -178,9 +228,10 @@
       if (auto) { void tb[i].offsetWidth; tb[i].classList.add('auto'); }
     };
     tb.forEach((t, i) => {
-      t.addEventListener('click', () => { auto = false; show(i); });
+      t.addEventListener('click', () => { auto = false; show(i); dock(t); });
       $('.tab-pg', t).addEventListener('animationend', () => { if (auto) show((i + 1) % tb.length); });
     });
+    dock(); narrow.addEventListener('change', () => dock());
     const hold = on => tabs.classList.toggle('hold', on);
     [tabs, stage].forEach(el => {
       el.addEventListener('mouseenter', () => hold(true));
@@ -250,11 +301,15 @@
     const items = $$('.acc-i', g), shots = $$('.grp-v .gv', g), frame = $('.grp-v', g);
     let seen = false;
     const cur = () => $('.gv.on', frame);
-    items.forEach(it => $('.acc-b', it).addEventListener('click', () => {
+    const home = [frame.parentNode, frame.nextSibling];
+    const dock = btn => { const it = $('.acc-i.on', g); narrow.matches && it ? follow(frame, it, null, btn) : follow(frame, home[0], home[1]); };
+    dock(); narrow.addEventListener('change', () => dock());
+    items.forEach(it => $('.acc-b', it).addEventListener('click', e => {
       items.forEach(x => {
         x.classList.toggle('on', x === it);
         $('.acc-b', x).setAttribute('aria-expanded', x === it);
       });
+      dock(e.currentTarget);
       shots.forEach(s => { const on = s.dataset.k === it.dataset.k; s.classList.toggle('on', on); if (!on) scene.stop(s); });
       if (seen) scene.play(cur());
     }));
