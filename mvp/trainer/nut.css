@@ -1,0 +1,224 @@
+/* ═══════════════════════════════════════════════════════════════
+   Тренерское приложение · карточка клиента: Дневник, Питание, Прогресс
+   (trainer/nut.js). Цвет нормы (DIA-7): зелёный — соблюдена, красный —
+   нарушена; текст на подложках ≥ 4.5:1 (#147A46 на #E8F5EE — 4.8:1,
+   #C0392B на #FDEDEB — 4.8:1), цвет всегда рядом с числом.
+   Тёмная тема — trainer/dark.css (переменные --nt-*).
+   ═══════════════════════════════════════════════════════════════ */
+:root{--nt-ok-b:#2E9D62;--nt-bad-b:#D9473B;--nt-neu:#AEAEB2;--nt-fut:#F2F2F3}
+
+/* вкладки карточки: пять не влезают в 390 — листаются вбок */
+.utabs.scr-x{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.utabs.scr-x::-webkit-scrollbar{display:none}
+.utabs.scr-x button{flex:1 0 auto;padding:0 12px}
+
+.nt-pad{padding:12px 16px 0}
+.nt-note{margin:0;padding:8px 16px;font-size:13px;line-height:1.38;color:var(--tx2)}
+.sh-p .nt-note,.nt-nf .nt-note{padding:6px 0}
+.nt-note.nx{color:var(--acc-t)}
+.nt-hint{margin:0;padding:10px 16px 4px;font-size:13px;line-height:1.38;color:var(--tx2)}
+.nt-lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px -1px 0}
+.nt-lg.ok{background:var(--nt-ok-b)} .nt-lg.bad{background:var(--nt-bad-b);margin-left:8px}
+.nt-lbl{font-size:13px;font-weight:600;color:var(--tx2);margin:0 0 6px}
+.nt-lbl + .seg,.nt-nf .seg{margin-bottom:12px}
+
+/* ‹ период › */
+.nt-bar{display:flex;align-items:center;gap:4px;padding:8px 8px 4px}
+.nt-bar.one{padding:12px 16px 4px}
+.nt-bar .t{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.nt-bar.one .t{align-items:flex-start;text-align:left}
+.nt-bar .t b{font-size:17px;font-weight:600}
+.nt-bar .t s{text-decoration:none;font-size:13px;color:var(--tx2);margin-top:1px}
+.nt-bar .nb:disabled{opacity:.3}
+.nt-lnk{color:var(--acc-t);font-weight:600;font-size:13px;min-height:28px;padding:0 6px}
+
+/* плашка «новая норма калорий» и пустой дневник */
+.nt-offer{margin:10px 16px 4px;padding:12px 14px;border-radius:14px;background:var(--acc-a)}
+.nt-offer.quiet{background:var(--s1)}
+.nt-offer b{display:block;font-size:16px;font-weight:600}
+.nt-offer p{margin:4px 0 0;font-size:14.5px;line-height:1.38;color:var(--tx2)}
+.nt-2b{display:grid !important;grid-template-columns:1fr 1fr;gap:10px}
+.nt-offer .nt-2b{margin-top:10px}
+.nt-offer .btn.s{width:100%;height:44px;border-radius:22px}
+
+/* недельная таблица: прокрутка вбок, столбец названий закреплён */
+.nt-scroll{overflow-x:auto;margin-top:8px;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);scrollbar-width:none;outline:0}
+.nt-scroll::-webkit-scrollbar{display:none}
+.nt-wk{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;min-width:100%}
+.nt-wk th,.nt-wk td{border-bottom:.5px solid var(--line);padding:0;text-align:center;font-weight:400}
+.nt-wk tbody tr:last-child > *{border-bottom:0}
+.nt-wk thead th{height:48px;font-size:12px;color:var(--tx2);vertical-align:middle}
+.nt-rn{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left !important;width:124px;min-width:124px;max-width:124px;border-right:.5px solid var(--line)}
+thead .nt-rn{padding:0 10px 0 16px !important;font-size:12px !important;font-weight:600 !important;text-transform:uppercase;letter-spacing:.04em}
+.nt-rn button,tbody .nt-rn:not(:has(button)){display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;min-height:58px;padding:6px 8px 6px 16px;text-align:left}
+.nt-rn b{font-size:15px;font-weight:600;color:var(--tx);line-height:1.2}
+.nt-rn b i{font-style:normal;font-weight:400;color:var(--tx3);font-size:12px}
+.nt-rn s{text-decoration:none;font-size:12px;line-height:1.25;color:var(--tx2);margin-top:2px}
+.nt-rn s.nx{color:var(--acc-t)}
+.nt-dh s{display:block;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.04em}
+.nt-dh b{display:block;font-size:16px;font-weight:600;color:var(--tx)}
+.nt-dh.now b{color:#fff;background:var(--acc);border-radius:12px;width:26px;height:24px;line-height:24px;margin:1px auto 0}
+.nt-dh.fut b{color:var(--tx3);font-weight:400}
+.nt-c{min-width:58px;height:58px;font-size:15px}
+.nt-c > b,.nt-c button > b{font-weight:600}
+.nt-c button{width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:inherit}
+.nt-c em{display:block;font-style:normal;font-size:10.5px;font-weight:500;opacity:.8}
+.nt-c.ok{background:var(--ok-a);color:var(--ok)}
+.nt-c.bad{background:var(--rm-a);color:var(--rm)}
+.nt-c.fut{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--nt-fut) 6px 7px)}
+.nt-no{color:var(--tx3)}
+.nt-emo{font-size:20px;line-height:1}
+.nt-m{font-size:11px;color:var(--tx2);font-weight:600}
+.nt-dot{position:absolute;margin:-30px 0 0 26px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.nt-tot{min-width:96px;padding:6px 12px !important;text-align:left !important;border-left:.5px solid var(--line)}
+td.nt-tot b{display:block;font-size:15px;font-weight:600;white-space:nowrap}
+td.nt-tot s{display:block;text-decoration:none;font-size:11.5px;color:var(--tx2);white-space:nowrap}
+td.nt-tot.ok b{color:var(--ok)} td.nt-tot.bad b{color:var(--rm)}
+.nt-wks .nt-c{min-width:84px;padding:4px 8px;line-height:1.2}
+.nt-wks .nt-c b{display:block;white-space:nowrap}
+.nt-wks .nt-c s{display:block;text-decoration:none;font-size:11px;opacity:.85;white-space:nowrap}
+.nt-wh button{min-height:48px;padding:0 8px;font-size:12px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.03em}
+
+/* строки настроек */
+.lrow.nt-set{min-height:60px}
+.lrow.nt-set + .lrow.nt-set::before{left:16px}
+.nt-nx{font-style:normal;color:var(--acc-t);font-weight:500}
+.lrow.nt-sw{min-height:60px}
+.lrow.nt-sw .t b{font-size:16px}
+.lrow.nt-sw .t s{display:block;text-decoration:none;font-size:13px;color:var(--tx2);margin-top:1px}
+.lrow.nt-opt{min-height:56px}
+.lrow.nt-opt .t s{display:block;text-decoration:none;font-size:13px;color:var(--tx2)}
+.nt-ck{color:var(--acc);width:22px;height:22px;flex:none}
+.nt-ck svg{width:22px;height:22px}
+.lrow.nt-goal .t b{font-size:20px;font-weight:700;color:var(--acc-t)}
+.pmr .nt-u,.pmr i{width:auto;min-width:20px;font-size:14px}
+
+/* приёмы пищи */
+.nt-mtop{padding:12px 16px 4px}
+.nt-mtop b{display:block;font-size:20px;font-weight:700}
+.nt-mtop s{text-decoration:none;font-size:13px;color:var(--tx2)}
+.lrow.nt-mrow{gap:10px;min-height:60px;padding-left:12px}
+.lrow.nt-mrow.off .t b{color:var(--tx3)}
+.nt-mi{display:flex;align-items:center;gap:4px;flex:none}
+.nt-mi input{width:54px;height:44px;border-radius:10px;border:1px solid var(--line2);text-align:center;font-size:16px;font-weight:600;background:var(--bg);outline:0}
+.nt-mi.k input{width:66px}
+.nt-mi input:focus{border-color:var(--acc)}
+.nt-mi input:disabled{background:var(--s1);border-color:transparent}
+.nt-mi i{font-style:normal;font-size:12.5px;color:var(--tx2)}
+.nt-sum{margin:0;padding:10px 16px;font-size:14.5px;font-weight:600}
+.nt-sum.ok{color:var(--ok)} .nt-sum.bad{color:var(--rm)}
+
+/* графики (assets/nutrition-ui.js) */
+.nt-chart{padding:10px 0 2px}
+.nt-chart.nt-pad{padding:4px 16px 8px}
+.nui-ch{display:block;width:100%;height:auto;overflow:visible}
+.nui-ch text{font-family:var(--ui);font-size:13px}
+.nui-yl,.nui-xl{fill:var(--tx2)}
+.nui-xl.now{fill:var(--acc-t);font-weight:700}
+.nui-ax{stroke:var(--line2)}
+.nui-gl{stroke:var(--line)}
+.nui-b{fill:var(--nt-neu)}
+.nui-b.ok{fill:var(--nt-ok-b)}
+.nui-b.bad{fill:var(--nt-bad-b)}
+.nui-nl{stroke:var(--tx);stroke-width:1.5;stroke-dasharray:5 4}
+.nui-gt{fill:var(--tx);font-weight:600}
+.nui-ln{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.nui-pt{fill:var(--bg);stroke:var(--acc);stroke-width:1.8}
+.nui-pt.last{fill:var(--acc)}
+.nui-none{padding:28px 10px;text-align:center;font-size:14px;color:var(--tx2)}
+.nui-sil{width:62%;height:auto;flex:1;min-height:0}
+.nui-sil circle,.nui-sil path{fill:var(--line2)}
+.nui-sil .nui-sil-l{fill:none;stroke:var(--s1);stroke-width:2}
+
+/* питание за день */
+.nt-fsum{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px 4px}
+.nt-fm{padding:10px 12px;border-radius:14px;background:var(--s1);min-width:0}
+.nt-fm:first-child{grid-column:1 / -1}
+.nt-fm s{display:block;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx2)}
+.nt-fm b{display:block;font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.nt-fm b i{font-style:normal;font-size:14px;font-weight:600}
+.nt-fm span{display:block;font-size:13px;color:var(--tx2)}
+.nt-fm.ok{background:var(--ok-a)} .nt-fm.ok b{color:var(--ok)}
+.nt-fm.bad{background:var(--rm-a)} .nt-fm.bad b{color:var(--rm)}
+.cap.nt-mcap{display:flex;justify-content:space-between;gap:8px;padding-top:18px}
+.cap.nt-mcap span + span{text-transform:none;letter-spacing:0;font-weight:600;font-variant-numeric:tabular-nums}
+.lrow.nt-fi{min-height:56px;padding-top:6px;padding-bottom:6px}
+.lrow.nt-fi .t b{font-size:15.5px}
+.lrow.nt-fi .t s{display:block;text-decoration:none;font-size:13px;color:var(--tx2);margin-top:1px}
+.lrow.nt-fi.none{min-height:44px}
+.nt-k{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.nt-k i{font-style:normal;font-weight:400;font-size:13px;color:var(--tx2)}
+
+/* прогресс */
+.chips.nt-chips{padding-top:12px}
+.nt-st{padding:14px 16px 8px;border-top:.5px solid var(--line)}
+.nt-st:first-of-type{border-top:0}
+.nt-sth{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nt-sth b{font-size:16px;font-weight:600}
+.nt-sth b i{font-style:normal;font-weight:500;color:var(--tx2);font-size:14px}
+.nt-sth span{font-size:13px;color:var(--tx2);text-align:right}
+.nt-st > p{margin:4px 0 6px;font-size:14.5px;color:var(--tx2);line-height:1.35}
+.nt-st > p b{color:var(--tx)}
+.chips.nt-mini{padding:8px 0 2px}
+.chips.nt-mini .chip{height:32px;padding:0 12px}
+.nt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:.5px solid var(--line);border-bottom:.5px solid var(--line)}
+.nt-grid > div{background:var(--bg);padding:10px 12px 10px 16px;min-width:0}
+.nt-grid > div.wide{grid-column:span 2}
+.nt-grid s{display:block;text-decoration:none;font-size:12.5px;color:var(--tx2)}
+.nt-grid b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.nt-grid b.nt-mu{font-size:13.5px;font-weight:500;color:var(--tx2)}
+.pmr.nt-gr span s{display:block;text-decoration:none;font-size:12.5px;color:var(--tx2);line-height:1.3}
+.pmr.nt-gr{padding:6px 0}
+
+
+.nt-chks{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.nt-chks::-webkit-scrollbar{display:none}
+.nt-chk{flex:none;width:252px;border-radius:16px;background:var(--s1);padding:10px;scroll-snap-align:start;box-shadow:inset 0 0 0 1.5px transparent}
+.nt-chk.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.nt-phs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.nt-ph{margin:0;aspect-ratio:3/4;border-radius:10px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0 4px;overflow:hidden}
+.nt-ph figcaption{font-size:11px;color:var(--tx2)}
+.nt-ph.big{aspect-ratio:3/4;border-radius:14px}
+.nt-ph.big figcaption{font-size:12.5px}
+.nt-chd{display:flex;align-items:center;gap:8px;margin:10px 2px 6px}
+.nt-chd b{font-size:15px;font-weight:600}
+.nt-chm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.nt-chm div{background:var(--bg);border-radius:10px;padding:6px 8px}
+.nt-chm s{display:block;text-decoration:none;font-size:11.5px;color:var(--tx2)}
+.nt-chm b{display:block;font-size:14px;font-weight:600;white-space:nowrap}
+.nt-chm i{display:block;font-style:normal;font-size:11.5px;color:var(--tx2);white-space:nowrap}
+.chip.nt-cmpb{width:100%;justify-content:center;height:40px;background:var(--bg)}
+.chip.nt-cmpb svg{width:16px;height:16px}
+.nt-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 8px}
+.nt-cmp > div{display:flex;flex-direction:column;gap:6px;text-align:center}
+.nt-cmp > div > b{font-size:14px;font-weight:600}
+.nt-cmp .nt-ph{background:var(--s1)}
+.lrow.nt-cr .t b{font-size:15.5px}
+.lrow.nt-cr .t s{display:block;text-decoration:none;font-size:13px;color:var(--tx2)}
+.nt-d{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.nt-nf .pmr[hidden]{display:none}
+.nt-chks{scroll-padding:0 16px}
+
+/* значение дня от тренера: метка «тренер» (текстом, не только цветом), шторка правки */
+.nt-c button:active{background:rgba(0,0,0,.06)}
+.nt-c button:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+.nt-c em.nt-trm,.nt-hint em.nt-trm{display:inline-block;font-style:normal;font-size:11px;font-weight:700;line-height:1;padding:2px 4px 3px;border-radius:4px;background:var(--tx);color:var(--bg);opacity:1}
+.nt-c em.nt-trm{margin-top:2px}
+.nt-err{color:var(--rm);font-weight:600}
+.nt-err:empty{display:none}
+
+/* набор замеров: предупреждение про % жира */
+.nt-warn{margin:8px 16px 4px;padding:10px 12px;border-radius:12px;background:var(--rm-a);color:var(--rm);font-size:14px;font-weight:600;line-height:1.38}
+.nt-warn[hidden]{display:none}
+
+/* питание: итог приёма, пометка о ручном КБЖУ */
+.lrow.nt-ftot .t b{font-size:14.5px;color:var(--tx2)}
+.lrow.nt-ftot .nt-k{color:var(--tx2)}
+.nt-fm em{display:block;font-style:normal;font-size:12px;color:var(--tx2);margin-top:2px}
+.nt-fm.ok em,.nt-fm.bad em{color:inherit}
+.nt-offer.nt-man p{font-size:14px}
+/* правка значения прямо в ячейке */
+.nt-c.edit{padding:0;box-shadow:inset 0 0 0 2px var(--acc);background:var(--bg)}
+.nt-c .nui-ci{display:block;width:100%;height:58px;border:0;outline:0;background:transparent;text-align:center;font-family:inherit;font-size:17px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums}
+.nt-c button[hidden]{display:none}
+.nt-c .nui-ci{min-width:0;padding:0 4px}

@@ -1,0 +1,153 @@
+/* ═══════════ ЧЕЛЛЕНДЖИ В КАБИНЕТЕ (CHL-1…CHL-8) ═══════════
+   Список challenges.html и страница челленджа challenge.html.
+   Только свои классы с префиксом chl-, токены — из темы кабинета. */
+
+/* сегменты статусов над таблицей */
+.chl-seg{display:inline-flex;gap:3px;background:var(--s1);border-radius:var(--rad-m);padding:3px}
+.chl-seg button{height:30px;padding:0 12px;border-radius:var(--rad-s);font-size:14px;font-weight:600;color:var(--tx3);display:inline-flex;align-items:center;gap:6px}
+.chl-seg button:hover{color:var(--tx2)}
+.chl-seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chl-seg button i{font-style:normal;font-size:12.5px;color:var(--tx3);font-variant-numeric:tabular-nums}
+
+/* строка списка */
+.chl-ic{width:34px;height:34px;border-radius:var(--rad-m);background:var(--acc-a);color:var(--acc-d);display:grid;place-items:center;flex:none}
+.chl-ic svg{width:19px;height:19px;stroke-width:1.6}
+.chl-ic.draft{background:var(--s1);color:var(--tx3)}
+.chl-ic.done{background:var(--s1);color:var(--tx3)}
+.chl-desc{max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chl-gl{display:flex;flex-wrap:wrap;gap:4px}
+.chl-gl span{height:22px;padding:0 8px;border-radius:var(--rad-s);background:var(--s1);font-size:13px;font-weight:600;color:var(--tx2);display:inline-flex;align-items:center}
+.chl-ppl{display:flex;align-items:center;gap:8px}
+.chl-ppl .stack{display:flex}
+.chl-ppl .stack .ava{width:28px;height:28px;font-size:10.5px;margin-left:-8px;box-shadow:0 0 0 2px var(--bg)}
+.chl-ppl .stack .ava:first-child{margin-left:0}
+.chl-ppl s{text-decoration:none;font-size:14px;color:var(--tx3)}
+
+/* страница челленджа */
+.chl-wrap{max-width:1280px;margin:0 auto}
+.chl-crumb{margin:0 0 14px}
+.chl-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:18px;align-items:start}
+.chl-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.chl-card{border:1px solid var(--line)}
+.chl-card .cb{padding:18px 20px}
+.chl-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.chl-h h2{font-size:16.5px;font-weight:700;letter-spacing:-.01em;margin:0}
+.chl-h .sp{flex:1}
+.chl-h .n{font-size:14px;color:var(--tx3);font-weight:600}
+.chl-title{width:100%;border:0;background:none;font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);padding:4px 0;font-family:inherit}
+.chl-title:focus{outline:none;box-shadow:inset 0 -2px 0 var(--acc)}
+.chl-title::placeholder{color:var(--tx4)}
+.chl-st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 16px;font-size:14px;color:var(--tx3)}
+.chl-f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chl-f .wide{grid-column:1/-1}
+.chl-f textarea.inp{height:auto;min-height:76px;padding:9px 11px;resize:vertical;line-height:1.45;font-family:inherit}
+.chl-f input[type=date].inp{font-family:inherit}
+.chl-f .inp:disabled{color:var(--tx3);cursor:not-allowed}
+.chl-note{font-size:13px;color:var(--tx3);line-height:1.45}
+
+/* вкладки групп */
+.chl-gt{display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);margin:0 -20px 16px;padding:0 20px;flex-wrap:wrap}
+.chl-gt button{height:38px;padding:0 14px;font-size:14.5px;font-weight:600;color:var(--tx3);border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px}
+.chl-gt button:hover{color:var(--tx2)}
+.chl-gt button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.chl-gt button.add{color:var(--acc-d)}
+.chl-gt button.add svg{width:15px;height:15px}
+.chl-gbar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chl-gbar .inp{width:220px}
+.chl-gbar .sp{flex:1}
+.chl-gbar .btn.sm svg{width:14px;height:14px}
+.chl-one{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--rad-m);background:var(--s2);margin-bottom:14px;font-size:14px;color:var(--tx2)}
+.chl-one .sp{flex:1}
+
+/* блок задания — тот же вид, что в календаре */
+.chl-task{border:1px solid var(--line);border-radius:var(--rad-l);padding:14px 16px}
+.chl-task .tth{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.chl-task .tth b{font-size:16px}
+.chl-task .tth i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc-d);background:var(--acc-a);border-radius:var(--rad-s);padding:2px 7px}
+.chl-task .row{font-size:15px;line-height:22px;padding:2px 0;color:var(--ink)}
+.chl-task .row em{font-style:normal;color:var(--acc-d);font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+.chl-task .row.sub{padding-left:16px}
+.chl-task .row.ss{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3);margin-top:6px}
+.chl-task .empty{padding:22px}
+.chl-tacts{display:flex;align-items:center;gap:10px;margin-top:12px}
+.chl-metric{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.chl-metric .k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.chl-metric b{font-size:14.5px;font-weight:600}
+.chl-metric select.inp{width:200px;flex:0 0 200px}
+.chl-lock{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:var(--rad-m);background:var(--s2);font-size:13.5px;color:var(--tx2);line-height:1.45;margin-bottom:14px}
+.chl-lock svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--tx3)}
+
+.chl-foot{display:flex;align-items:center;gap:10px}
+.chl-foot .sp{flex:1}
+.chl-foot .hint{margin:0}
+.btn.chl-rm{color:var(--rm)}
+
+/* лидерборд */
+.chl-lb .chl-seg{margin-bottom:12px;display:flex}
+.chl-lb .chl-seg button{flex:1;justify-content:center}
+.chl-row{display:grid;grid-template-columns:34px 30px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.chl-row:last-child{border-bottom:0}
+.chl-row .pl{font-size:15px;font-weight:700;color:var(--tx3);text-align:center;font-variant-numeric:tabular-nums}
+.chl-row .pl.top{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;margin:0 auto;font-size:14px}
+.chl-row .pl.p1{background:#C99A1A}
+.chl-row .pl.p2{background:#8E9399}
+.chl-row .pl.p3{background:#A86A3C}
+.chl-row .who{min-width:0}
+.chl-row .who b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chl-row .who s{text-decoration:none;font-size:13px;color:var(--tx3)}
+.chl-row .who .mod{color:var(--warn);font-weight:600}
+.chl-row .res{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.chl-row .res.cap{font-size:14px;font-weight:600;color:var(--tx2)}
+.chl-row .acts{display:flex;gap:2px;opacity:.55}
+.chl-row:hover .acts,.chl-row .acts:focus-within{opacity:1}
+.chl-row .acts button{width:30px;height:30px;border-radius:var(--rad-s);display:grid;place-items:center;color:var(--tx3)}
+.chl-row .acts button:hover{background:var(--s1);color:var(--ink)}
+.chl-row .acts svg{width:15px;height:15px}
+.chl-lbn{font-size:13.5px;color:var(--tx3);margin:-4px 0 8px}
+.chl-lbe{padding:26px 10px;text-align:center;font-size:14px;color:var(--tx3);line-height:1.5}
+
+/* окно результата */
+.chl-rf{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.chl-rf label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.chl-rf .inp{width:110px;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.chl-chk{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:14px;cursor:pointer}
+.chl-chk input{width:17px;height:17px;accent-color:var(--acc)}
+.chl-row .ava{width:32px;height:32px;font-size:11.5px;flex:none}
+/* блок «Задание и группы» (12.12.2026): вкладки групп видны всегда, «+» — в их ряду */
+.chl-sub{margin:-4px 0 14px;font-size:14px;line-height:1.5;color:var(--tx2);max-width:640px}
+.chl-gt button.add{margin:0 0 5px 8px;height:32px;padding:0 12px;border:1px dashed var(--acc);border-radius:var(--rad-m);border-bottom-width:1px;font-size:14px}
+.chl-gt button.add:hover{background:var(--acc-a)}
+.chl-empty{border-style:dashed;text-align:center;padding:24px 16px}
+.chl-empty .t{font-size:15px;font-weight:700}
+.chl-empty .d{font-size:13.5px;color:var(--tx3);margin:4px 0 14px}
+/* вкладка выбранной группы: название — поле прямо во вкладке, карандаш подсказывает, что его можно менять */
+.chl-gt .tab{height:38px;padding:0 6px 0 14px;display:inline-flex;align-items:center;gap:4px;border-bottom:2px solid var(--acc);margin-bottom:-1px;cursor:text}
+.chl-gt .tab input{border:0;background:none;outline:0;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);padding:3px 4px;border-radius:6px;field-sizing:content;min-width:4ch;max-width:220px}
+.chl-gt .tab input::placeholder{color:var(--ink)}
+.chl-gt .tab input:hover{background:var(--s2)}
+.chl-gt .tab input:focus{background:var(--s2);box-shadow:0 0 0 2px var(--acc-a)}
+.chl-gt .tab > svg{width:14px;height:14px;color:var(--tx3);flex:none}
+.chl-gt .tab .gx{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--tx3);border:0;margin:0}
+.chl-gt .tab .gx:hover{background:var(--rm-a, rgba(229,50,45,.1));color:var(--rm)}
+.chl-gt .tab .gx svg{width:14px;height:14px}
+
+/* обложка (CHL-2): превью 16:9 и заглушка — как карточка у клиента */
+.chl-cvf{display:flex;gap:16px;align-items:flex-start}
+.chl-cv{flex:none;width:224px;aspect-ratio:16/9;border-radius:var(--rad-m);overflow:hidden;background:var(--s1)}
+.chl-cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.chl-cv.ph,.chl-th.ph{background:linear-gradient(150deg,#FF7A1F 0%,#FC5200 48%,#E24400 100%);color:#fff}
+.chl-cv.ph{display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.chl-cv.ph svg{width:24px;height:24px;stroke-width:1.6}
+.chl-cv.ph b{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+.chl-cvt{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.chl-cva{display:flex;gap:8px;flex-wrap:wrap}
+.chl-th{width:52px;height:34px;border-radius:var(--rad-s);overflow:hidden;flex:none;background:var(--s1);display:grid;place-items:center}
+.chl-th img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.chl-th svg{width:18px;height:18px;stroke-width:1.6}
+@media (max-width:1200px){.chl-cvf{flex-direction:column}.chl-cv{width:100%;max-width:320px}}
+
+/* лидерборд: пьедестал тройки (assets/chl-pod.css) над строками */
+.chl-lb .cpod{border-bottom:1px solid var(--line);margin-bottom:2px;padding-top:34px}
+.chl-lb .cp{border-radius:var(--rad-m)}
+.chl-lb button.cp:hover .cp-n{color:var(--acc-d)}
+.chl-row .cp-av{--cp-s:30px}

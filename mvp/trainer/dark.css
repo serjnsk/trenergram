@@ -63,3 +63,11 @@
 /* ─── тени перетаскивания на чёрном — плотнее ─── */
 .drag{box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .bx-cyc.re .bx-d.drag{box-shadow:0 6px 20px rgba(0,0,0,.6)}
+
+/* ─── карточка клиента: Дневник, Питание, Прогресс (nut.css) ───
+   подложки нормы — --ok-a/--rm-a выше (#30D158 на #0F2E1C — 7.3:1, #FF4245 на #3B1514 — 4.7:1);
+   столбики — системные зелёный и красный, без нормы — systemGray3; будущие дни — штриховка светлее карточки */
+:root{--nt-ok-b:#30D158;--nt-bad-b:#FF453A;--nt-neu:#636366;--nt-fut:#2C2C2E}
+.nt-chk .nt-ph,.nt-chm div{background:var(--card)}
+.chip.nt-cmpb{background:var(--card)}
+.nui-sil .nui-sil-l{stroke:var(--card)}

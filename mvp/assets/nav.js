@@ -9,6 +9,8 @@ const NAV = [
  {h:'calendar.html',   k:'cal',   n:'Календарь',              a:'Кален'},
  {h:'clients.html',    k:'users', n:'Клиенты',                a:'Клиен',  c:()=>CLIENTS.length},
  {h:'groups.html',     k:'grp',   n:'Группы',                 a:'Группы', c:()=>GRPS.length},
+ /* Челленджи (CHL-1): счётчик — идущие сейчас */
+ {h:'challenges.html', k:'cup',   n:'Челленджи',              a:'Челл',   c:()=>typeof CHL === 'undefined' ? '' : CHL.filter(c => chlStatus(c) === 'live').length},
  {g:'Базы шаблонов'},
  /* Четыре базы по уровням сущностей из документации: упражнение → блок →
     тренировка → программа (недели живут вкладкой внутри базы программ).

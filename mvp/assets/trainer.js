@@ -101,6 +101,10 @@ if(TT && (TT.del || !['блок','тренировка'].includes(TT.lvl))) TT =
 const TPLM = !TQ ? null : TT ? TT.lvl : Q.get('lvl') === 'workout' ? 'тренировка' : 'блок';
 const TMISS = !!TQ && TQ !== 'new' && !TT;         /* шаблона нет в базе (удалён, неверный адрес) */
 const TRO = !!TT && (!TT.own || SUBRO);            /* общий из базы сервиса — только смотреть; свой — тоже, если подписка закончилась */
+/* Задание челленджа (CHL-2): блок группы масштабирования открывается тем же
+   редактором; шапка ведёт обратно к челленджу, действий базы нет. */
+const CHM = TT && TT.chl && typeof chlById === 'function' ? chlById(TT.chl) : null;
+const CHG = CHM ? CHM.groups.find(g => g.blk === TT.id) : null;
 let TDAYS = null, TSIG = null, TFOLDER = null;
 /* Открыть можно и группу (?group=): у неё свой контейнер дней, и конструктор
    работает с ним так же, как с календарём клиента (GRP-2). */
@@ -198,6 +202,7 @@ const PM   = () => TPLM || G_() ? {} : pmOf(S.cid);
 
 /* ─── навигация по рабочему пространству ─── */
 const ICON = {
+ cup:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8v5a4 4 0 0 1-8 0z"/><path d="M6 5H3.5v1.2A2.8 2.8 0 0 0 6.3 9M14 5h2.5v1.2A2.8 2.8 0 0 1 13.7 9M10 12v3M6.5 17.5h7M7.5 17.5c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5"/></svg>',
  pen:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 2.8l2.7 2.7-7.6 7.6-3.3.6.6-3.3z"/><path d="M9.2 4.1l2.7 2.7"/></svg>',
  ungroup:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1.5" y="3" width="5" height="10" rx="1.2"/><rect x="9.5" y="3" width="5" height="10" rx="1.2"/></svg>',
  dash:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor"><rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.6"/><rect x="11" y="2.5" width="6.5" height="4" rx="1.6"/><rect x="11" y="8.5" width="6.5" height="9" rx="1.6"/><rect x="2.5" y="11" width="6.5" height="6.5" rx="1.6"/></svg>',
@@ -249,7 +254,7 @@ const aiBtn = (attr, id, title, sm, dim) =>
 
 function renderTop(){
   if(TPLM){
-    $('#topbar').innerHTML = `<h1 class="ptitle">${TMISS ? 'Шаблон' : TPLM === 'блок' ? (TT ? 'Блок' : 'Новый блок') : (TT ? 'Тренировка' : 'Новая тренировка')}</h1><span class="sp"></span>`;
+    $('#topbar').innerHTML = `<h1 class="ptitle">${CHM ? 'Задание челленджа' : TMISS ? 'Шаблон' : TPLM === 'блок' ? (TT ? 'Блок' : 'Новый блок') : (TT ? 'Тренировка' : 'Новая тренировка')}</h1><span class="sp"></span>`;
     return;
   }
   /* Шапка дня — кто и когда одной строкой: «Артём Ковалёв ▾ · Вторник, 24 ноября ▾».
@@ -325,6 +330,25 @@ function renderTplHead(){
   const a = document.activeElement, keepId = a && a.id && a.closest && a.closest('#wk') ? a.id : null,
         keep = keepId === 't-name' ? [a.selectionStart, a.selectionEnd] : null;
   $('#wk').className = 'wk tplh';
+  if(CHM){ const gn = CHG && CHG.n ? 'группа «' + CHG.n + '»' : 'задание';
+    $('#wk').innerHTML = `<div class="ehead">
+    <nav class="crumb"><a href="challenges.html">Челленджи</a><span class="sep">/</span><a href="challenge.html?id=${CHM.id}">${esc(CHM.title || 'Новый челлендж')}</a><span class="sep">/</span><span class="cur">${esc(CHG && CHG.n ? CHG.n : 'Задание')}</span></nav>
+    <div class="ehead-top">
+      <span class="thumb eth">${ICON.cup || ICON.folder}</span>
+      <div class="eid">
+        <input class="enm" id="t-name" value="${esc(name)}" placeholder="Название задания, например «Fran»" aria-label="Название" autocomplete="off">
+        <div class="esub"><span class="chip ok">челлендж</span>${b && b.kind ? `<span>${esc(blockTypeLabel(b))}</span>` : ''}<span>${esc(gn)} · ${n} ${plural(n, 'упражнение', 'упражнения', 'упражнений')}</span></div>
+      </div>
+      <div class="eacts"><a class="btn" href="challenge.html?id=${CHM.id}${CHG ? '&g=' + CHG.id : ''}">${ICON.back || ''} К челленджу</a></div>
+    </div>
+    <div class="eprops">
+      <span class="ep"><s>Челлендж</s><b>${esc(CHM.title || 'без названия')}</b></span>
+      ${CHM.groups.length > 1 ? `<span class="ep"><s>Группа</s><b>${esc(CHG ? CHG.n || 'без названия' : '—')}</b></span>` : ''}
+      <span class="ep"><s>Настройка комплекса</s><b>общая для всех групп</b></span>
+      <span class="ep auto">Правки сохраняются сами</span>
+    </div>
+  </div>`;
+  } else
   $('#wk').innerHTML = `<div class="ehead">
     <nav class="crumb"><a href="${base[0]}">${base[1]}</a><span class="sep">/</span><span class="cur">${esc(name || (isB ? 'Новый блок' : 'Новая тренировка'))}</span></nav>
     <div class="ehead-top">
@@ -1241,7 +1265,7 @@ function tplPersist(){
   if(TPLM === 'блок'){
     const b = d.blocks[0]; if(!b) return;
     if(isNew && !blockHas(b) && !ownTitle(b)) return;
-    TT = {...tplMeta('блок', {folder: TT ? TT.folder : TFOLDER || FOLDER_OF(b)}), ...blockRec(b)};
+    TT = {...tplMeta('блок', {folder: TT ? TT.folder : TFOLDER || FOLDER_OF(b), ...(TT && TT.inline ? {inline:true} : {}), ...(TT && TT.chl ? {chl:TT.chl} : {})}), ...blockRec(b)};
   } else {
     if(isNew && !dayHas(d) && !(d.title || '').trim()) return;
     const wid = TT ? TT.id : freshId('u');
@@ -1258,6 +1282,7 @@ function tplPersist(){
     TT = {...tplMeta('тренировка'), id: wid, title: (d.title || '').trim() || 'Тренировка без названия', blocks: ids};
   }
   tplPut(TT); TSIG = sig;
+  if(TT.chl && typeof chlSyncFmt === 'function') chlSyncFmt(TT);   /* настройка комплекса — общая для всех групп челленджа (CHL-4) */
   if(isNew){ history.replaceState(null, '', 'constructor.html?tpl=' + TT.id); renderTop(); toast(TPLM === 'блок' ? 'Блок добавлен в вашу базу' : 'Тренировка добавлена в вашу базу') }
 }
 function persist(){
@@ -3461,7 +3486,7 @@ bulkInit({
   beforeOp: () => persist(),
   afterOp: () => { const date = (plan()[S.i] || {}).date || S.date; Object.keys(PCACHE).forEach(k => delete PCACHE[k]); bindClient(S.cid, date); render() },
 });
-renderNav(TPLM ? TBASE()[0] : 'constructor.html'); renderTop(); csrcReset(S.cid); renderRailHead(); render();
+renderNav(CHM ? 'challenges.html' : TPLM ? TBASE()[0] : 'constructor.html'); renderTop(); csrcReset(S.cid); renderRailHead(); render();
 if(TPLM){
   document.title = (TPLM === 'блок' ? 'Блок' : 'Тренировка') + ' · Тренерграм';
   document.body.classList.toggle('tplro', TRO || TMISS);           /* общий шаблон не собирают — панель источников не нужна */

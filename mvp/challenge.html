@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Тренерское приложение с «Экрана Домой»: иконка, название, запуск во весь экран -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Тренер">
+<title>Челлендж · Тренерграм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base-trainer.css">
+<link rel="stylesheet" href="assets/theme-01-strava.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/chl.css">
+<link rel="stylesheet" href="assets/chl-pod.css">
+<link rel="stylesheet" href="assets/mobile.css">
+<script src="assets/mobile.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="nav" id="nav"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page"><div class="pagewrap wide" style="max-width:1320px"><div id="page"></div></div></div>
+  </div>
+</div>
+<div class="ov" id="ov"></div>
+<script src="assets/exdb.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/challenges.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/dd.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+/* ═══════════ ЧЕЛЛЕНДЖ (CHL-2…CHL-8) ═══════════
+   Слева — сам челлендж: название, описание, даты; задание по вкладкам групп
+   масштабирования («+ Группа» копирует текущую вкладку); тип результата;
+   публикация и удаление. Справа — лидерборд группы, тренер правит и удаляет
+   результаты. Правки пишутся сразу. После первого результата меняются только
+   название, описание и дата конца. Задание группы правится в конструкторе. */
+const Q = new URLSearchParams(location.search);
+/* ?create=1, не ?new=1: new=1 — режим «новый тренер» всего кабинета (data.js, NEWTR) */
+let ch = Q.get('create') ? chlCreate() : chlById(Q.get('id'));
+if(Q.get('create') && ch) history.replaceState(null, '', 'challenge.html?id=' + ch.id);
+const V = {g: ch && ch.groups.some(g => g.id === Q.get('g')) ? Q.get('g') : ch && ch.groups[0].id};
+V.lb = V.g;
+const ST_CHIP = {live:'ok', soon:'acc', draft:'ghost', done:'ghost'};
+const IC = {
+  x:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+  lock:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>',
+  edit:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>',
+  del:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>',
+  l:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>',
+  r:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>'
+};
+const gName = g => g.n || (ch.groups.length === 1 ? 'Все клиенты' : 'Без названия');
+
+
+function taskHTML(g, lock){
+  const t = chlBlkTpl(g), b = chlBlock(g);
+  if(!b || !blockHas(b)) return `<div class="chl-task chl-empty"><div class="t">Задание пустое</div>
+    <div class="d">Упражнения, схема, настройка комплекса — собираются в конструкторе, как блок тренировки.</div>
+    ${lock ? '' : `<a class="btn" href="constructor.html?tpl=${g.blk}&chl=${ch.id}">${ICON.build} Составить задание</a>`}</div>`;
+  return `<div class="chl-task"><div class="tth"><b>${esc(t.title || 'Без названия')}</b>${blockTypeLabel(b) ? `<i>${esc(blockTypeLabel(b))}</i>` : ''}</div>${chlTaskRows(b)}</div>`;
+}
+function metricHTML(lock){
+  const m = chlMetric(ch);
+  if(m.auto || lock) return `<b>${esc(chlMetricLabel(ch))}</b>${m.auto ? '<span class="chl-note">по настройке комплекса</span>' : ''}`;
+  return `<select class="inp" id="mK" aria-label="Что считаем">${CHL_METRICS.map(([k, n]) => `<option value="${k}" ${k === m.k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <div class="chl-seg" role="radiogroup" aria-label="Что лучше"><button data-better="more" class="${m.better === 'more' ? 'on' : ''}">Больше — лучше</button><button data-better="less" class="${m.better === 'less' ? 'on' : ''}">Меньше — лучше</button></div>`;
+}
+function boardHTML(){
+  const st = chlStatus(ch), many = ch.groups.length > 1, n = chlPeople(ch).length;
+  const head = `<div class="chl-h"><h2>Лидерборд</h2><span class="sp"></span><span class="n">${n ? n + ' ' + plural(n, 'участник', 'участника', 'участников') : ''}</span></div>`;
+  if(!ch.pub) return head + `<div class="chl-lbe">Появится после публикации.<br>Клиенты увидят результаты друг друга по группам.</div>`;
+  if(st === 'soon') return head + `<div class="chl-lbe">Старт ${chlDay(ch.start)}.<br>Результаты начнут приниматься в этот день.</div>`;
+  if(!ch.groups.some(g => g.id === V.lb)) V.lb = ch.groups[0].id;
+  const rows = chlBoard(ch, V.lb);
+  const seg = many ? `<div class="chl-seg" role="tablist">${ch.groups.map(g => { const k = chlBoard(ch, g.id).length;
+    return `<button role="tab" aria-selected="${g.id === V.lb}" class="${g.id === V.lb ? 'on' : ''}" data-lb="${g.id}">${esc(gName(g))}${k ? `<i>${k}</i>` : ''}</button>` }).join('')}</div>` : '';
+  const row = r => { const c = client(r.cid) || {id:r.cid, n:'Клиент', ini:'?'}, tries = chlMine(ch, r.cid).filter(x => x.g === r.g).length;
+    return `<div class="chl-row">
+      <span class="pl${r.place <= 3 ? ' top p' + r.place : ''}">${r.place}</span>
+      ${chlAva(c, {sob: chlIsLast(rows, r)})}
+      <span class="who"><b>${esc(c.n)}</b><s>${chlDay(r.date)}${tries > 1 ? ' · ' + tries + ' ' + plural(tries, 'попытка', 'попытки', 'попыток') : ''}${r.v.cap ? ' · не уложился' : ''}${r.mod ? ' · <span class="mod">с изменениями</span>' : ''}</s></span>
+      <span class="res${r.v.cap ? ' cap' : ''}">${esc(chlTxt(ch, r.v))}</span>
+      <span class="acts"><button data-redit="${r.id}" title="Исправить результат" aria-label="Исправить результат: ${esc(c.n)}">${IC.edit}</button><button data-rdel="${r.id}" title="Удалить результат" aria-label="Удалить результат: ${esc(c.n)}">${IC.del}</button></span>
+    </div>` };
+  return head + seg + (st === 'done' ? `<div class="chl-lbn">Челлендж завершён ${chlDay(ch.end)} — лидерборд заморожен</div>` : '')
+    /* тройка — на пьедестале (как у клиента), нажатие — исправить результат; дальше строки */
+    + (rows.length ? chlPodium(ch, rows, {tag:'button', attr: r => `data-redit="${r.id}" title="Исправить результат"`}) + rows.slice(3).map(row).join('') : `<div class="chl-lbe">Пока никто не внёс результат${many ? ' в этой группе' : ''}.</div>`);
+}
+
+function render(){
+  if(!ch){ $('#page').innerHTML = `<div class="empty"><div class="t">Челлендж не найден</div><div class="d">Возможно, его удалили. <a href="challenges.html">Ко всем челленджам</a></div></div>`; return }
+  const st = chlStatus(ch), lock = chlLocked(ch), many = ch.groups.length > 1;
+  if(!ch.groups.some(g => g.id === V.g)) V.g = ch.groups[0].id;
+  const g = chlGroup(ch, V.g), gi = ch.groups.indexOf(g), b = chlBlock(g), filled = !!b && blockHas(b);
+  const minEnd = ch.pub && TODAY > ch.start ? TODAY : ch.start;
+  const miss = chlMissing(ch);
+  $('#page').innerHTML = `<div class="chl-wrap">
+  <nav class="crumb chl-crumb"><a href="challenges.html?tab=${st}">Челленджи</a><span class="sep">/</span><span class="cur" id="crT">${esc(ch.title || 'Новый челлендж')}</span></nav>
+  <div class="chl-grid">
+   <div class="chl-col">
+    <div class="card chl-card"><div class="cb">
+      <input class="chl-title" id="fT" value="${esc(ch.title)}" placeholder="Название челленджа" maxlength="60" aria-label="Название челленджа" autocomplete="off">
+      <div class="chl-st"><span class="chip ${ST_CHIP[st]}">${CHL_ST[st]}</span><span>${esc(chlLeft(ch))}</span>${ch.pub && ch.pubAt ? `<span>· опубликован ${chlDay(ch.pubAt)}</span>` : ''}</div>
+      <div class="chl-f">
+        <label class="formfld wide"><span class="k">Описание</span><textarea class="inp" id="fD" rows="3" placeholder="Что делать и как засчитывается — клиенты увидят это над заданием">${esc(ch.desc)}</textarea></label>
+        <label class="formfld"><span class="k">Старт</span><input type="date" class="inp" id="fS" value="${ch.start}" ${lock ? 'disabled' : ''}></label>
+        <label class="formfld"><span class="k">Конец</span><input type="date" class="inp" id="fE" value="${ch.end}" min="${minEnd}"></label>
+        <div class="formfld wide"><span class="k">Обложка</span>
+          <div class="chl-cvf">${coverHTML()}
+            <div class="chl-cvt"><span class="chl-note">Клиенты видят её на карточке в списке челленджей. Без обложки — оранжевая заглушка с форматом. Лучше горизонтальное фото.</span>
+              <div class="chl-cva"><button class="btn gh" id="cvPick">${ch.cover ? 'Заменить' : 'Загрузить'}</button>${ch.cover ? '<button class="btn gh" id="cvDel">Убрать</button>' : ''}</div></div>
+          </div></div>
+      </div>
+    </div></div>
+
+    <div class="card chl-card"><div class="cb">
+      <div class="chl-h"><h2>Задание и группы</h2><span class="sp"></span><span class="n">${ch.groups.length} ${plural(ch.groups.length, 'группа', 'группы', 'групп')}${many ? ' · у каждой свой лидерборд' : ''}</span></div>
+      ${lock ? `<div class="chl-lock">${IC.lock}<span>Есть результаты — задание, группы, тип результата и дата старта больше не меняются. Можно править название, описание и дату конца.</span></div>`
+        : `<p class="chl-sub">${many ? 'У каждой группы своё задание и свой лидерборд, клиент выбирает группу при записи результата. Название группы меняется прямо во вкладке.'
+          : 'Пока группа одна, задание делают все клиенты. Нужны разные веса — RX и Scaled? «+ Группа масштабирования» добавит вкладку с копией задания.'}</p>`}
+      <div class="chl-gt" role="tablist" aria-label="Группы масштабирования">${ch.groups.map(x => x.id === g.id && !lock
+          ? `<span class="tab on" role="tab" aria-selected="true"><input id="gN" value="${esc(x.n)}" placeholder="${many ? 'Название' : 'Все клиенты'}" maxlength="24" size="${Math.max(4, (x.n || (many ? 'Название' : 'Все клиенты')).length)}" autocomplete="off" aria-label="Название группы — можно изменить">${IC.edit}${many ? `<button class="gx" id="gDel" title="Удалить группу" aria-label="Удалить группу ${esc(gName(x))}">${IC.x}</button>` : ''}</span>`
+          : `<button role="tab" aria-selected="${x.id === g.id}" class="${x.id === g.id ? 'on' : ''}" data-g="${x.id}">${esc(gName(x))}</button>`).join('')}
+        ${lock ? '' : `<button class="add" id="gAdd">${ICON.plus} Группа масштабирования</button>`}</div>
+      ${taskHTML(g, lock)}
+      ${lock || !filled ? '' : `<div class="chl-tacts"><a class="btn gh" href="constructor.html?tpl=${g.blk}&chl=${ch.id}">${ICON.build} Изменить задание</a></div>`}
+      <div class="chl-metric"><span class="k">Результат</span>${metricHTML(lock)}</div>
+    </div></div>
+
+    <div class="chl-foot">
+      <button class="btn gh chl-rm" id="cDel">${IC.del} Удалить челлендж</button>
+      <span class="sp"></span>
+      ${ch.pub ? `<span class="chl-note">Видят все ваши клиенты · ${CLIENTS.length}</span>`
+        : `<span class="chl-note" id="miss">${esc(miss || 'Клиенты не видят черновик')}</span><button class="btn" id="cPub">Опубликовать</button>`}
+    </div>
+   </div>
+   <div class="chl-col"><div class="card chl-card chl-lb"><div class="cb" id="lb">${boardHTML()}</div></div></div>
+  </div></div>`;
+  bind();
+}
+
+/* обложка (CHL-2): своя — фото, нет — заглушка как у клиента: формат и кубок */
+function coverHTML(){
+  const src = chlCoverSrc(ch, '');
+  return src ? `<span class="chl-cv"><img src="${esc(src)}" alt="Обложка челленджа"></span>`
+    : `<span class="chl-cv ph" aria-label="Заглушка обложки">${ICON.cup}<b>${esc(chlFmtShort(ch) || 'Челлендж')}</b></span>`;
+}
+function bind(){
+  if(!ch) return;
+  $('#cvPick').onclick = () => chlPickCover(src => { ch.cover = src; try { chlSave() } catch(e){ ch.cover = ''; toast('Фото слишком большое — выберите другое'); return } render(); toast('Обложка обновлена') });
+  const cvd = $('#cvDel'); if(cvd) cvd.onclick = () => { ch.cover = ''; chlSave(); render(); toast('Обложка убрана — у клиентов заглушка') };
+  $('#fT').oninput = e => { ch.title = e.target.value; chlSave(); $('#crT').textContent = ch.title || 'Новый челлендж'; const m = $('#miss'); if(m) m.textContent = chlMissing(ch) || 'Клиенты не видят черновик' };
+  $('#fD').oninput = e => { ch.desc = e.target.value; chlSave() };
+  $('#fS').onchange = e => { const v = e.target.value; if(!v) return render();
+    if(v > ch.end){ ch.end = addDays(v, daysBetween(ch.start, ch.end)) }
+    ch.start = v; chlSave(); render() };
+  $('#fE').onchange = e => { const v = e.target.value;
+    if(!v || v < ch.start){ toast('Конец не может быть раньше старта'); return render() }
+    if(ch.pub && v < TODAY){ toast('Конец не может быть в прошлом'); return render() }
+    ch.end = v; chlSave(); render(); initShell({page:'challenges.html', title:'Челлендж'}); toast('Конец — ' + chlDay(v)) };
+  $$('[data-g]').forEach(x => x.onclick = () => { V.g = x.dataset.g; V.lb = V.g; render() });
+  const add = $('#gAdd'); if(add) add.onclick = addGroup;
+  const gn = $('#gN'); if(gn){
+    gn.oninput = e => { const g = chlGroup(ch, V.g); g.n = e.target.value.trim(); chlSave(); e.target.size = Math.max(4, e.target.value.length || e.target.placeholder.length);
+      const lt = $(`[data-lb="${g.id}"]`); if(lt && lt.firstChild) lt.firstChild.textContent = gName(g); const m = $('#miss'); if(m) m.textContent = chlMissing(ch) || 'Клиенты не видят черновик' };
+    gn.onkeydown = e => { if(e.key === 'Enter') gn.blur() };
+    gn.parentNode.onclick = e => { if(!e.target.closest('.gx')) gn.focus() };
+  }
+  const gd = $('#gDel'); if(gd) gd.onclick = delGroup;
+  const mk = $('#mK'); if(mk) mk.onchange = e => { ch.metric = {...chlMetric(ch), k:e.target.value}; delete ch.metric.f; delete ch.metric.auto;
+    ch.metric.better = e.target.value === 'time' ? 'less' : 'more'; chlSave(); render() };
+  $$('[data-better]').forEach(x => x.onclick = () => { ch.metric = {k:chlMetric(ch).k, better:x.dataset.better}; chlSave(); render() });
+  $('#cDel').onclick = delChallenge;
+  const pub = $('#cPub'); if(pub) pub.onclick = publish;
+  bindBoard();
+}
+function bindBoard(){
+  $$('[data-lb]').forEach(x => x.onclick = () => { V.lb = x.dataset.lb; $('#lb').innerHTML = boardHTML(); bindBoard() });
+  $$('[data-redit]').forEach(x => x.onclick = () => editRes(x.dataset.redit));
+  $$('[data-rdel]').forEach(x => x.onclick = () => delRes(x.dataset.rdel));
+}
+
+/* ─── группы масштабирования (CHL-3) ─── */
+function addGroup(){
+  /* новая вкладка — копия задания текущей группы, имя «Группа N»; переименовать — прямо во вкладке */
+  const cur = chlGroup(ch, V.g), used = new Set(ch.groups.map(x => x.n));
+  if(!cur.n) cur.n = 'Группа 1';
+  let k = ch.groups.length + 1; while(used.has('Группа ' + k)) k++;
+  const g = chlGroupAdd(ch, cur.id, 'Группа ' + k); V.g = V.lb = g.id; render();
+  const i = $('#gN'); if(i){ i.focus(); i.select() }
+  toast('«' + g.n + '» — копия задания «' + cur.n + '». Назовите группу во вкладке');
+}
+function delGroup(){
+  const g = chlGroup(ch, V.g);
+  openModal({title:'Удалить группу?', body:`<p style="margin:0;font-size:15px;line-height:1.5">Группа «${esc(gName(g))}» и её задание удалятся.${ch.groups.length === 2 ? ' Останется одна группа — все клиенты в одном лидерборде.' : ''}</p>`,
+    foot:'<span class="sp"></span><button class="btn gh" data-close>Не удалять</button><button class="btn rm" id="gdOk">Удалить</button>'});
+  $('#gdOk').onclick = () => { const n = gName(g); chlGroupDel(ch, g.id); V.g = V.lb = ch.groups[0].id; closeModal(); render(); toast('Группа «' + n + '» удалена') };
+}
+
+/* ─── публикация и удаление (CHL-5, CHL-8) ─── */
+function publish(){
+  const m = chlMissing(ch); if(m){ toast(m); return }
+  const soon = ch.start > TODAY, n = CLIENTS.length;
+  openModal({title:'Опубликовать челлендж?', body:`<p style="margin:0 0 10px;font-size:15px;line-height:1.5">«${esc(ch.title)}» увидят все ваши клиенты — ${n} ${plural(n, 'человек', 'человека', 'человек')}, в ленте у них появится «Новый челлендж».
+    ${soon ? 'До ' + chlDay(ch.start) + ' он будет в разделе «Скоро».' : 'Результаты начнут приниматься сразу.'}</p>
+    <div class="hint">После первого результата задание, группы, тип результата и дата старта больше не меняются.</div>`,
+    foot:'<span class="sp"></span><button class="btn gh" data-close>Отмена</button><button class="btn" id="pOk">Опубликовать</button>'});
+  $('#pOk').onclick = () => { chlPublish(ch); closeModal(); render(); initShell({page:'challenges.html', title:'Челлендж'}); toast('Опубликован — клиенты уже видят') };
+}
+function delChallenge(){
+  const n = chlRes(ch).length;
+  openModal({title:'Удалить челлендж?', body:`<p style="margin:0;font-size:15px;line-height:1.5">«${esc(ch.title || 'Новый челлендж')}» удалится${ch.pub ? ' и у клиентов' : ''}.${n ? ' Вместе с ним — ' + n + ' ' + plural(n, 'результат', 'результата', 'результатов') + ' участников.' : ''} Отменить нельзя.</p>`,
+    foot:'<span class="sp"></span><button class="btn gh" data-close>Не удалять</button><button class="btn rm" id="dOk">Удалить</button>'});
+  $('#dOk').onclick = () => { chlDelete(ch); location.href = 'challenges.html' };
+}
+
+/* ─── результаты (CHL-7): тренер исправляет и удаляет ─── */
+function editRes(id){
+  const r = CHLRES.find(x => x.id === id); if(!r) return;
+  const c = client(r.cid) || {n:'Клиент'}, cap = chlCapOk(ch), f = chlFields(ch);
+  const v = {...r.v};
+  openModal({title:'Результат · ' + c.n, body:`
+    <div class="chl-rf" id="rf"></div>
+    ${cap ? `<label class="chl-chk"><input type="checkbox" id="rCap" ${v.cap ? 'checked' : ''}> Не уложился в лимит ${mmssRaw(chlMetric(ch).f.total)} — считаем повторы</label>` : ''}
+    <label class="chl-chk"><input type="checkbox" id="rMod" ${r.mod ? 'checked' : ''}> С изменениями — делал не как написано</label>
+    <div class="hint">${chlDay(r.date)} · группа «${esc(gName(chlGroup(ch, r.g)))}»</div>`,
+    foot:'<span class="sp"></span><button class="btn gh" data-close>Отмена</button><button class="btn" id="rOk">Сохранить</button>'});
+  const draw = () => { $('#rf').innerHTML = (v.cap ? [['reps', 'повторов']] : f).map(([k, n]) =>
+    `<label>${n}<input class="inp" inputmode="numeric" data-k="${k}" value="${v[k] ?? ''}"></label>`).join('');
+    $$('#rf .inp').forEach(i => i.oninput = () => { v[i.dataset.k] = i.value.replace(',', '.') }) };
+  draw();
+  if(cap) $('#rCap').onchange = e => { if(e.target.checked) v.cap = true; else delete v.cap; draw() };
+  $('#rOk').onclick = () => { const out = v.cap ? {cap:true, reps:+v.reps || 0} : Object.fromEntries(f.map(([k]) => [k, +v[k] || 0]));
+    if(!chlValid(ch, out)){ toast('Проверьте значения'); return }
+    chlEditRes(r.id, out); r.mod = $('#rMod').checked; chlSave(); closeModal(); $('#lb').innerHTML = boardHTML(); bindBoard(); toast('Результат исправлен') };
+}
+function delRes(id){
+  const r = CHLRES.find(x => x.id === id); if(!r) return;
+  const c = client(r.cid) || {n:'Клиент'}, more = chlMine(ch, r.cid).filter(x => x.g === r.g).length > 1;
+  openModal({title:'Удалить результат?', body:`<p style="margin:0;font-size:15px;line-height:1.5">${esc(c.n)} — ${esc(chlTxt(ch, r.v))}, ${chlDay(r.date)}.${more ? ' В лидерборде останется следующая лучшая попытка.' : ' Клиент пропадёт из лидерборда группы.'}</p>`,
+    foot:'<span class="sp"></span><button class="btn gh" data-close>Не удалять</button><button class="btn rm" id="rdOk">Удалить</button>'});
+  $('#rdOk').onclick = () => { chlDelRes(r.id); closeModal(); render(); toast('Результат удалён') };
+}
+
+render();
+initShell({page:'challenges.html', title:'Челлендж'});
+</script>
+</body>
+</html>

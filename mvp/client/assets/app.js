@@ -273,6 +273,8 @@ const CL_SHEETS = {
     howto: true   /* «Установить» — то же слайдшоу, что у шага «Иконка на экране» */
   }
 };
+/* Подсказка установки живёт на «Дневнике» — главном экране (CLI-8) */
+CL_SHEETS.diary = CL_SHEETS.home;
 function clSheet(id) {
   const old = clDev.querySelector('.shw');
   if (!id) { if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 220); } return; }

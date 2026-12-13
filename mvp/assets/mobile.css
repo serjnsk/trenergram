@@ -901,6 +901,83 @@ html.medit #doc .line > .lbox{display:inline-grid;opacity:1;width:24px;height:24
 html.medit #doc .line.ssh > .lbox[data-lsel]{visibility:visible;pointer-events:auto}
 #doc .ssg > .line.ssh{padding-left:12px;row-gap:6px}   /* шапка сета не наезжает на оранжевую черту группы слева */
 
+/* ─── карточка клиента: Дневник, Питание, Прогресс (assets/nutrition-cab.js, 12.12.2026) ───
+   Табы листаются вбок (.ctabs выше); недельная таблица — прокрутка вбок с закреплённым столбцом
+   названий; кнопки правки — сеткой 2×2; окна — шторками снизу, как остальные. */
+.nc-bar{gap:10px;margin-bottom:10px}
+.nc-bar .sp{display:none}
+.nc-nav{flex:1 1 100%;justify-content:space-between}
+.nc-nav b{min-width:0;flex:1;font-size:17px}
+.nc-ar{width:44px;height:44px}
+.nc-seg{flex:1 1 100%;display:flex}
+.nc-seg button{flex:1;height:40px;padding:0 6px;font-size:14.5px}
+.nc-tools{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nc-tools .btn,.nc-bar > .btn{height:44px;justify-content:center;padding:0 8px}
+.nc-dpick{flex:1}
+.nc-dpick .inp{width:100%;height:44px;font-size:16px}
+.nc-ro{flex:1 1 100%}
+.nc-offer{flex-wrap:wrap;padding:12px}
+.nc-offer .t{flex:1 1 calc(100% - 54px)}
+.nc-offer .btn{flex:1 1 auto;height:44px;justify-content:center}
+.nc-card,.nc-mcard{margin-left:-8px;margin-right:-8px;border-radius:0}
+.nc-wk .nc-rn{min-width:124px;max-width:124px;padding:8px 8px 8px 12px}
+  .nc-wk .nc-rn,.nc-wk .nc-rn s,.nc-wk .nc-rn .nc-ind{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.nc-ind{font-size:14.5px}
+.nc-ind i{display:none}
+.nc-rn s{font-size:12px}
+.nc-c{min-width:58px;height:56px;font-size:14.5px;padding:4px}
+.nc-tot{min-width:96px;padding:6px 10px}
+.nc-wks thead th.nc-wh{min-width:72px}
+.nc-legend{gap:6px 12px;font-size:12.5px}
+.nc-fsum{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nc-fm{border-left:0;border-top:1px solid var(--line);border-radius:0 !important}
+.nc-fm:first-child{grid-column:1 / -1;border-top:0;border-radius:var(--rad-l) var(--rad-l) 0 0 !important}
+.nc-fm b{font-size:20px}
+.nc-meals,.nc-stats{grid-template-columns:minmax(0,1fr)}
+.nc-ft td{padding:8px 6px;font-size:14px;white-space:normal}
+.nc-ft td:first-child{padding-left:12px}
+.nc-ft .nc-bju{display:none}
+.nc-ft .nc-bjm{display:block}
+.nc-pseg{order:-1}
+.nc-st,.nc-mch,.nc-cmpbox{padding:12px}
+.nc-chks{padding:12px}
+.nc-chk{width:260px}
+.nc-cmpg{grid-template-columns:1fr 1fr}
+.nc-cmpg .nc-ctb{grid-column:1 / -1}
+.nc-every{flex:1 1 100%;justify-content:space-between}
+.nc-every .inp{height:44px;font-size:16px}
+.nc-2col{grid-template-columns:minmax(0,1fr);gap:18px}
+.nc-calc{grid-template-columns:1fr 1fr}
+.nc-ntbl thead{display:none}
+.nc-ntbl tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.nc-ntbl tbody th{grid-column:1 / -1;padding:0;min-width:0;border:0}
+.nc-ntbl td{padding:0;border:0}
+.nc-rule{width:132px;height:44px;font-size:16px}
+.nc-vals{flex-wrap:wrap}
+.nc-vals .inp{width:84px;height:44px;font-size:16px}
+.nc-gp button{height:40px}
+.nc-mrow{flex-wrap:wrap}
+.nc-mrow .t{flex:1}
+.nc-mi .inp{width:76px;height:44px;font-size:16px}
+.nc-from{flex:1 1 100%;justify-content:space-between}
+.nc-from .inp{height:44px;font-size:16px}
+.nc-girth{grid-template-columns:1fr 1fr}
+.nc-girth .inp,.nc-mdate .inp{height:44px;font-size:16px}
+/* правка значения дня тренером — шторка #ov (поповер — только десктоп); набор замеров; ручное КБЖУ */
+.nc-cb{min-height:55px;padding:4px}
+.nc-c em.nc-trm{font-size:11px}
+.nc-lnk{min-height:44px;font-size:15px}
+.mdf .btn[data-nc="ced-clear"]{flex:1 1 100%}
+.nc-gwarn{font-size:14px}
+.nc-gwarn.nc-in0{margin:0 12px 12px}
+.nc-mannote{padding:12px}
+.nc-ft thead{display:none}
+.nc-ku{display:inline}
+.nc-sec > .nc-cap{margin-top:6px}
+.switch[data-nc]{width:51px;height:31px;border-radius:16px}
+.switch[data-nc]::after{width:27px;height:27px;top:2px;left:2px}
+.switch[data-nc].on::after{left:22px}
+
 /* ─── «Уменьшение движения» (HIG): без выездов, пружин и автоповторов ─── */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
@@ -910,3 +987,4 @@ html.medit #doc .line.ssh > .lbox[data-lsel]{visibility:visible;pointer-events:a
 
 .roband{flex-wrap:wrap;padding:10px 16px}
 .roband .btn{flex:1 1 100%;height:42px;justify-content:center}
+.nc-c.edit .nui-ci{min-height:55px;font-size:17px}

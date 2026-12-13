@@ -355,10 +355,10 @@ function feedHTML_(){
     html += card(e, !!(e.id && fresh.has(e.id))) });
   return html;
 }
-const TL = {q:'Вопрос', qa:'Отвечено', pr:'Рекорд', miss:'Пропуск', unclosed:'Не закрыли', prog:'Программа', fee:'Оплата', new:'Новый клиент', start:'Первые шаги', done:'Результат', pay:'Подписка'};
+const TL = {q:'Вопрос', qa:'Отвечено', pr:'Рекорд', miss:'Пропуск', unclosed:'Не закрыли', prog:'Программа', fee:'Оплата', new:'Новый клиент', start:'Первые шаги', done:'Результат', pay:'Подписка', dia:'Дневник'};
 /* метка типа: значок + слово на светлой подложке; цвет — смысл, единый по приложению */
-const TK = {q:'blue', qa:'blue', fee:'warn', pr:'acc', start:'acc', miss:'rm', unclosed:'rm', new:'ok', done:'ok', prog:'gray', pay:'gray'};
-const TI = {q:I.msg, qa:I.msg, fee:I.wallet, pr:I.trophy, start:I.star, miss:I.clock, unclosed:I.x, new:I.users, done:I.check, prog:I.cal, pay:I.wallet};
+const TK = {q:'blue', qa:'blue', fee:'warn', pr:'acc', start:'acc', miss:'rm', unclosed:'rm', new:'ok', done:'ok', prog:'gray', pay:'gray', dia:'acc'};
+const TI = {q:I.msg, qa:I.msg, fee:I.wallet, pr:I.trophy, start:I.star, miss:I.clock, unclosed:I.x, new:I.users, done:I.check, prog:I.cal, pay:I.wallet, dia:I.list};
 const tag = t => `<span class="tag ${TK[t] || 'gray'}">${(TI[t] || '').replace('<svg', '<svg aria-hidden="true"')}${TL[t]}</span>`;
 const urlp = (href, k) => { try{ return new URL(href, location.href).searchParams.get(k) }catch(_){ return null } };
 const plain = s => String(s || '').replace(/<[^>]+>/g, '');
@@ -409,6 +409,9 @@ function card(e, fresh){
       meta = x ? '«' + x.title + '»' : 'тренировка';
       body = `<p>${she ? 'Закрыла' : 'Закрыл'} тренировку${e.d === TODAY ? '' : ' за ' + fmtDay(e.d)}.</p>`;
       act = c ? lnk(`#/workout/${c.id}/${e.d}`, 'Посмотреть результат') : ''; break; }
+    /* дневник (nut.js → TNUT.events): итоги недели, заметка, норма клиента, предложение калорий */
+    case 'dia': meta = e.sub || 'дневник'; body = `<p>${plain(txt)}</p>`;
+      act = e.kind === 'kcal' ? btn(`data-act="c-tab" data-k="dia"`, 'Открыть дневник') : ''; break;
     case 'pay': meta = 'подписка на сервис'; body = `<p>${plain(txt)}</p>`; act = lnk('#/profile', 'Подписка'); break;
     default: meta = ''; body = `<p>${plain(txt)}</p>`;
   }
@@ -713,13 +716,14 @@ function sheetClFilter(){
 }
 /* Карточка клиента — набор данных как в кабинете (client.html): шапка (фото, имя, пол и возраст,
    статус), кнопки действий, общая информация (программа и следующая тренировка, группа, оплата,
-   активность, с нами с, связь, заметка тренера) и вкладки «Рекорды · Замеры · События». */
-const MEAS = [['w', 'Вес', 'кг'], ['waist', 'Талия', 'см'], ['chest', 'Грудь', 'см'], ['hips', 'Бёдра', 'см'], ['fat', 'Жир', '%']];
+   активность, с нами с, связь, заметка тренера) и вкладки «Дневник · Рекорды · Питание · Прогресс ·
+   События» (PRO-8; тестов нет — тест это рекорд). Дневник, питание и прогресс (замеры внутри) —
+   trainer/nut.js (window.TNUT). */
 const ageOf = born => { if(!born) return null; const b = new Date(born + 'T00:00:00'), t = new Date(TODAY + 'T00:00:00'); let a = t.getFullYear() - b.getFullYear(); if(t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--; return a };
 const dLong = iso => { const d = new Date(iso + 'T00:00:00'); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() };
 function scrClient(id){
   const c = client(id); if(!c) return scrClients();
-  const s = signal(c), G = groupOf(c.id), fs = feeState(c), tab = APP.cTab || 'pm';
+  const s = signal(c), G = groupOf(c.id), fs = feeState(c), tab = APP.cTab || (window.TNUT ? 'dia' : 'pm');
   const n = c.prog ? composedDays(c.prog) : 0, last = n ? dayDate(c.prog, n - 1) : null;
   let next = null; if(c.prog) for(let k = 0; k < 30; k++){ const d = addDays(TODAY, k), x = cliDay(c.id, d); if(x.blocks.length){ next = {d, x}; break } }
   const age = ageOf(c.born), sub = [c.sex === 'ж' ? 'Женщина' : c.sex ? 'Мужчина' : '', age != null ? age + ' ' + plural3(age, 'год', 'года', 'лет') : '', c.sport, c.level].filter(Boolean).join(' · ');
@@ -736,7 +740,7 @@ function scrClient(id){
     [I.plane, 'Telegram', c.tg || '—', c.tg ? 'https://t.me/' + c.tg.replace('@', '') : null]];
   const infoRow = ([ic, k, v, href, cls, attrs]) => { const inner = `<span class="ic">${ic}</span><span class="t"><s>${k}</s><b class="${cls || ''}">${h(v)}</b></span>${href || attrs ? I.chev : ''}`;
     return href ? `<a class="lrow ci" href="${href}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : attrs ? `<button class="lrow ci" ${attrs}>${inner}</button>` : `<div class="lrow ci">${inner}</div>` };
-  const tabs = [['pm', 'Рекорды'], ['meas', 'Замеры'], ['ev', 'События']];
+  const tabs = window.TNUT ? [['dia', 'Дневник'], ['pm', 'Рекорды'], ['food', 'Питание'], ['prog', 'Прогресс'], ['ev', 'События']] : [['pm', 'Рекорды'], ['ev', 'События']];
   return nav('Клиент', `<button class="nb" data-act="back" data-to="#/clients" aria-label="Назад">${I.back}</button>`)
     + `<main class="scr gapbg">
       <section class="sec" style="padding:0">
@@ -750,8 +754,8 @@ function scrClient(id){
       </section>
       <section class="sec" style="padding:0"><div class="cap">Общая информация</div>${info.map(infoRow).join('')}
         <div class="ci-note"><span>Заметка тренера · клиент не видит</span><textarea class="note" id="cnote" data-id="${c.id}" placeholder="Что важно помнить о клиенте">${h(c.note || '')}</textarea></div></section>
-      <section class="sec" style="padding:0"><div class="utabs" role="tablist">${tabs.map(([k, t]) => `<button class="${tab === k ? 'on' : ''}" role="tab" aria-selected="${tab === k}" data-act="c-tab" data-k="${k}">${t}</button>`).join('')}</div>
-        ${tab === 'pm' ? clientPM(c) : tab === 'meas' ? clientMeas(c) : clientEvents(c)}</section>
+      <section class="sec" style="padding:0"><div class="utabs scr-x" role="tablist">${tabs.map(([k, t]) => `<button class="${tab === k ? 'on' : ''}" role="tab" aria-selected="${tab === k}" data-act="c-tab" data-k="${k}">${t}</button>`).join('')}</div>
+        ${tab === 'pm' ? clientPM(c) : tab === 'ev' ? clientEvents(c) : window.TNUT ? window.TNUT.tab(c, tab) : clientPM(c)}</section>
     </main>` + tabbar('clients');
 }
 /* Рекорды: 1ПМ и 3ПМ по упражнениям, график выбранного, «Изменить» — шторка */
@@ -765,34 +769,14 @@ function clientPM(c){
         <span class="pmv"><b>${fmtNum(pm[k])} кг</b><s>${pm3[k] != null ? '3ПМ ' + fmtNum(pm3[k]) : '1ПМ'}</s></span></button>` }).join('')}
     <div class="sh-p" style="padding-top:12px"><button class="btn o" data-act="pm" data-id="${c.id}">Изменить рекорды</button></div>`;
 }
-/* Замеры: показатель чипами, график и даты со сдвигом */
-function clientMeas(c){
-  const rows = (c.meas || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const [k, name, unit] = MEAS.find(m => m[0] === APP.cMeas) || MEAS[0], ser = rows.filter(r => r[k] != null).map(r => [r.date, r[k]]);
-  const fmt = v => v == null ? '—' : (k === 'w' || k === 'fat') ? String(Math.round(v * 10) / 10).replace('.', ',') : String(Math.round(v));
-  const meta = [c.h ? 'Рост ' + c.h + ' см' : '', c.born ? 'Дата рождения ' + dLong(c.born) : ''].filter(Boolean).join(' · ');
-  return `<div class="chips">${MEAS.map(([kk, n]) => `<button class="chip${kk === k ? ' on' : ''}" data-act="c-meas" data-k="${kk}">${n}</button>`).join('')}</div>
-    <div class="cchart" style="padding-top:0">${ser.length > 1 ? lineChart(ser, unit) : '<p class="muted small" style="margin:4px 0">Мало замеров для графика</p>'}</div>
-    ${ser.length ? ser.slice().reverse().map(([d, v], i, a) => { const pv = a[i + 1] ? a[i + 1][1] : null, dl = pv == null ? 0 : Math.round((v - pv) * 10) / 10;
-      return `<div class="lrow"><span class="t"><b>${humanDate(d)}</b></span><span class="mv"><b>${fmt(v)} ${unit}</b>${dl ? `<s class="${dl < 0 ? 'dn' : 'up'}">${dl > 0 ? '+' : '−'}${String(Math.abs(dl)).replace('.', ',')}</s>` : ''}</span></div>` }).join('')
-      : `<p class="muted" style="margin:0;padding:8px 16px">Замеров «${name.toLowerCase()}» пока нет</p>`}
-    ${meta ? `<p class="muted small" style="margin:0;padding:10px 16px 0">${h(meta)}</p>` : ''}
-    <div class="sh-p" style="padding-top:12px"><button class="btn o" data-act="c-meas-add" data-id="${c.id}">${I.plus}Добавить замер</button></div>`;
-}
 /* События клиента — те же карточки, что на «Сегодня» */
 function clientEvents(c){
-  const list = feedEvents(c.id).filter(e => e.t !== 'prog');
+  const list = feedEvents(c.id).filter(e => e.t !== 'prog').concat(window.TNUT ? window.TNUT.events(c) : []).sort((a, b) => b.d.localeCompare(a.d));
   if(!list.length) return '<div class="empty"><b>Событий пока нет</b>Здесь появятся вопросы, результаты, рекорды и оплаты клиента</div>';
   let html = '', day = null;
   list.slice(0, 40).forEach(e => { if(e.d !== day){ day = e.d; html += `<div class="day">${dayWord(e.d)}</div>` } html += card(e, false) });
   return `<div class="cev">${html}</div>`;
 }
-function sheetMeasAdd(c){
-  const body = `<div class="sh-p pmf">${MEAS.map(([k, n, u]) => `<label class="pmr"><span>${n}</span><input inputmode="decimal" data-nm="${k}" placeholder="—" aria-label="${n}, ${u}" autocomplete="off"><i>${u}</i></label>`).join('')}
-    <p class="ed-note" style="margin-top:12px">Замер запишется сегодняшним днём. Можно заполнить не всё.</p></div>`;
-  sheet({id:'meas', title:'Новый замер', sub:c.n + ' · ' + humanDate(TODAY), body, foot:`<div class="sh-f"><button class="btn" data-act="c-meas-save" data-id="${c.id}">Записать</button></div>`});
-}
-
 /* Карточка группы: название и описание («Изменить» в шапке), календарь группы, участники —
    добавить, убрать (смахиванием или в режиме «Изменить» у списка), удалить группу.
    Операции — общие с кабинетом (groupAdd/groupRemove/groupUpdate/groupDelete, data.js). */
@@ -846,6 +830,8 @@ const confirmSheet = (id, title, sub, label, act, attrs) => sheet({id, title, su
 const MORE = [
   ['Базы', [['ex', I.ex, 'Упражнения', () => exLive().length], ['blocks', I.bases, 'Блоки', () => tplLive('блок').length],
     ['workouts', I.clip, 'Тренировки', () => tplLive('тренировка').length], ['programs', I.list, 'Программы', () => tplLive('программа').length]], 'tiles'],
+  /* Челленджи (CHL-1) — trainer/chl.js: один комплекс для всех клиентов с лидербордом */
+  ['Клиенты', [['chl', I.trophy, 'Челленджи', () => typeof CHL === 'undefined' ? '' : CHL.filter(c => chlStatus(c) === 'live').length || '']]],
   ['Аккаунт', [['profile', I.user, 'Профиль', () => ''], ['sub', I.card, 'Подписка', () => ''], ['notify', I.bell, 'Уведомления', () => ''], ['partner', I.gift, 'Партнёрская программа', () => '']]]];
 /* «Помощь» — карточка поддержки, та же, что над профилем в сайдбаре кабинета (19.11.2026):
    live-чата нет, вопросы — в Telegram-бота. Ссылка и аватар бота — SUPPORT_TG / SUPPORT_AV
@@ -920,7 +906,7 @@ function screen(r){
     case 'clients': return scrClients(r.args[0]);
     case 'client': return scrClient(r.args[0]);
     case 'group': return scrGroup(r.args[0]);
-    case 'more': if(!r.args[0]){ setTimeout(sheetMore, 60); return scrToday() } return acc(r.args[0]) ? acc(r.args[0])() : base(r.args[0]) ? window.TBASES.screen(r.args) : scrStub(r.args[0]);
+    case 'more': if(!r.args[0]){ setTimeout(sheetMore, 60); return scrToday() } return r.args[0] === 'chl' && window.TCHL ? window.TCHL.screen(r.args) : acc(r.args[0]) ? acc(r.args[0])() : base(r.args[0]) ? window.TBASES.screen(r.args) : scrStub(r.args[0]);
     case 'bases': return base('ex') ? window.TBASES.screen(['ex']) : scrStub('ex');
     case 'profile': return acc('profile') ? acc('profile')() : scrStub('profile');
     default: return scrToday();
@@ -1008,14 +994,8 @@ const ACT = {
   add: () => sheet({id:'add', title:'Добавить', body:`<button class="opt" data-act="invite">${I.share.replace('<svg', '<svg width="22" height="22"')}Пригласить клиента</button><a class="opt" href="../groups.html" target="_blank" rel="noopener">${I.users.replace('<svg', '<svg width="22" height="22"')}Новая группа</a>`}),
   invite: () => { if(NEWTR && !onbState().invited){ onbState().invited = true; saveState(); if(route().name === 'today') setTimeout(render, 300) } const msg = inviteMessage(); if(navigator.share){ navigator.share({text:msg}).catch(() => {}) } else { try{ navigator.clipboard.writeText(msg) }catch(_){} say('Сообщение со ссылкой скопировано') } closeSheet() },
   more: () => sheetMore(),
-  'c-tab': b => { APP.cTab = b.dataset.k; repaint() },
+  'c-tab': b => { APP.cTab = b.dataset.k; repaint(); const o = document.querySelector('.utabs .on'); if(o && o.scrollIntoView) o.scrollIntoView({block:'nearest', inline:'nearest'}) },
   'c-pm': b => { APP.cPm = b.dataset.k; repaint() },
-  'c-meas': b => { APP.cMeas = b.dataset.k; repaint() },
-  'c-meas-add': b => { const c = client(b.dataset.id); if(c) sheetMeasAdd(c) },
-  'c-meas-save': b => { const c = client(b.dataset.id); if(!c) return; const r = {date:TODAY};
-    document.querySelectorAll('[data-nm]').forEach(i => { const v = parseFloat(i.value.replace(',', '.')); if(isFinite(v) && v > 0) r[i.dataset.nm] = v });
-    if(Object.keys(r).length < 2){ say('Заполните хотя бы один показатель'); return }
-    (c.meas ||= []).push(r); if(r.w) c.w = r.w; closeSheet(); repaint(); say('Замер записан') },
   'g-info': b => { const G = grp(b.dataset.id); if(G) sheetGroupInfo(G) },
   'g-info-save': b => { const G = grp(b.dataset.id); if(!G) return; const n = document.getElementById('gN').value.trim(), a = document.getElementById('gA').value.trim();
     if(!n){ say('Укажите название'); return } groupUpdate(G, {n, about:a}); saveGroups(); closeSheet(); render(); say('Сохранено') },
@@ -1099,6 +1079,6 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet() 
 /* общее с редактором тренировки (editor.js — подключён следом): помощники и действия.
    Первая отрисовка — когда загружены все скрипты, иначе #/edit открылся бы без редактора. */
 window.TAPP = {I, h, sheet, closeSheet, say, ava, go, nav, nb, fmtDay, dayWord, dayInfo, first, APP, ACT, pick: sheetPick, swipeDown, whoT, dateT, sheetDate, tabbar, repaint, nextFree, dayLong: d => dayLong(d), eye: eyeBtn, cal: calBtn};
-const boot = () => { if(window.TED) Object.assign(ACT, window.TED.acts); if(window.TACC) Object.assign(ACT, window.TACC.acts); if(window.TBASES) Object.assign(ACT, window.TBASES.acts); render(); first_ = false };
+const boot = () => { if(window.TED) Object.assign(ACT, window.TED.acts); if(window.TACC) Object.assign(ACT, window.TACC.acts); if(window.TBASES) Object.assign(ACT, window.TBASES.acts); if(window.TCHL) Object.assign(ACT, window.TCHL.acts); if(window.TNUT) Object.assign(ACT, window.TNUT.acts); render(); first_ = false };
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

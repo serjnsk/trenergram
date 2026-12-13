@@ -1,0 +1,154 @@
+/* ═══ ЧЕЛЛЕНДЖИ — клиентское приложение (CH1–CH3) ═══
+   Токены — из app.css, тёмная тема подхватывается сама. Касание от 44 px. */
+
+/* статусы: смысл не только цветом — всегда со словом */
+[class^="chip-"]{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font:700 11.5px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;font-style:normal}
+.chip-live{background:var(--ok);color:#fff}
+.chip-soon{background:var(--acc);color:#fff}
+.chip-done{background:var(--c-fill2);color:var(--tx2)}
+html[data-theme="dark"] .chip-live{background:#1E7A4B}
+html[data-theme="dark"] .chip-soon{background:#C84300}
+
+/* CH1 — сегменты, карточки с обложкой, завершённые строками */
+.chl-seg{margin:4px 0 14px}
+.chs-seg.chl-seg button{flex:1 1 auto;padding:0 10px}
+.chl-gap{height:6px}
+.chl-seg button i{font-style:normal;font-weight:500;color:var(--tx3);font-variant-numeric:tabular-nums}
+.chl-none{margin:28px 16px;text-align:center;font:400 15px/1.45 var(--ui);color:var(--tx2)}
+.chl-list{display:flex;flex-direction:column;gap:14px}
+.chk{display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden;text-align:left}
+.chk:active{background:var(--c-hov)}
+.chk-top{position:relative;display:block}
+.chk-cv{display:block;aspect-ratio:16/9;background:var(--c-fill)}
+.chk-cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* заглушка, если тренер не поставил обложку: фирменный градиент, формат и кубок */
+.chk-cv.ph,.chd-cv.ph{background:var(--c-grad);color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.chk-cv.ph{padding:16px}
+.chk-cv.ph .i{width:34px;height:34px;margin-bottom:auto;opacity:.9}
+.chk-cv.ph b{font:900 26px/1.05 var(--c-head);text-transform:uppercase;letter-spacing:-.03em}
+.chk-when{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:13px;display:inline-flex;align-items:center;
+  background:rgba(20,16,12,.62);color:#fff;font:600 13px/1 var(--ui);font-style:normal;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chk-cv.ph + .chk-when{left:auto;right:12px}
+.chk-b{display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px}
+.chk-b > b{font:700 19px/1.25 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+.chk-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font:400 15px/1.35 var(--ui)}
+.chk-kv .k{color:var(--tx3)}
+.chk-kv .v{color:var(--ink);min-width:0}
+.chk-kv .v.me{font-weight:600;color:var(--acc-d)}
+.chk-kv .v.no{color:var(--tx3)}
+/* завершённые */
+.glist.chd{padding:0 12px}
+.chd-r{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 0;text-align:left;border-bottom:1px solid var(--c-line)}
+.chd-r:last-child{border-bottom:0}
+.chd-cv{flex:none;width:52px;height:52px;border-radius:8px;overflow:hidden;background:var(--c-fill)}
+.chd-cv img{display:block;width:100%;height:100%;object-fit:cover}
+.chd-cv.ph{align-items:center;justify-content:center}
+.chd-cv.ph .i{width:24px;height:24px}
+.chd-cv.ph b{display:none}
+.chd-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.chd-b b{font:600 16px/1.25 var(--ui);color:var(--ink)}
+.chd-b s{text-decoration:none;font:400 13px/1.3 var(--ui);color:var(--tx3)}
+.chd-b em{font:600 13px/1.3 var(--ui);font-style:normal;color:var(--acc-d)}
+.chd-r .chev{flex:none;width:18px;height:18px;color:var(--tx4)}
+
+/* CH2 — экран челленджа */
+.chs{padding-bottom:20px}
+.chs-st{display:flex;align-items:center;gap:8px;margin-top:4px;font:400 14px var(--ui);color:var(--tx2)}
+.chs .h1{margin-top:10px}
+.chs-d{margin:10px 0 0;font:400 16px/1.45 var(--ui);color:var(--ink)}
+.chs-m{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:400 14px var(--ui);color:var(--tx2)}
+.chs-m .i{width:16px;height:16px;color:var(--tx3)}
+.chs-m .sep{color:var(--tx4)}
+/* сегменты групп — как системный segmented control */
+.chs-seg{display:flex;gap:2px;margin-top:18px;padding:2px;border-radius:9px;background:var(--c-dis)}
+.chs-seg button{flex:1;min-width:0;min-height:36px;border-radius:7px;font:600 14px var(--ui);color:var(--tx1);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;position:relative}
+.chs-seg button::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}   /* зона 44 */
+.chs-seg button.on{background:var(--bg);box-shadow:0 1px 3px var(--c-sh2)}
+.chs-seg.in{margin:4px 0 0}
+.chs .gcap{display:flex;justify-content:space-between;gap:10px}
+.chs .gcap span{font-weight:400;letter-spacing:0;text-transform:none;font-size:13px;color:var(--tx3)}
+.chs-task .chs-tt{padding:12px 4px 0;font:600 16px/1.3 var(--ui);color:var(--ink)}
+.chs-task .seg:last-child{border-bottom:0}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* мои попытки */
+.chs-my .gr.my{min-height:56px}
+.mv{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mv b{font:700 16px/1.25 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink)}
+.mv s{text-decoration:none;font:400 13px/1.3 var(--ui);color:var(--tx3)}
+.chs-my .ib.sm{margin-right:-8px}
+
+/* лидерборд */
+.chs-frz{margin:-2px 4px 8px;font:400 13px/1.4 var(--ui);color:var(--tx3)}
+.chs-lb{padding:2px 12px}
+.lbr{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;border-bottom:1px solid var(--c-line)}
+.lbr:last-child{border-bottom:0}
+.lbr .pl{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--ui);color:var(--tx2);font-variant-numeric:tabular-nums}
+.lbr .pl.p1{background:#B8860B;color:#fff}
+.lbr .pl.p2{background:#7D8288;color:#fff}
+.lbr .pl.p3{background:#9A5B2E;color:#fff}
+.lbr .av{width:36px;height:36px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--c-fill2);font:700 13px var(--ui);color:var(--tx2)}
+.lbr .av img{width:100%;height:100%;object-fit:cover}
+.lbr .who{min-width:0;display:flex;flex-direction:column;gap:1px}
+.lbr .who b{font:600 15px/1.25 var(--ui);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr .who s{text-decoration:none;font:400 12.5px/1.3 var(--ui);color:var(--tx3)}
+.lbr .who em{font-style:normal;color:var(--warn)}
+html[data-theme="dark"] .lbr .who em{color:#E0B340}
+.lbr .res{font:700 16px/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.lbr.me{margin:0 -12px;padding:0 12px;background:var(--acc-p);border-bottom-color:transparent}
+.lbr.me .who b{color:var(--acc-d)}
+.lbr.pin{position:sticky;bottom:calc(var(--sa-b) + 76px);border-top:1px solid var(--c-line);box-shadow:0 -6px 14px -10px var(--c-sh2)}
+.lbe{padding:22px 8px;text-align:center;font:400 15px/1.45 var(--ui);color:var(--tx2)}
+
+/* CH3 — лист «Результат» */
+.chr .glist{margin-top:10px}
+.crt{flex:1;display:flex;align-items:center;gap:6px}
+.crt input{flex:none;width:52px;min-width:0;height:48px;border:0;outline:0;background:none;font:400 16px var(--ui);color:var(--ink);text-align:left}
+.crt i{font-style:normal;color:var(--tx3)}
+.chr .gr input{font-variant-numeric:tabular-nums}
+.chr-n{margin:6px 4px 0 !important;font-size:13px !important;line-height:1.45;color:var(--tx3) !important}
+
+/* таймер во весь экран — всегда тёмный, читается с 2–3 метров (TMR-4) */
+.chtm{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:#0E0D0C;color:#fff;
+  padding:calc(var(--sa-t) + 4px) var(--c-pad) calc(var(--sa-b) + 16px);animation:cl-fade .2s ease both}
+.chtm.out{opacity:0;transition:opacity .2s}
+.chtm .tmh{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.chtm .tmh b{font:600 15px var(--ui);color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.chtm .tmh .lnk{margin:0;color:#fff;padding:0 4px}
+.chtm .tmh span{width:60px}
+.chtm .tmc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.chtm .tmc s{text-decoration:none;font:700 15px/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.chtm .tmc.rest s{color:#4FC3F7}
+.chtm .tmc b{font:700 88px/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.chtm .tmc em{min-height:20px;font:400 16px var(--ui);font-style:normal;color:rgba(255,255,255,.7)}
+.chtm .tmc.pre b{font-size:120px;color:var(--acc)}
+.chtm .tmc.paused b{opacity:.45}
+.chtm .tmr{margin-top:22px;display:flex;align-items:center;gap:12px;min-height:64px;padding:0 26px;border-radius:32px;
+  background:rgba(255,255,255,.12);color:#fff;font:700 18px var(--ui);letter-spacing:.02em}
+.chtm .tmr i{font-style:normal;min-width:36px;height:36px;padding:0 8px;border-radius:18px;display:grid;place-items:center;background:var(--acc);font:700 17px var(--ui)}
+.chtm .tmb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chtm .tmb .btn.sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+@media (prefers-reduced-motion: reduce){ .chtm{animation:none} }
+
+/* стопка аватарок участников в карточке */
+.chk-ppl{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.chk-ppl .stack{display:flex}
+.chk-ppl .cp-av{--cp-s:26px;margin-left:-8px}
+.chk-ppl .cp-av:first-child{margin-left:0}
+.chk-ppl .cp-in{box-shadow:0 0 0 2px var(--bg)}
+/* лидерборд: пьедестал сверху, дальше строки с 4-го места */
+.chs-lb .cpod{margin:0 -12px;padding-left:12px;padding-right:12px;border-bottom:1px solid var(--c-line)}
+.chs-lb .cpod + .lbr{border-top:0}
+.chs-lb .cp-n{color:var(--ink)}
+.chs-lb .cp-v{color:var(--ink)}
+.lbr.last .who b{color:var(--ink)}
+/* CH2 — статус, даты и участники одной строкой под названием */
+.chs-m .chip-live,.chs-m .chip-soon,.chs-m .chip-done{margin-right:2px}
+/* две кнопки внизу */
+.chs-foot.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chs-foot .btn{gap:6px;height:48px;white-space:nowrap}
+.chs-foot.two .btn{padding:0 6px;font-size:13px;letter-spacing:.03em}
+.chs-foot .btn .i{width:16px;height:16px;flex:none}
+@media (max-width:380px){ .chs-foot.two .btn .i{display:none} }

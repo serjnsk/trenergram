@@ -181,7 +181,7 @@ function saveTpl(){
   let t;
   if(P.lvl === 'блок'){
     const b = ED.blocks[0]; if(!b || (!T0 && !blockHas(b) && !String(b.title || '').trim())) return 'none';
-    t = {...meta('блок'), folder: P.folder || TYPE_FOLDER[b.kind] || 'Разминки', ...blockRec(b)};
+    t = {...meta('блок'), folder: P.folder || TYPE_FOLDER[b.kind] || 'Разминки', ...(T0 && T0.inline ? {inline:true} : {}), ...(T0 && T0.chl ? {chl:T0.chl} : {}), ...blockRec(b)};
   } else {
     if(!T0 && !hasContent() && !ED.title.trim()) return 'none';
     const wid = nid;
@@ -197,6 +197,7 @@ function saveTpl(){
     t = {...meta('тренировка'), title: ED.title.trim() || 'Тренировка без названия', blocks:ids};
   }
   tplPut(t); P.t = P.saved = t; ED.had = true; mark();
+  if(t.chl && typeof chlSyncFmt === 'function') chlSyncFmt(t);    /* задание челленджа: настройка комплекса общая для всех групп (CHL-4) */
   return T0 ? 'tpl' : 'tplnew';
 }
 /* «Добавить клиенту» / «В тренировку» из базы (bases.js): выбранный день получает упражнение
@@ -229,13 +230,17 @@ function tplHead(){
   const isB = solo(), T0 = ED.tpl.t;
   return `<header class="nav"><div class="nav-in">
     <div class="nav-l">${backBtn()}</div>
-    <h1>${isB ? (T0 ? 'Блок' : 'Новый блок') : (T0 ? 'Тренировка' : 'Новая тренировка')}<small>шаблон в базе</small></h1>
+    <h1>${T0 && T0.chl ? 'Задание<small>челлендж</small>' : (isB ? (T0 ? 'Блок' : 'Новый блок') : (T0 ? 'Тренировка' : 'Новая тренировка')) + '<small>шаблон в базе</small>'}</h1>
     <div class="nav-r"></div></div></header>`;
 }
 /* выход — «‹»; с несохранёнными правками спросит (askLeave). Сохраняют кнопкой «Сохранить» внизу экрана */
 const backBtn = () => `<button class="nb" data-act="e-close" aria-label="Назад">${I.back}</button>`;
 function tplStatusHTML(){
   const rows = [];
+  if(ED.tpl.t && ED.tpl.t.chl){
+    rows.push(`<div class="lrow"><span class="ic">${I.trophy || I.bases}</span><span class="t"><b>Задание челленджа</b><s>Настройка комплекса общая для всех групп. Сохраняется кнопкой «Сохранить»</s></span></div>`);
+    return `<section class="ed-st">${rows.join('')}</section>`;
+  }
   if(solo()) rows.push(`<button class="lrow" data-act="e-tfolder"><span class="ic">${I.bases}</span><span class="t"><b>Папка</b><s>${h(ED.tpl.folder || TYPE_FOLDER[(ED.blocks[0] || {}).kind] || 'Разминки')}</s></span>${I.chev}</button>`);
   rows.push(`<div class="lrow"><span class="ic">${I.eyeoff || I.bases}</span><span class="t"><b>Шаблон — клиенты его не видят</b><s>Правка не меняет тренировки, где он уже стоит в календаре. Сохраняется кнопкой «Сохранить»</s></span></div>`);
   return `<section class="ed-st">${rows.join('')}</section>`;

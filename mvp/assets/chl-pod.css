@@ -1,0 +1,71 @@
+/* ═══ Лидерборд челленджа: пьедестал тройки, аватарки, анимации (вариант A, 13.12.2026)
+   Общий для клиента (client/app.html), кабинета (challenge.html) и приложения тренера.
+   Разметка — chlPodium / chlAva в assets/challenges.js. ═══ */
+
+/* аватарка: заглушка-силуэт на цветном круге, фото сверху */
+.cp-av{--cp-s:36px;position:relative;display:inline-block;flex:none;width:var(--cp-s);height:var(--cp-s);vertical-align:middle}
+.cp-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--cp-bg,#E9E5E0)}
+.cp-sil{position:absolute;inset:0;width:100%;height:100%;fill:rgba(60,40,20,.38)}
+.cp-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cp-av.me .cp-in{box-shadow:0 0 0 2.5px var(--acc,#FC5200)}
+.cp-av.free{display:grid;place-items:center;border-radius:50%;border:2px dashed currentColor;color:rgba(128,120,112,.55);font:700 18px/1 inherit;font-family:inherit}
+
+/* пьедестал: 2 · 1 · 3 */
+.cpod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;padding:30px 2px 0}
+.cp{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:default}
+button.cp{cursor:pointer}
+.cp-fig{position:relative;display:block;margin-bottom:6px}
+.cp1 .cp-av{--cp-s:64px}.cp2 .cp-av{--cp-s:52px}.cp3 .cp-av{--cp-s:48px}
+.cp1 .cp-in{box-shadow:0 0 0 3px #F2B92A}.cp2 .cp-in{box-shadow:0 0 0 3px #AEB4BB}.cp3 .cp-in{box-shadow:0 0 0 3px #C9804C}
+.cp.me .cp-in{box-shadow:0 0 0 3px var(--acc,#FC5200)}
+.cp-n{display:block;max-width:100%;font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp.me .cp-n{color:var(--acc-d,#C84300)}
+.cp-v{display:block;margin-top:1px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp1 .cp-v{font-size:17px}
+.cp-step{display:grid;place-items:center;align-self:stretch;margin-top:8px;border-radius:10px 10px 0 0}
+.cp-step i{font-style:normal;font-size:22px;font-weight:800;line-height:1}
+.cp1 .cp-step{height:64px;background:linear-gradient(180deg,#FCD766,#E5A41A);color:#6B4500}
+.cp2 .cp-step{height:46px;background:linear-gradient(180deg,#EEF0F3,#B9BFC6);color:#3E444B}
+.cp3 .cp-step{height:34px;background:linear-gradient(180deg,#F3C29B,#C9804C);color:#5A2E0F}
+.cp.free .cp-step{opacity:.35}
+.cp.free .cp-n{font-weight:400;opacity:.6}
+
+/* корона первого */
+.cp-crown{position:absolute;left:50%;top:-23px;width:32px;height:24px;z-index:2;transform:translateX(-50%);transform-origin:50% 100%;
+  animation:cp-crown 7s ease-in-out 1s infinite}
+.cp-crown svg{display:block;width:100%;height:100%}
+.cp1 .cp-av{animation:cp-fix 7s ease-in-out 1s infinite}
+/* медали 2 и 3 */
+.cp-medal{position:absolute;right:-7px;bottom:-8px;width:22px;height:29px;transform-origin:50% 0;z-index:2}
+.cp2 .cp-medal{animation:cp-swing 3.2s ease-in-out infinite}
+.cp2 .cp-av{animation:cp-peek 6s ease-in-out 2s infinite}
+.cp3 .cp-fig{animation:cp-hop 5s ease-in-out .6s infinite}
+.cp-drop{position:absolute;right:-2px;top:2px;width:7px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5DADEC;opacity:0;
+  animation:cp-drop 5s ease-out .6s infinite}
+
+/* последний: рыдает */
+.cp-av.sob{animation:cp-sobbing 2.8s ease-in-out infinite}
+.cp-sob{position:absolute;right:-8px;bottom:-7px;width:64%;height:64%;min-width:22px;min-height:22px;z-index:2;overflow:visible;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.cp-sob .dr{transform-box:fill-box;animation:cp-tear 1s ease-in infinite}
+.cp-sob .d2{animation-delay:.5s}
+.cp-sob .mo{transform-box:fill-box;transform-origin:50% 0;animation:cp-wail .7s ease-in-out infinite alternate}
+
+@keyframes cp-crown{
+  0%,52%{transform:translateX(-50%) rotate(0)}
+  58%{transform:translateX(-30%) translateY(4px) rotate(26deg)}     /* корона съехала набок */
+  70%{transform:translateX(-28%) translateY(5px) rotate(29deg)}     /* висит… */
+  75%{transform:translateX(-50%) translateY(-7px) rotate(-8deg)}    /* поправил */
+  80%{transform:translateX(-50%) translateY(0) rotate(3deg)}
+  85%,100%{transform:translateX(-50%) rotate(0)}}
+@keyframes cp-fix{0%,70%{transform:none}73%{transform:translateY(-4px) rotate(-7deg)}78%{transform:rotate(3deg)}83%,100%{transform:none}}
+@keyframes cp-swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes cp-peek{0%,30%{transform:none}37%,50%{transform:translateX(6px) rotate(11deg)}56%,100%{transform:none}}   /* косится на лидера */
+@keyframes cp-hop{0%,14%{transform:none}19%{transform:scale(1.08,.9)}28%{transform:translateY(-13px) scale(.95,1.06)}37%{transform:scale(1.07,.92)}43%,100%{transform:none}}
+@keyframes cp-drop{0%,25%{opacity:0;transform:translate(0,0)}29%{opacity:1}42%{opacity:0;transform:translate(11px,-9px) rotate(30deg)}100%{opacity:0}}
+@keyframes cp-sobbing{0%,62%{transform:none}66%{transform:translateX(-2px) rotate(-3deg)}70%{transform:translateX(2px) rotate(3deg)}74%{transform:translateX(-2px) rotate(-3deg)}78%{transform:translateX(2px) rotate(2deg)}82%,100%{transform:none}}
+@keyframes cp-tear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(15px);opacity:0}}
+@keyframes cp-wail{from{transform:scaleY(.75)}to{transform:scaleY(1.1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cp-crown,.cp-av,.cp-fig,.cp-medal,.cp-drop,.cp-av.sob,.cp-sob .dr,.cp-sob .mo{animation:none!important}
+  .cp-drop{display:none}}

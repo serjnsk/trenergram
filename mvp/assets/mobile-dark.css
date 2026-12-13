@@ -81,3 +81,18 @@ html .cav.grp,html .avrow .av-cam{background:#636366}                    /* зн
    как у меню iOS; выделенная строка — ещё на ступень светлее ─── */
 html .sug:not(.dsl):not(.clipick):not(.dpick):not(.dpk):not(.setup){--bg:#2C2C2E;--s1:#3A3A3C;background:var(--bg);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 0 .5px var(--line2);
   --rm:#FF6961}                                                              /* «Удалить блок»: #FF4245 на #2C2C2E — 4.1:1, #FF6961 — 4.9:1 */
+
+/* ─── карточка клиента: Дневник, Питание, Прогресс (nutrition-cab.css, 12.12.2026) ───
+   норма соблюдена / нарушена — тёмные подложки, текст — системные зелёный и красный:
+   #30D158 на #0F2E1C — 7.3:1, #FF6961 на #3B1514 — 5.7:1 (scripts/contrast.py); столбики графиков —
+   те же цвета, нейтральный — systemGray3 (тёмная); закреплённый столбец таблицы — цвета карточки */
+html:root{--nc-ok:#30D158;--nc-ok-a:#0F2E1C;--nc-ok-b:#30D158;--nc-bad:#FF6961;--nc-bad-a:#3B1514;--nc-bad-b:#FF4245;--nc-neu:#636366;--nc-sticky:var(--bg)}
+html .nc-tot{background:#242426}
+html .nc-c.fut{background:repeating-linear-gradient(135deg,transparent 0 6px,#2C2C2E 6px 7px)}
+html .nc-offer{border-color:var(--acc-p)}
+html .nc-offer.nc-quiet{border-color:var(--line)}
+html .nc-ph,html .nc-chm div,html .nc-cm,html .nc-need{background:#2C2C2E}
+html .nui-sil circle,html .nui-sil path{fill:#48484A}
+html .nui-sil .nui-sil-l{stroke:#2C2C2E}
+html .tchip.t-dia{background:var(--acc-a);color:var(--acc-d)}
+html .nc-lnk{color:var(--acc-d)}                                          /* ссылка «Питание за день» в шторке значения дня: #FF7A33 на #1C1C1E — 6.6:1 */

@@ -1,0 +1,70 @@
+/* ═══════════ ТРЕНЕРСКОЕ ПРИЛОЖЕНИЕ · ЧЕЛЛЕНДЖИ (chl.js) ═══════════
+   Цвета — переменные приложения, поэтому тёмная тема (dark.css) подхватывается сама.
+   Статус — текстом в плашке, не только цветом (HIG: смысл не держится на цвете). */
+.chp{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;flex:none}
+.chp.live{background:var(--ok-a);color:var(--ok)}
+.chp.soon{background:var(--acc-a);color:var(--acc-t)}
+.chp.draft{background:var(--s1);color:var(--tx2)}
+.chp.done{background:var(--s1);color:var(--tx2)}
+.lrow.chl-r{min-height:68px;padding:8px 12px 8px 16px;gap:12px}
+.lrow.chl-r .t b{overflow-wrap:anywhere;line-height:1.3}
+.lrow.chl-r .t s{line-height:1.35;margin-top:2px}
+.lrow.chl-r + .lrow.chl-r::before{left:84px}
+.chl-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--s1);color:var(--tx2)}
+.chl-ic svg{width:20px;height:20px}
+.chl-ic.live{background:var(--acc);color:#fff}
+.chl-ic.soon{background:var(--acc-a);color:var(--acc-t)}
+.chl-hero h2{margin:8px 0 0;font-size:24px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.chl-hero p{margin:8px 0 0;font-size:15px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.chl-st{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--tx2);flex-wrap:wrap}
+.chl-meta{margin-top:8px;font-size:13.5px;color:var(--tx2)}
+.chl-seg{padding:0 16px 8px}
+.chl-cap{display:flex;justify-content:space-between;gap:8px}
+.chl-cap .n{text-transform:none;letter-spacing:0;font-weight:500}
+.chl-task{padding:4px 16px 14px}
+.chl-task .tt{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.chl-task .fm{display:inline-flex;margin-top:6px;height:24px;align-items:center;padding:0 8px;border-radius:12px;background:var(--acc-a);color:var(--acc-t);font-size:13px;font-weight:600}
+.chl-task .rows{margin-top:8px}
+.chl-task .row{font-size:15px;line-height:1.4;padding:3px 0;overflow-wrap:anywhere}
+.chl-task .row em{font-style:normal;color:var(--acc-t);font-weight:600;margin-left:6px}
+.chl-task .row.sub{padding-left:14px}
+.chl-task .row.ss{font-size:13px;font-weight:600;color:var(--tx2);padding-top:8px}
+.lrow.chl-lb{min-height:60px;gap:10px;padding:6px 16px}
+.lrow.chl-lb + .lrow.chl-lb::before{left:16px}
+.chl-lb .pl{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;color:var(--tx2)}
+.chl-lb .pl.p1{background:#B8901C;color:#fff} .chl-lb .pl.p2{background:#7C8085;color:#fff} .chl-lb .pl.p3{background:#9A5B2E;color:#fff}
+.chl-lb .t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chl-lb .t s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chl-lb .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.chl-bar p{margin:0 0 8px;font-size:13px;color:var(--tx2);text-align:center}
+.chl-bar .btn:disabled{opacity:.45}
+.scr.with-bar:has(+ .chl-bar p){padding-bottom:calc(112px + var(--sab))}
+.chl-fr{display:flex;gap:12px}
+.chl-fr .field{flex:1;min-width:0}
+.chl-sh-note{margin:0;font-size:13px;color:var(--tx2);line-height:1.4}
+.cap0{font-size:13px;font-weight:600;color:var(--tx2);margin-bottom:8px}
+.bx-kv[data-f="desc"] .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
+/* «Задание и группы»: сегменты видны всегда, «+» — в их ряду (12.12.2026) */
+.chl-sub{margin:0;padding:0 16px 10px;font-size:14px;line-height:1.45;color:var(--tx2)}
+.chl-seg.with-add{display:flex;gap:8px;align-items:center}
+.chl-seg.with-add .seg{flex:1;min-width:0}
+.chl-gadd{flex:none;height:48px;min-width:48px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:600;color:var(--acc-t);box-shadow:inset 0 0 0 1.5px var(--acc);background:none}
+.chl-gadd svg{width:18px;height:18px}
+.chl-seg .seg button.on{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.chl-seg .seg button.on svg{width:15px;height:15px;flex:none;color:var(--tx3)}
+
+/* обложка (CHL-2): миниатюра в строке и превью в шторке; заглушка — фирменный градиент */
+.chl-th{width:56px;height:40px;border-radius:8px;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--s1)}
+.chl-th img,.chl-cvp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.chl-th.ph,.chl-cvp.ph{background:linear-gradient(150deg,#FF7A1F 0%,#FC5200 48%,#E24400 100%);color:#fff}
+.chl-th svg{width:20px;height:20px}
+.chl-th b{display:none}
+.lrow.chl-cvrow .chl-th{margin-left:auto}
+.chl-cvp{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--s1)}
+.chl-cvp.ph{display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.chl-cvp.ph svg{width:30px;height:30px}
+.chl-cvp.ph b{font:900 24px/1.05 var(--c-head, inherit);text-transform:uppercase;letter-spacing:-.03em}
+
+/* лидерборд: пьедестал тройки (assets/chl-pod.css) над строками */
+.sec .cpod{padding:34px 16px 0;background:var(--bg);border-bottom:.5px solid var(--line)}
+.lrow.chl-lb .cp-av{--cp-s:34px}

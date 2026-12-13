@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Замеры · Дневник · Тренерграм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme-01-strava.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+/* ═══ Замеры (CLI-D4, BOD-1, BOD-2) — отдельный экран до сборки «Дневника» ═══
+   Блок «Замеры» в «Дневнике» и шит «Как мерить». Фото — свои (Синдикат,
+   Nano Banana Pro), пунктир места замера рисуем поверх в цвете акцента. */
+html,body{height:auto;min-height:100%;background:#E9E5E0}
+.stand{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px 40px}
+.ctl{display:flex;gap:8px;align-items:center;font:500 14px var(--ui);color:var(--tx2)}
+.ctl .seg{display:flex;background:var(--c-dis);border-radius:8px;padding:2px}
+.ctl .seg button{height:32px;padding:0 14px;border-radius:6px;font:600 13.5px var(--ui);color:var(--tx2)}
+.ctl .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.phone{position:relative;width:360px;height:780px;border-radius:44px;overflow:hidden;background:var(--c-app);
+  box-shadow:0 0 0 10px #1c1a18,0 30px 60px -20px rgba(0,0,0,.45);--sa-t:44px;--sa-b:20px}
+.phone .dev{height:100%}
+
+/* шапка «Дневника» (CLI-N2) — здесь только аватар, дата и колокольчик */
+.dh{display:flex;align-items:center;gap:10px;padding:calc(var(--sa-t) + 4px) 10px 6px var(--c-pad)}
+.dh .av{width:36px;height:36px;font-size:13px}
+.dh .dt{flex:1;min-width:0}
+.dh .dt b{display:block;font:900 22px/1.1 var(--c-head);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
+.dh .dt span{font-size:14px;color:var(--tx3)}
+
+/* блок «Замеры» */
+.mb{margin:12px var(--c-pad) 24px}
+.mb-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.mb-h h2{margin:0;font:800 20px/1.2 var(--ui);letter-spacing:-.02em;color:var(--ink)}
+.mb-h span{font-size:13.5px;color:var(--tx3)}
+.mrow{display:flex;align-items:center;gap:2px;min-height:56px;padding:0 10px 0 14px;border-bottom:1px solid var(--c-line)}
+.mrow:last-child{border-bottom:0}
+.mrow .nm{flex:1;min-width:0;font:500 16px/1.25 var(--ui);color:var(--ink)}
+.mrow .nm small{display:block;font-size:13px;color:var(--tx3)}
+.mrow .hint{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--tx3)}
+.mrow .hint:active{background:var(--c-hov)}
+.mrow .hint .q{width:22px;height:22px;border-radius:50%;border:1.6px solid currentColor;display:grid;place-items:center;font:700 13px/1 var(--ui)}
+.mrow .fld{width:104px;height:44px;padding:0 10px;gap:6px;flex:none}
+.mrow .fld input{text-align:right;font-weight:600}
+.mrow .fld input::placeholder{color:var(--tx4);font-weight:400}
+.mrow.need .nm::after{content:" · для % жира";font-size:13px;font-weight:400;color:var(--tx3)}
+
+/* итог расчёта (BOD-2) */
+.res{margin-top:12px;padding:14px}
+.res .ttl{font:500 11.5px/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.res .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.res .nums b{display:block;font:900 24px/1.05 var(--c-head);color:var(--ink)}
+.res .nums span{display:block;margin-top:4px;font-size:13px;line-height:1.3;color:var(--tx3)}
+.res .src{margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--tx3)}
+.res .wait{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--tx2)}
+
+/* шит «Как мерить» */
+.mh{display:flex;align-items:flex-start;gap:8px}
+.mh div{flex:1}
+.mh em{display:block;font:700 11px/1.2 var(--ui);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-d);margin-bottom:4px}
+.mh .ib{margin:-6px -8px 0 0;color:var(--tx3)}
+.ph{position:relative;aspect-ratio:1.48;border-radius:var(--c-rad);overflow:hidden;background:var(--c-fill)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .halo{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:8;stroke-linecap:round;stroke-dasharray:12 9;vector-effect:non-scaling-stroke}
+.ph .ln{fill:none;stroke:var(--acc);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:12 9;vector-effect:non-scaling-stroke}
+.htx{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--tx2)}
+.htx b{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stand">
+  <div class="ctl">Пол клиента
+    <div class="seg" id="sex"><button data-s="m" class="on">Мужчина</button><button data-s="f">Женщина</button></div>
+  </div>
+  <div class="phone"><div class="dev"><div class="scr" id="scr"></div></div></div>
+</div>
+<script>
+/* Обхваты (BOD-1): порядок сверху вниз по телу. Кадр — фото спереди или
+   сзади; линия — в координатах исходника, высота кадра = 1000. */
+const ZONES = [
+  {k:'neck',      n:'Шея',     w:'Чуть ниже кадыка.', h:'Смотрите вперёд, плечи расслаблены. Лента ровно по кругу: прилегает, но не давит.'},
+  {k:'shoulders', n:'Плечи',   w:'По самой широкой линии — через верх плеч и лопатки.', h:'Руки опущены, плечи расслаблены, ленту не затягивайте.'},
+  {k:'chest',     n:'Грудь',   w:'По самой широкой части, обычно на уровне сосков.', h:'Лента горизонтально по кругу. Запишите значение на выдохе.'},
+  {k:'arm',       n:'Рука',    w:'По самой широкой части бицепса.', h:'Рука опущена и расслаблена. Меряйте всегда одну и ту же руку.'},
+  {k:'waist',     n:'Талия',   w:'Самое узкое место, чуть выше пупка.', h:'Живот не втягивайте. Запишите значение на выдохе.'},
+  {k:'belly',     n:'Живот',   w:'По пупку.', h:'Лента горизонтально, живот не втягивайте и не выпячивайте. Запишите на выдохе.'},
+  {k:'glutes',    n:'Ягодицы', w:'По самой широкой части ягодиц.', h:'Стопы вместе, лента горизонтально по кругу.'},
+  {k:'thigh',     n:'Бедро',   w:'Сразу под ягодичной складкой.', h:'Вес на обе ноги, мышцы расслаблены. Меряйте всегда одну и ту же ногу.'},
+];
+/* crop: x, y, ширина, высота кадра; line: x1, x2, y, прогиб */
+const GEO = {
+  m:{neck:[[180,85,311,210],[306,364,183,7]], shoulders:[[158,140,355,240],[206,462,226,10]], chest:[[158,140,355,240],[254,416,282,8]],
+     arm:[[90,200,296,200],[209,257,300,5]], waist:[[158,310,355,240],[253,420,405,8]], belly:[[158,310,355,240],[249,425,447,8]],
+     glutes:[[160,440,355,240],[244,432,565,9]], thigh:[[160,440,355,240],[247,324,618,6]]},
+  f:{neck:[[182,100,311,210],[318,357,198,6]], shoulders:[[160,150,355,240],[228,446,237,10]], chest:[[160,150,355,240],[262,413,300,8]],
+     arm:[[100,210,296,200],[224,263,310,5]], waist:[[160,320,355,240],[262,411,400,8]], belly:[[160,320,355,240],[256,415,450,8]],
+     glutes:[[160,430,355,240],[247,429,545,9]], thigh:[[160,430,355,240],[254,331,600,6]]},
+};
+/* Демо-клиенты: рост из профиля, вес сегодня из дневника, прошлый замер — серым в поле */
+const WHO = {
+  m:{name:'Дмитрий', av:'ДК', h:180, w:90.0, prev:{neck:40,shoulders:122,chest:104,arm:36,waist:88,belly:92,glutes:102,thigh:58}},
+  f:{name:'Анна', av:'АС', h:165, w:68.0, prev:{neck:33,shoulders:104,chest:92,arm:28,waist:72,belly:80,glutes:100,thigh:56}},
+};
+let sex = 'm'; const val = {m:{}, f:{}};
+
+const num = (v, d = 1) => v.toFixed(d).replace('.', ',').replace(/,0$/, '');
+const parse = s => { const x = parseFloat(String(s).replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
+
+/* BOD-2: формула ВМС США, обхваты и рост в см */
+function body() {
+  const p = WHO[sex], v = val[sex], nk = v.neck, wa = v.waist, gl = v.glutes;
+  if (!nk || !wa || (sex === 'f' && !gl)) return null;
+  const pct = sex === 'm'
+    ? 495 / (1.0324 - 0.19077 * Math.log10(wa - nk) + 0.15456 * Math.log10(p.h)) - 450
+    : 495 / (1.29579 - 0.35004 * Math.log10(wa + gl - nk) + 0.22100 * Math.log10(p.h)) - 450;
+  if (!isFinite(pct) || pct <= 2 || pct >= 70) return {bad:true};
+  const fat = p.w * pct / 100;
+  return {pct, fat, lean: p.w - fat};
+}
+
+function resHtml() {
+  const r = body(), p = WHO[sex];
+  const need = sex === 'm' ? 'шею и талию' : 'шею, талию и ягодицы';
+  if (!r) return `<div class="ttl">Состав тела</div><p class="wait">Внесите ${need} — посчитаем % жира.</p>`;
+  if (r.bad) return `<div class="ttl">Состав тела</div><p class="wait">Проверьте обхваты: с такими цифрами % жира не считается.</p>`;
+  return `<div class="ttl">Состав тела</div>
+    <div class="nums"><div><b>${num(r.pct)}%</b><span>жира</span></div><div><b>${num(r.fat)}</b><span>кг жира</span></div><div><b>${num(r.lean)}</b><span>кг без жира</span></div></div>
+    <p class="src">Рост ${p.h} см — из профиля, вес ${num(p.w)} кг — из дневника за сегодня.</p>`;
+}
+
+function render() {
+  const p = WHO[sex], v = val[sex], need = sex === 'm' ? ['neck','waist'] : ['neck','waist','glutes'];
+  document.getElementById('scr').innerHTML = `
+  <header class="dh"><span class="av" aria-label="Профиль">${p.av}</span>
+    <div class="dt"><b>Дневник</b><span>Сегодня, 12 декабря</span></div>
+    <button class="ib" aria-label="Лента событий"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+  </header>
+  <section class="mb">
+    <div class="mb-h"><h2>Замеры</h2><span>Меряйте утром, до еды</span></div>
+    <div class="card">${ZONES.map(z => `
+      <div class="mrow${need.includes(z.k) ? ' need' : ''}">
+        <span class="nm">${z.n}</span>
+        <button class="hint" data-hint="${z.k}" aria-label="Как мерить: ${z.n.toLowerCase()}"><span class="q">?</span></button>
+        <label class="fld"><input inputmode="decimal" data-k="${z.k}" value="${v[z.k] ? num(v[z.k]) : ''}" placeholder="${num(p.prev[z.k])}" aria-label="${z.n}, см"><span class="unit">см</span></label>
+      </div>`).join('')}
+    </div>
+    <div class="card res" id="res">${resHtml()}</div>
+  </section>`;
+}
+
+function openHint(k) {
+  const z = ZONES.find(x => x.k === k), [[x0, y0, w, h], [x1, x2, y, dip]] = GEO[sex][k], xm = (x1 + x2) / 2;
+  const d = `M${x1} ${y} Q${xm} ${y + 2 * dip} ${x2} ${y}`;
+  const w8 = document.createElement('div'); w8.className = 'shw';
+  w8.innerHTML = `<div class="shbg"></div>
+    <div class="sheet" role="dialog" aria-label="Как мерить: ${z.n.toLowerCase()}">
+      <i class="grab"></i>
+      <div class="mh"><div><em>Как мерить</em><h2>${z.n}</h2></div>
+        <button class="ib" data-close aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="ph"><img src="assets/measure/${sex}-${k}.webp" alt="">
+        <svg viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="halo" d="${d}"/><path class="ln" d="${d}"/></svg></div>
+      <p class="htx"><b>${z.w}</b> ${z.h}</p>
+      <div class="acts"><button class="btn pri" data-close>Понятно</button></div>
+    </div>`;
+  const close = () => { w8.classList.add('out'); setTimeout(() => w8.remove(), 200); };
+  w8.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.classList.contains('shbg')) close(); });
+  document.querySelector('.phone .dev').append(w8);
+}
+
+document.addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  val[sex][k] = parse(e.target.value);
+  document.getElementById('res').innerHTML = resHtml();
+});
+document.addEventListener('click', e => {
+  const h = e.target.closest('[data-hint]'); if (h) return openHint(h.dataset.hint);
+  const s = e.target.closest('[data-s]'); if (s) { sex = s.dataset.s;
+    document.querySelectorAll('#sex button').forEach(b => b.classList.toggle('on', b === s)); render(); }
+});
+render();
+/* ?sex=f&hint=neck — открыть сразу нужное (для проверки и ссылок) */
+const q = new URLSearchParams(location.search);
+if (q.get('sex') === 'f') document.querySelector('[data-s="f"]').click();
+if (q.get('hint')) openHint(q.get('hint'));
+</script>
+</body>
+</html>

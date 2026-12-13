@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Тренерское приложение с «Экрана Домой»: иконка, название, запуск во весь экран -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Тренер">
+<title>Челленджи · Тренерграм</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base-trainer.css">
+<link rel="stylesheet" href="assets/theme-01-strava.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/chl.css">
+<link rel="stylesheet" href="assets/mobile.css">
+<script src="assets/mobile.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="nav" id="nav"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+      <div class="cons one">
+        <main><section class="pane" id="page"></section></main>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ov"></div>
+<script src="assets/exdb.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/challenges.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/dd.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+/* ═══════════ ЧЕЛЛЕНДЖИ (CHL-1) ═══════════
+   Список челленджей тренера по статусам: Активные · Скоро · Черновики ·
+   Завершённые. Строка ведёт на страницу челленджа, «Создать» — новый черновик. */
+const ST_TABS = [['live', 'Активные'], ['soon', 'Скоро'], ['draft', 'Черновики'], ['done', 'Завершённые']];
+const V = {tab: new URLSearchParams(location.search).get('tab') || ''};
+const cntOf = st => CHL.filter(c => chlStatus(c) === st).length;
+if(!ST_TABS.some(([k]) => k === V.tab)) V.tab = (ST_TABS.find(([k]) => cntOf(k)) || ST_TABS[0])[0];
+const pplOf = ch => { const p = chlPeople(ch);
+  return p.length ? `<div class="chl-ppl"><span class="stack">${p.slice(0, 5).map(cid => { const c = client(cid); return c ? avaHTML(c).replace('<span class="ava">', `<span class="ava" title="${esc(c.n)}">`) : '' }).join('')}</span><s>${p.length}</s></div>`
+    : `<span class="sub">${['draft', 'soon'].includes(chlStatus(ch)) ? '—' : 'пока никого'}</span>` };
+const ST_CHIP = {live:'ok', soon:'acc', draft:'ghost', done:'ghost'};
+function render(){
+  const list = chlSorted(CHL.filter(c => chlStatus(c) === V.tab));
+  const cols = [
+    {k:'title', n:'Челлендж', sort:byStr('title'), cell:ch => `<div class="cellname">${(s => s ? `<span class="chl-th"><img src="${esc(s)}" alt=""></span>` : `<span class="chl-th ph">${ICON.cup}</span>`)(chlCoverSrc(ch, ''))}<div style="min-width:0"><div class="n">${esc(ch.title || 'Без названия')}</div><div class="s chl-desc">${esc(ch.desc || 'без описания')}</div></div></div>`},
+    {k:'end', n:'Даты', w:'230px', sort:byStr('end'), cell:ch => `<div>${esc(chlRange(ch))}</div><div class="sub">${esc(chlLeft(ch))}</div>`},
+    {k:'g', n:'Группы', w:'210px', cell:ch => ch.groups.length > 1 ? `<div class="chl-gl">${ch.groups.map(g => `<span>${esc(g.n || 'без названия')}</span>`).join('')}</div>` : '<span class="sub">одна на всех</span>'},
+    {k:'p', n:'Участники', w:'190px', sort:byNum(ch => chlPeople(ch).length), cell:pplOf},
+    {k:'s', n:'Статус', w:'120px', cell:ch => `<span class="chip ${ST_CHIP[chlStatus(ch)]}">${CHL_ST[chlStatus(ch)]}</span>`},
+  ];
+  const EMPTY = {live:['Сейчас ничего не идёт', 'Опубликованный челлендж появится здесь в день старта.'],
+    soon:['Запланированных нет', 'Опубликуйте челлендж с датой старта в будущем — клиенты увидят его заранее.'],
+    draft:['Черновиков нет', 'Новый челлендж сохраняется черновиком: клиенты не видят его, пока вы не опубликуете.'],
+    done:['Завершённых пока нет', 'Когда челлендж закончится, лидерборд замрёт и останется здесь.']}[V.tab];
+  $('#page').innerHTML = paneHead('Челленджи', CHL.length, `
+      <div class="chl-seg" role="tablist">${ST_TABS.map(([k, n]) => `<button role="tab" aria-selected="${k === V.tab}" class="${k === V.tab ? 'on' : ''}" data-tab="${k}">${n}${cntOf(k) ? `<i>${cntOf(k)}</i>` : ''}</button>`).join('')}</div>
+      <span class="sp"></span>
+      <a class="btn" href="challenge.html?create=1">${ICON.plus} Создать челлендж</a>`)
+    + (!CHL.length ? `<div class="empty"><div class="t">Челленджей пока нет</div><div class="d">Один комплекс для всех ваших клиентов с общим лидербордом. Создайте первый — например, «Fran» на время с группами RX и Scaled.</div></div>`
+      : list.length ? dataTable('chl', cols, list) : `<div class="empty"><div class="t">${EMPTY[0]}</div><div class="d">${EMPTY[1]}</div></div>`);
+  bindTable('chl', render, id => location.href = 'challenge.html?id=' + id);
+  $$('[data-tab]').forEach(b => b.onclick = () => { V.tab = b.dataset.tab; history.replaceState(null, '', '?tab=' + V.tab); render() });
+}
+render();
+initShell({page:'challenges.html'});
+</script>
+</body>
+</html>

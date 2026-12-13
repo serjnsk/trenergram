@@ -30,6 +30,7 @@
     if(tpl === 'new') return go(q.get('lvl') === 'block' ? '#/more/blocks' : '#/more/workouts');
     return document.addEventListener('DOMContentLoaded', () => {
       const t = typeof tplById === 'function' ? tplById(tpl) : null;
+      if(t && t.chl) return go('#/more/chl/' + t.chl);     /* задание челленджа — экран челленджа в приложении */
       go('#/more/' + (t && t.lvl === 'блок' ? 'blocks' : 'workouts') + (t ? '/' + tpl : ''));
     });
   }
@@ -47,6 +48,8 @@
     'workouts.html': '#/more/workouts',
     'programs.html': '#/more/programs',
     'program.html': id ? '#/more/programs/' + id : '#/more/programs',
+    'challenges.html': '#/more/chl',
+    'challenge.html': id ? '#/more/chl/' + id : q.get('create') ? '#/more/chl/new' : '#/more/chl',
     'profile.html': location.hash === '#billing' ? '#/more/sub' : location.hash === '#partner' ? '#/more/partner' : '#/profile'
   };
   if(MAP[file]) go(MAP[file]);

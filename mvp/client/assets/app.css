@@ -328,7 +328,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .goal.on i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc)}
 
 /* таб-бар */
-.tabs{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);
+.tabs{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);
   padding:4px 0 calc(var(--sa-b) + 4px);border-top:1px solid var(--line);
   background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;
@@ -626,7 +626,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .ptr div > span{display:block;font-size:14px;color:var(--tx2)}
 /* Табы — сегменты, липнут под системной строкой */
 .ptabs{position:sticky;top:var(--sa-t);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:6px;padding:3px;
-  border-radius:9px;background:var(--c-dis)}
+  border-radius:9px;background:linear-gradient(var(--c-dis),var(--c-dis)),var(--c-app);
+}
+/* прилипли (класс ставит nut.js) — сплошная полоса фона вокруг и над табами, контент не просвечивает */
+.ptabs.stuck{box-shadow:0 0 0 8px var(--c-app)}
+.ptabs.stuck::before{content:'';position:absolute;left:-8px;right:-8px;bottom:100%;height:calc(var(--sa-t) + 8px);background:var(--c-app);pointer-events:none}
 .ptabs button{min-height:38px;border-radius:7px;font:600 15px var(--ui);color:var(--tx2)}
 .ptabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px var(--c-sh2)}
 .ptab{display:flex;flex-direction:column;gap:12px}

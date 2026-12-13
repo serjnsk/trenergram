@@ -182,6 +182,17 @@ def mark_svg(bg, fg, rx=22.5, tight=False):
             f'<path fill="{fg}" d="{MARK_T}"/><path fill="{fg}" d="{MARK_M}"/></svg>\n')
 
 
+def support_avatar_svg(bg, bubble, fg):
+    """Аватар поддержки: знак ТМ в пузыре чата. Квадрат без скругления, как аватар соцсетей.
+    Плашка 62×40 со скруглением 22,5 % высоты; хвост — вертикальная грань и срез 45°, как у ножки Т.
+    Пузырь опущен на 3 единицы ниже центра: хвост тянет вниз, так композиция ровнее в круге."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Тренерграм — поддержка">'
+            f'<rect width="100" height="100" fill="{bg}"/>'
+            f'<g fill="{bubble}"><rect x="19" y="26" width="62" height="40" rx="9"/><path d="M28 59V78L47 59Z"/></g>'
+            f'<g transform="translate(50 46) scale(0.6) translate(-51 -52)" fill="{fg}">'
+            f'<path d="{MARK_T}"/><path d="{MARK_M}"/></g></svg>\n')
+
+
 # ───────────── PNG через Chrome ─────────────
 def render_png(svg_path, png_path, w, h):
     html = (f'<!doctype html><html><head><style>html,body{{margin:0;background:transparent}}'
@@ -213,6 +224,7 @@ def main():
         'trenergram-mark':             mark_svg(ORANGE, WHITE),
         'trenergram-mark-dark':        mark_svg(INK, ORANGE),
         'trenergram-avatar':           mark_svg(ORANGE, WHITE, rx=0),
+        'trenergram-avatar-support':   support_avatar_svg(ORANGE, WHITE, ORANGE),
         'trenergram-mark-letters':     mark_svg(None, ORANGE, tight=True),
         'trenergram-mark-letters-white': mark_svg(None, WHITE, tight=True),
     }

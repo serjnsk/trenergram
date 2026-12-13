@@ -198,12 +198,8 @@ const clBlockEx = b => {
 };
 
 /* ── общие куски ── */
-const clTabs = on => { const n = on === 'feed' ? 0 : clEvents().filter(e => !clS.read[e.k]).length;
-  return `<nav class="tabs">
-  <button class="${on === 'home' ? 'on' : ''}" data-go="home">${clI('home')}<span>Главная</span></button>
-  <button class="${on === 'feed' ? 'on' : ''}" data-go="feed"><i class="tbi">${clI('bell')}${n ? `<b class="badge">${n}</b>` : ''}</i><span>Лента</span></button>
-  <button class="${on === 'profile' ? 'on' : ''}" data-go="profile">${clI('user')}<span>Профиль</span></button>
-</nav>`; };
+/* Таб-бар — CLI-8: Дневник · Челленджи · Таймер · Прогресс и круглая «+» (assets/nut.js) */
+const clTabs = on => nTabs(on);
 const clDots = (n, at) => `<div class="dots">${Array.from({ length: n }, (_, i) => `<i class="${i === at ? 'on' : ''}"></i>`).join('')}</div>`;
 const clHead = (title, sub) => `<h1 class="h1">${clEsc(title)}</h1><i class="tbar"></i>${sub ? `<p class="hsub">${clEsc(sub)}</p>` : ''}`;
 const clPhoneFmt = d => { d = d.slice(0, 10); return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 8), d.slice(8, 10)].filter(Boolean)
@@ -591,7 +587,7 @@ const CL_UI_MOUNT = {
            и «Курс молодого бойца», если это был последний шаг */
         const s1 = clStreak(); clAchFirst(); clStreakLostCheck();
         if (s1 > s0) clQueue(() => clStreakShow(s0, s1)); else clToast('Тренировка завершена');
-        clGo('home'); }
+        clGo('diary'); }
     });
     /* Пока не отправлено — черновик; кнопка «Отправить» активна, когда есть текст */
     scr.addEventListener('input', e => {
@@ -633,8 +629,9 @@ function clFirstSteps() {
   const st = [];
   if (clP.platform === 'web') st.push(['Добавить иконку на экран', clP.where === 'pwa', 'Как?', '@howto']);
   st.push(
-    ['Внести рекорды', Object.values(clS.pmh).some(a => a && a.length), 'Внести', 'profile', 'pr'],
-    ['Внести замеры', clS.meas.length > 0, 'Внести', 'profile', 'meas'],
+    /* рекорды теперь в «Прогрессе», замеры — в «Дневнике» (CLI-13) */
+    ['Внести рекорды', Object.values(clS.pmh).some(a => a && a.length), 'Внести', 'progress', 'pr'],
+    ['Внести замеры', clS.meas.length > 0 || !!clS.measIn, 'Внести', 'diary', 'meas'],
     ['Поставить фото профиля', !!clS.photo, 'Поставить', 'profile', 'pr'],
     ['Выполнить первую тренировку', Object.keys(clS.dayDone).length > 0, 'Начать', 'workout']);
   return st;
@@ -1411,7 +1408,9 @@ function clEvents() {
      [1, 'Оплата не внесена', 'Новые тренировки откроются, когда тренер отметит оплату' + (f.feeAmt ? ' · ' + rubs(f.feeAmt) : '')]]
       .forEach(([k, title, text]) => { const d = addDays(f.paidUntil, k); if (d <= TODAY) ev.push({ k: 'fee@' + d, t: 'fee', d, go: 'profile', title, text }); });
   }
-  const ord = { fee: 0, msg: 1, reply: 2, pr: 3, plan: 4 };
+  /* Новый челлендж тренера (CHL-13) — client/assets/chl.js */
+  if (typeof clChlEvents === 'function') ev.push(...clChlEvents());
+  const ord = { fee: 0, msg: 1, reply: 2, chl: 3, pr: 4, plan: 5 };
   return ev.sort((a, b) => b.d.localeCompare(a.d) || ord[a.t] - ord[b.t]);
 }
 const clDayLabel = d => (d === TODAY ? 'Сегодня · ' : d === addDays(TODAY, -1) ? 'Вчера · ' : '') + D(d).getDate() + ' ' + MONTHS[D(d).getMonth()];
@@ -1429,7 +1428,7 @@ CL_UI.feed = () => {
     </button>`;
   });
   if (day) html += '</div>';
-  return `<header class="hhead"><div class="wmk">Лента</div></header>
+  return `<header class="top"><button class="ib" data-back aria-label="Назад">${CL_ICON.back}</button><div class="t">Лента</div><span class="ib ghost"></span></header>
     <div class="pg feed">${html || '<div class="card empty">' + clI('bell') + '<b>Тихо</b><span>Новых событий нет</span></div>'}</div>
     ${clTabs('feed')}`;
 };
@@ -1439,7 +1438,8 @@ CL_UI_MOUNT.feed = scr => {
     const b = e.target.closest('[data-ev]'); if (!b) return;
     const x = ev.find(v => v.k === b.dataset.ev); if (!x) return;
     if (x.date) clDate = x.date;
-    clGo(x.go);
+    if (x.chl) clChl = x.chl;
+    clGo(x.go, x.v);
   });
   /* Открыл ленту — всё прочитано: точки уйдут при следующем входе */
   ev.forEach(x => { clS.read[x.k] = true; }); clSave();
@@ -1554,7 +1554,7 @@ CL_UI.profile = (sc, v) => {
   const w = [...clMeasAll()].reverse().find(r => r.w != null);
   const ini = ((p.first || '')[0] || '') + ((p.last || '')[0] || '');
   const f = (k, val) => `<div class="pf"><s>${k}</s><b>${clEsc(val || '—')}</b></div>`;
-  return `<header class="hhead"><div class="wmk">Профиль</div><button class="ib hgear" data-go="settings" aria-label="Настройки">${clI('gear')}</button></header>
+  return `<header class="top"><button class="ib" data-back aria-label="Назад">${CL_ICON.back}</button><div class="t">Учётная запись</div><button class="ib" data-go="settings" aria-label="Настройки">${clI('gear')}</button></header>
   <div class="pg prof">
     <section class="card pcard">
       <div class="pid"><button class="pav ph" data-photo aria-label="Сменить фото">${clS.photo ? `<img src="${clS.photo}" alt="">` : clEsc(ini.toUpperCase())}<i>${clI('camera')}</i></button>
@@ -1567,10 +1567,8 @@ CL_UI.profile = (sc, v) => {
     <section class="card ptr"><span class="pav sm">${clTrAva()}</span><div><s>Тренер</s><b>${clEsc(TRAINER.n)}</b><span>${TRAINER.city ? clEsc(TRAINER.city) + ' · ' : ''}с ${clFullDate(c.since)}</span></div></section>
     ${clAchShelf()}
     ${clFeeCard()}
-    <nav class="ptabs" role="tablist"><button role="tab" class="${tab === 'pr' ? 'on' : ''}" data-ptab="pr">Рекорды</button><button role="tab" class="${tab === 'meas' ? 'on' : ''}" data-ptab="meas">Замеры</button></nav>
-    <div class="ptab">${tab === 'pr' ? clPrTab() : clMeasTab()}</div>
-  </div>
-  ${clTabs('profile')}`;
+    <p class="pnote">Рекорды — в «Прогрессе», замеры — в «Дневнике» (BOD-5).</p>
+  </div>`;
 };
 
 /* Лист снизу с формой: строки glist, «Сохранить» активна, когда форма годится */
@@ -1598,14 +1596,14 @@ function clToast(t) {
 function clProfTab(scr, v) { clProfOn = v === 'meas' ? 'meas' : 'pr'; clRepaint(scr, 'profile'); }
 CL_UI_MOUNT.profile = scr => {
   /* Рекорд или замер внесён раньше, а значка ещё нет — финал при входе в профиль */
-  if (clAchFirst()) clRepaint(scr, 'profile');
+  if (clAchFirst()) clRepaint(scr, scr.dataset.id || 'profile');
   scr.addEventListener('change', e => {
     /* Фото — сразу по выбору файла: уменьшаем до 320 px и храним на устройстве */
     if (e.target.id === 'photo-in' && e.target.files[0]) {
       const img = new Image(), url = URL.createObjectURL(e.target.files[0]);
       img.onload = () => { const n = 320, c = document.createElement('canvas'), m = Math.min(img.width, img.height);
         c.width = c.height = n; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, n, n);
-        URL.revokeObjectURL(url); clS.photo = c.toDataURL('image/jpeg', .85); clSave(); clRepaint(scr, 'profile'); clToast('Фото обновлено'); };
+        URL.revokeObjectURL(url); clS.photo = c.toDataURL('image/jpeg', .85); clSave(); clRepaint(scr, scr.dataset.id || 'profile'); clToast('Фото обновлено'); };
       img.src = url;
     }
   });
@@ -1618,10 +1616,10 @@ CL_UI_MOUNT.profile = scr => {
       if (n) clStreakShow(n, n); else clToast('Завершите тренировку — начнётся серия. Пропущенная тренировка обнуляет её'); return; }
     /* Раскрытие строки: выше свернулся другой график — строку держим там же, где по ней тапнули */
     const pr = e.target.closest('[data-pm]'); if (pr) { const k = pr.dataset.pm, y = pr.getBoundingClientRect().top;
-      clPmSel = clPmSel === k ? '' : k; clRepaint(scr, 'profile');
+      clPmSel = clPmSel === k ? '' : k; clRepaint(scr, scr.dataset.id || 'profile');
       const nr = scr.querySelector(`[data-pm="${k}"]`); if (nr) scr.scrollTop += nr.getBoundingClientRect().top - y; return; }
     if (e.target.closest('[data-photo]')) { scr.querySelector('#photo-in').click(); return; }
-    const ms = e.target.closest('[data-meas]'); if (ms) { clMeasSel = ms.dataset.meas; clRepaint(scr, 'profile'); return; }
+    const ms = e.target.closest('[data-meas]'); if (ms) { clMeasSel = ms.dataset.meas; clRepaint(scr, scr.dataset.id || 'profile'); return; }
     if (e.target.closest('[data-addpm]')) {
       /* Упражнения с весом: уже с рекордом — сверху, остальные — по алфавиту */
       const pm = pmOf(CL_ME), seen = new Set(Object.keys(pm)), more = [];
@@ -1635,7 +1633,7 @@ CL_UI_MOUNT.profile = scr => {
         w => clVal(w, 'n-1') != null,
         w => { const k = w.querySelector('#n-ex').value, v1 = clVal(w, 'n-1'), v3 = clVal(w, 'n-3');
           pm[k] = v1; (clS.pmh[k] ||= []).push([TODAY, v1]); if (v3 != null) clPm3()[k] = v3;
-          saveState(); clSave(); clPmSel = k; const ach = clAchFirst(); clRepaint(scr, 'profile');
+          saveState(); clSave(); clPmSel = k; const ach = clAchFirst(); clRepaint(scr, scr.dataset.id || 'profile');
           if (!ach) clToast('Рекорд сохранён — веса в тренировках пересчитаны'); });
       return;
     }
@@ -1648,7 +1646,7 @@ CL_UI_MOUNT.profile = scr => {
         w => { const r = { date: w.querySelector('#m-d').value }; CL_MEAS.forEach(([k]) => { const v = clVal(w, 'm-' + k); if (v != null) r[k] = v; });
           const same = clS.meas.find(x => x.date === r.date); if (same) Object.assign(same, r); else clS.meas.push(r);
           if (r[clMeasSel] == null) clMeasSel = CL_MEAS.find(([k]) => r[k] != null)[0];
-          clSave(); const ach = clAchFirst(); clRepaint(scr, 'profile'); if (!ach) clToast('Замер сохранён'); });
+          clSave(); const ach = clAchFirst(); clRepaint(scr, scr.dataset.id || 'profile'); if (!ach) clToast('Замер сохранён'); });
       return;
     }
     if (e.target.closest('[data-pedit]')) {
@@ -1666,7 +1664,7 @@ CL_UI_MOUNT.profile = scr => {
         w => !!w.querySelector('#e-first').value.trim() && !!w.querySelector('#e-last').value.trim(),
         w => { const q = id => w.querySelector('#' + id).value.trim();
           Object.assign(clS.prof, { last: q('e-last'), first: q('e-first'), sex: w.querySelector('[data-sx].on').dataset.sx, born: q('e-born'), h: q('e-h'), level: q('e-lvl') });
-          clS.goal = q('e-goal'); clS.goal2 = q('e-goal2'); clSave(); clRepaint(scr, 'profile'); clToast('Данные сохранены'); });
+          clS.goal = q('e-goal'); clS.goal2 = q('e-goal2'); clSave(); clRepaint(scr, scr.dataset.id || 'profile'); clToast('Данные сохранены'); });
       w.addEventListener('click', e2 => { const b = e2.target.closest('[data-sx]'); if (!b) return; w.querySelectorAll('[data-sx]').forEach(x => x.classList.toggle('on', x === b)); });
     }
   });
