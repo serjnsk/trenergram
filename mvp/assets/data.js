@@ -1613,6 +1613,8 @@ const grpIni = n => { const w = String(n || '').trim().split(/[^а-яёa-z0-9]+/
    тренер может убрать шагом чек-листа (STATE.onb.demoGone) — тогда клиентов нет. */
 let NEW_DONE = false;
 const NEWTR = (function(){
+  /* клиентское приложение — всегда на демо-данных: режим нового тренера (tg.new) его не трогает */
+  if(window.TG_DEMO) return false;
   try{ const m = /[?&]new=(1|0|reset|done)\b/.exec(location.search);
        if(m){ if(m[1] === 'reset' || m[1] === 'done'){ NEW_DONE = m[1] === 'done'; localStorage.removeItem('trenergram.state.new'); history.replaceState(null, '', location.pathname + location.search.replace(/([?&])new=(reset|done)&?/, '$1').replace(/[?&]$/, '') + location.hash) }  /* сброс — один раз, не на каждой перезагрузке */
        localStorage.setItem('tg.new', m[1] === '0' ? '' : '1') }
